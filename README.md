@@ -8,6 +8,7 @@
 |---|---|
 | Younes | [@attarbaouiyounes34](https://github.com/attarbaouiyounes34) |
 | Maxime | [@zombiexcool](https://github.com/zombiexcool) |
+| Florent | [@florentyoussef-crypto](https://github.com/florentyoussef-crypto) |
 
 ## Solutions étudiées
 
