@@ -1,0 +1,22 @@
+# Images disque / ISO (trop lourds, inutiles dans le dépôt)
+*.iso
+*.qcow2
+*.vmdk
+*.vdi
+*.ova
+
+# Secrets : ne JAMAIS commiter
+.env
+*.key
+*.pem
+*password*
+*secret*
+
+# Build du rapport
+build/
+*.aux
+*.log
+
+# Divers
+.DS_Store
+*.swp
