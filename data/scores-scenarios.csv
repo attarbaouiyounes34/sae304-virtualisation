@@ -1,0 +1,16 @@
+option,critere,score
+Profil A : usine,Équité entre les 3 solutions,5
+Profil A : usine,Couverture des tests du sujet,5
+Profil A : usine,Clarté du problème de stockage,5
+Profil A : usine,Facilité de chiffrage (TCO),4
+Profil A : usine,Faisabilité sur 2 serveurs,4
+Profil B : clinique,Équité entre les 3 solutions,4
+Profil B : clinique,Couverture des tests du sujet,5
+Profil B : clinique,Clarté du problème de stockage,4
+Profil B : clinique,Facilité de chiffrage (TCO),3
+Profil B : clinique,Faisabilité sur 2 serveurs,2
+Profil C : éditeur de logiciels,Équité entre les 3 solutions,2
+Profil C : éditeur de logiciels,Couverture des tests du sujet,4
+Profil C : éditeur de logiciels,Clarté du problème de stockage,3
+Profil C : éditeur de logiciels,Facilité de chiffrage (TCO),3
+Profil C : éditeur de logiciels,Faisabilité sur 2 serveurs,2
