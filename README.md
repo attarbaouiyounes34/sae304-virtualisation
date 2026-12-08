@@ -147,3 +147,14 @@ data/temps.csv      suivi du temps (source des graphiques du rapport)
 ```
 
 Voir [CONTRIBUTING.md](CONTRIBUTING.md) pour les conventions de commit et de branches.
+
+## 10. Évaluation des choix (notes sur 5)
+
+Les deux choix structurants sont évalués par des diagrammes en araignée (5 critères, notes de 1 à 5) :
+- [Choix du scénario](docs/evaluation-scenarios.md)
+- [Choix du plan](docs/evaluation-plans.md)
+
+Les diagrammes sont régénérés avec `python3 scripts/radar.py` à partir de `data/scores-*.csv`.
+
+![Choix du scénario](docs/images/radar-scenarios.png)
+![Choix du plan](docs/images/radar-plans.png)
