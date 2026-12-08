@@ -1,0 +1,16 @@
+option,critere,score
+Plan A (Incus),Équilibre de charge entre nous,2
+Plan A (Incus),Solutions réellement différentes,5
+Plan A (Incus),Référence de mesure vSphere,1
+Plan A (Incus),Couverture du stockage réparti,3
+Plan A (Incus),Faisabilité en 7 jours,2
+Plan B (Proxmox avancé),Équilibre de charge entre nous,4
+Plan B (Proxmox avancé),Solutions réellement différentes,2
+Plan B (Proxmox avancé),Référence de mesure vSphere,1
+Plan B (Proxmox avancé),Couverture du stockage réparti,5
+Plan B (Proxmox avancé),Faisabilité en 7 jours,4
+Plan C (ESXi témoin),Équilibre de charge entre nous,4
+Plan C (ESXi témoin),Solutions réellement différentes,4
+Plan C (ESXi témoin),Référence de mesure vSphere,5
+Plan C (ESXi témoin),Couverture du stockage réparti,4
+Plan C (ESXi témoin),Faisabilité en 7 jours,3
