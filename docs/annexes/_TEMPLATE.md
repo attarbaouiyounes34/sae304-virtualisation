@@ -1,22 +1,52 @@
 # Annexe X — Titre
 
-| | |
+| Champ | Valeur |
 |---|---|
-| **Technicien** | |
-| **Date** | AAAA-MM-JJ |
-| **Temps passé** | X h |
-| **Tâche Jira** | SAE-? |
+| Technicien | Prénom (compte GitHub) |
+| Date | AAAA-MM-JJ (plusieurs séances : une date par séance) |
+| Temps passé | X h (détail dans `data/temps.csv`) |
+| Tâche Jira | KAN-? |
+| Solution et version | |
+| Environnement | (nested dans quelle VM, quel hôte, ressources) |
+| Aide IA | oui/non, pour quoi |
 
 ## Objectif
+(Deux phrases, avec vos mots.)
 
 ## Architecture / schéma
+(Schéma dans `docs/schemas/`, lien ici. Tableau des VM : nom, rôle, vCPU, RAM, disque, VLAN, ID.)
+
+## Prérequis
+(ISO + somme de contrôle vérifiée, licences, matériel.)
 
 ## Manipulations
+### 1. Titre de l'étape
+- **Commande / action :**
+  ```
+  ...
+  ```
+- **Pourquoi :** une phrase.
+- **Résultat attendu / obtenu :**
+- **Preuve :** `docs/images/<solution>/NN-description.png`
 
-<!-- Commandes réellement tapées + pourquoi. -->
+## Vérifications
 
 ## Résultat et preuves
-
-<!-- Captures dans docs/images/, configs dans configs/ -->
+(Liste des captures et sorties, avec chemins ; mesures chiffrées aussi dans `data/resultats-tests.csv`.)
 
 ## Problèmes rencontrés et solutions
+| # | Symptôme | Cause trouvée | Résolution | Temps perdu |
+|---|---|---|---|---|
+
+## Durée réelle
+| Phase | Durée active | Durée d'attente |
+|---|---|---|
+
+## Ce qu'on referait différemment
+(Au moins deux points concrets.)
+
+## Jugement
+Note proposée /5 (critère du barème concerné) et justification en une ligne. Note validée par (relecteur, date) :
+
+## Signature
+Nom, date, temps passé en heures.
