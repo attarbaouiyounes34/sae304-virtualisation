@@ -1,0 +1,10 @@
+id,date_consultation,type_source,reference,taille_organisation,secteur,nb_vm_approx,solution_actuelle,migration_vers,raison_choix,stockage,fiabilite
+W05,2026-12-13,presse (témoignage relayé),W05,≈ 5500 salariés,agroalimentaire,≈ 300,VMware,non indiqué,"coût x4, support difficile à joindre",non indiqué,moyenne
+W07,2026-12-13,forum,W07,non indiqué,non indiqué,non indiqué,VMware (3 hôtes + baie Dell ≈ 60 To),"Proxmox (ZFS seul, Ceph en cluster) ou garder la baie",snapshots natifs,"ZFS, Ceph, SAN",faible
+W08,2026-12-13,forum,W08,non indiqué,non indiqué,non indiqué,VMware vSAN (3 nœuds),Proxmox,non indiqué,"Ceph, SAN iSCSI",faible
+W11,2026-12-13,forum (miroir),W11,non indiqué,non indiqué,non indiqué,VMware,Hyper-V,licence Windows déjà payée,non indiqué,faible
+W13a,2026-12-13,communauté,W13,non indiqué,banque,non indiqué,VMware,Proxmox,réduire l'empreinte VMware,non indiqué,faible
+W13b,2026-12-13,communauté,W13,non indiqué,services,non indiqué,VMware,Azure Local,non indiqué,non indiqué,faible
+W14,2026-12-13,cas client prestataire,W14,"≈ 2500 salariés, 12 sites",industrie,non indiqué,VMware,Hyper-V,"hausse des abonnements, hôtes en fin de vie, licences Windows Datacenter","NAS Synology, réplication Veeam",faible (promotionnel)
+W15,2026-12-13,cas client éditeur,W15,≈ 20 hôtes,hébergement / services IT,≈ 550,VMware,XCP-ng + Xen Orchestra,"coûts et support (résultats annoncés)",non indiqué,faible (promotionnel)
+W16,2026-12-13,cas client éditeur,W16,non indiqué,jeux vidéo,non indiqué,VMware,XCP-ng + Xen Orchestra,"proche de VMware, libre",non indiqué,faible (promotionnel)
