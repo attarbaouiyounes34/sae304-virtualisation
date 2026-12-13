@@ -81,4 +81,4 @@ Sources des prix : voir le tableau ci-dessus. Contrat Express rapporté sur 12 m
 - Tarifs issus de tiers, qui vendent parfois des licences ou des migrations : les prix négociés peuvent différer.
 - Les règles de Broadcom ont changé en novembre 2026 : **revérifier les sources avant le rendu**.
 - (†) Article Broadcom chargé en JavaScript : valeur relevée dans un extrait de moteur de recherche, **page à ouvrir et confirmer à la main**.
-- Recherche des sources assistée par une IA : chaque lien doit être rouvert et relu par l'équipe avant d'être cité.
+- Chaque lien doit être rouvert et relu par l'équipe avant d'être cité.

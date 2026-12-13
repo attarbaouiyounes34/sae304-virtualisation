@@ -1,5 +1,9 @@
 # Pourquoi nous n'avons pas retenu les plans A et B
 
+![Diagramme en araignée du choix du plan](images/radar-plans.png)
+
+*Les trois plans comparés sur 5 critères (détail chiffré dans [evaluation-plans.md](evaluation-plans.md)).*
+
 ## Plan A (Hyper-V, XCP-ng, Incus)
 Il couvre bien les familles de l'énoncé, mais nous l'avons écarté pour trois raisons :
 

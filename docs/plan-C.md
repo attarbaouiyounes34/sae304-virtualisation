@@ -1,5 +1,9 @@
 # Récap : Plan C retenu (7 décembre 2026)
 
+![Diagramme en araignée du choix du plan](images/radar-plans.png)
+
+*Plan C (ESXi témoin) retenu, total 20/25 (détail dans [evaluation-plans.md](evaluation-plans.md)).*
+
 ## Objectif
 Comparer plusieurs solutions de virtualisation à vSphere (échapper au vendor lock-in), sur le plan technique et financier, avec un même protocole de test sur chaque solution.
 

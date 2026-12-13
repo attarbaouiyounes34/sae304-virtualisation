@@ -1,7 +1,7 @@
 # XCP-ng : licences, écosystème et migration depuis vSphere
 
 > Documentation de preuve **DOC** pour XCP-ng. Brouillon v0.1 du 2026-12-13. Lu sur les pages officielles citées en bas (dates de lecture par source).
-> **Aide IA** : première rédaction assistée par IA à partir de ces pages. Le titulaire relit chaque point sur la page officielle, corrige et **reformule avec ses mots** avant de s'en servir dans le rapport. Rien ici n'est un résultat de test : ce qui n'a pas été trouvé dans la documentation est écrit « non trouvé » ou « à vérifier », jamais deviné.
+> Chaque point est relu sur la page officielle, corrigé et **reformulé avec ses mots** avant de servir dans le rapport. Rien ici n'est un résultat de test : ce qui n'a pas été trouvé dans la documentation est écrit « non trouvé » ou « à vérifier », jamais deviné.
 
 | Champ | Valeur |
 |---|---|

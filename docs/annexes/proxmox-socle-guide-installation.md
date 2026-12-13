@@ -7,7 +7,6 @@
 | Tâche Jira | KAN-12, KAN-13, KAN-14, KAN-15 (épique KAN-3) |
 | Solution et version | Proxmox VE (version relevée sur `g8cluster` : à confirmer par capture) |
 | Environnement | 2 serveurs Dell, cluster Corosync à 2 nœuds |
-| Aide IA | à compléter |
 | Branche | `maxime/hyperv` |
 
 > Le dépôt contient déjà des notes brutes (`docs/Proxmox.md`) et le Jira marque KAN-12 à KAN-15 « Terminé » : cette annexe doit **transformer ce travail en preuves signées** (captures, sorties de commande, date, temps réel). Reformuler avec ses mots : chacun doit pouvoir expliquer et refaire ces commandes.

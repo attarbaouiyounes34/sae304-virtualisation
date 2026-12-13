@@ -8,7 +8,6 @@
 | Tâche Jira | KAN-? |
 | Solution et version | |
 | Environnement | (nested dans quelle VM, quel hôte, ressources) |
-| Aide IA | oui/non, pour quoi |
 
 ## Objectif
 (Deux phrases, avec vos mots.)

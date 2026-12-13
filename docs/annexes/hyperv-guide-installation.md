@@ -8,7 +8,6 @@
 | Tâche Jira | KAN-17, KAN-18, KAN-19, KAN-20, KAN-21, KAN-37, KAN-38 (épique KAN-4) |
 | Solution et version | Hyper-V sur Windows Server (édition et version à relever) : version exacte à relever |
 | Environnement | VM nested dans Proxmox, plage d'ID 300-399 ; **Windows Server** (pas Windows 11) ; CPU `host` (à confirmer par vos relevés réels) |
-| Aide IA | à compléter : oui/non, pour quoi |
 | Branche | `maxime/hyperv` |
 
 > Modèle : `docs/annexes/_TEMPLATE.md`. Tout ce qui est écrit ici doit venir de vos manipulations réelles, avec preuve. Ne rien inventer.

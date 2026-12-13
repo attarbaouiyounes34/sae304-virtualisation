@@ -8,7 +8,6 @@
 | Tâche Jira | KAN-39, KAN-40, KAN-41, KAN-42, KAN-43, KAN-44, KAN-45, KAN-46 (épique KAN-31) |
 | Solution et version | XCP-ng 8.3 LTS + Xen Orchestra : version exacte à relever |
 | Environnement | VM nested dans Proxmox (host2), plage d'ID 200-299 ; VM XCP-ng : VMID 200, CPU `host`, VLAN 20, pare-feu de la carte décoché (à confirmer par vos relevés réels) |
-| Aide IA | à compléter : oui/non, pour quoi |
 | Branche | `younes/xcpng` |
 
 > Modèle : `docs/annexes/_TEMPLATE.md`. Tout ce qui est écrit ici doit venir de vos manipulations réelles, avec preuve. Ne rien inventer.

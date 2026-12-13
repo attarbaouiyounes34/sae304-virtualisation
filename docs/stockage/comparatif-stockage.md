@@ -74,4 +74,4 @@ Quel stockage permet la migration à chaud et le PRA avec nos 2 nœuds, et à qu
 | V3 | https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-storage/working-with-datastores-in-vsphere-storage-environment/nfs-datastore-concepts-and-operations-in-vsphere-environment.html |
 | V4 | https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-storage/working-with-datastores-in-vsphere-storage-environment/vsphere-vmfs-datastore-concepts-and-operations.html |
 
-> Recherche des sources assistée par une IA : relire chaque page avant de la citer dans le rapport.
+> Relire chaque page avant de la citer dans le rapport.

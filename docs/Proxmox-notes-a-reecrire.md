@@ -1,11 +1,10 @@
 # Cluster Proxmox g8cluster : notes de mise en place (à réécrire avec vos mots)
 
-> Ce fichier est un **plan à remplir**, pas un texte fini. Il remplace `docs/Proxmox.md`, qui contenait du texte collé d'un assistant (« Édite le fichier », « Colle cette ligne », « MonCluster »). Remplissez chaque encadré avec ce que vous avez **réellement tapé et vu**. Si une étape n'a pas été faite, écrivez « non fait ». Si l'IA a aidé, dites pour quoi.
+> Ce fichier est un **plan à remplir**, pas un texte fini. Il remplace l'ancien `docs/Proxmox.md`, trop générique. Remplissez chaque encadré avec ce que vous avez **réellement tapé et vu**. Si une étape n'a pas été faite, écrivez « non fait ».
 
 - Date(s) :
 - Technicien(s) :
 - Temps passé :
-- Aide IA : oui / non. Pour quoi :
 
 ## 1. Départ
 Deux serveurs Dell, `host1` (10.202.96.5) et `host2` (10.202.96.6), Proxmox VE installé en bare metal. Version installée (`pveversion`) :

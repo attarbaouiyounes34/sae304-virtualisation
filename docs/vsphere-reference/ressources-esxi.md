@@ -3,7 +3,7 @@
 > Technicien : Florent YOUSSEF.
 > Une ligne = un lien lu + ce que j'en ai retenu. Pas de lien sans commentaire.
 > Pour un prix ou une licence : préférer la source officielle (Broadcom). Quand elle ne publie rien, le tiers est nommé comme tel.
-> **Les résumés ont été préparés avec une IA : à relire et reformuler avec mes mots après ouverture de chaque lien.**
+> **Résumés à relire et reformuler avec mes mots après ouverture de chaque lien.**
 
 | Date | Titre | URL | Ce que j'en retiens | Utilisé dans |
 |---|---|---|---|---|

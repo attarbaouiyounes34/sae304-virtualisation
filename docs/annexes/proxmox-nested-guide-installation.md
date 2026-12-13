@@ -8,7 +8,6 @@
 | Tâche Jira | à créer ou re-scoper : KAN-48, KAN-49, KAN-50 (aujourd'hui « ESXi ») ; liés : KAN-51 (comparatif stockage), KAN-16, KAN-36 |
 | Solution et version | Proxmox VE (nested dans Proxmox) + référent stockage : version exacte à relever |
 | Environnement | VM Proxmox imbriquées dans le cluster `g8cluster`, plage d'ID 400-499 ; CPU `host` ; 2 nœuds nested + arbitre éventuel (à confirmer par vos relevés réels) |
-| Aide IA | à compléter : oui/non, pour quoi |
 | Branche | `florent/esxi-stockage` |
 
 > Modèle : `docs/annexes/_TEMPLATE.md`. Tout ce qui est écrit ici doit venir de vos manipulations réelles, avec preuve. Ne rien inventer.

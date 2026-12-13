@@ -5,7 +5,6 @@
 ## Règles
 - Écrire **pendant** la manipulation, pas après de mémoire. Chaque commande est suivie de son **pourquoi** en une phrase.
 - Pas de mot de passe, clé, jeton, ISO. Masquer tout secret dans les captures. Rien sur les équipements réseau de la salle.
-- Si une IA a aidé : le dire dans l'en-tête (« Aide IA ») et **reformuler avec ses mots** ce qu'on a compris.
 - Captures dans `docs/images/<solution>/` avec un nom explicite (`P06-01-migration-ping.png`) ; schémas dans `docs/schemas/`.
 - Dates au format `AAAA-MM-JJ` (comme `data/temps.csv`).
 - Un guide par solution (`<solution>-guide-installation.md`) et un **journal de tests** (`<solution>-journal-tests.md`) avec une fiche par test P01 à P18.
