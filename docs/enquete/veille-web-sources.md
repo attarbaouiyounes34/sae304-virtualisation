@@ -2,7 +2,6 @@
 
 > Technicien : Florent YOUSSEF. Date de consultation : 2026-12-13. Temps passé : X h.
 > **Ce document n'est pas la mini-enquête auprès de contacts.** C'est une veille documentaire (forums, presse, retours d'expérience publiés) qui complète la méthode de `methode-mini-enquete.md`. Elle ne remplace pas les réponses de vrais professionnels.
-> Résumés préparés avec une IA : **à relire et reformuler avec nos mots après ouverture de chaque lien.**
 > Règle de protection : aucun nom de personne ni d'entreprise répondante n'est repris dans le dépôt, seulement des rôles. Les entreprises citées par un éditeur dans un cas client public (W14, W15, W16) sont désignées par leur secteur.
 
 Colonne « Lu » : **page** = page ouverte et lue en entier ; **extrait** = seulement l'extrait d'un moteur de recherche, à ouvrir avant de citer.
