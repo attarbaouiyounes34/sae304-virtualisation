@@ -20,6 +20,7 @@
 | B14 | **Présupposé de départ** : « échapper au vendor lock-in » | Tentation de conclure à l'avantage des alternatives | Écrire noir sur blanc la possibilité qu'aucune solution ne soit parfaite et que rester sur vSphere soit défendable pour certains critères | Page 1 |
 | B15 | **Chronométrage manuel** et peu d'essais | Bruit de mesure | 3 essais, médiane et min/max | Protocole |
 | B16 | **Mini-enquête** : petit échantillon, réseau d'anciens étudiants | Biais de sélection, aucune généralisation | Présenter comme témoignages, jamais comme statistiques ; indiquer le nombre de réponses | Mini-enquête |
+| B17 | **Sélection réduite à 9 tests** (retard sur le planning) | Réplication/RPO, sécurité, supervision, API, mises à jour, export croisé non mesurés ; ces critères reposent sur la documentation des éditeurs | Preuve DOC avec notation croisée, dates des sources, ND quand la doc ne tranche pas ; le dire en page « Limites » ; ne jamais présenter un critère DOC comme mesuré | Limites, tableau page 1 |
 
 ## Ce que nous ne pouvons pas affirmer (à garder en tête en rédigeant)
 - Qu'une solution est « plus rapide » (nested).
