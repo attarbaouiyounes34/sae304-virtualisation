@@ -1,0 +1,24 @@
+id,famille,critere,poids,preuve,axe_radar
+T1,Technique,HA / bascule automatique,8,MESURÉ,HA et PRA
+T2,Technique,Migration à chaud,4,MESURÉ,"Mobilité, réseau et migration"
+T3,Technique,Stockage partagé / répliqué,8,MESURÉ + DOC,Stockage
+T4,Technique,Réplication et PRA,5,DOC,HA et PRA
+T5,Technique,Snapshots et sauvegarde/restauration,6,MESURÉ (P08) + DOC,HA et PRA
+T6,Technique,"Réseau (VLAN, SDN, SR-IOV en DOC)",2,MESURÉ + DOC,"Mobilité, réseau et migration"
+T7,Technique,Migration depuis vSphere,5,MESURÉ + DOC,"Mobilité, réseau et migration"
+S1,Sécurité,Chiffrement,3,DOC,Sécurité
+S2,Sécurité,"Comptes, droits, 2FA, journaux",4,DOC,Sécurité
+S3,Sécurité,Isolation et durcissement,3,DOC,Sécurité
+S4,Sécurité,Souveraineté,2,DOC,Sécurité
+E1,Exploitation,Installation,3,MESURÉ,Exploitation
+E2,Exploitation,Facilité d'utilisation et prise en main,6,MESURÉ,Exploitation
+E3,Exploitation,Supervision et alertes,3,DOC,Exploitation
+E4,Exploitation,API / automatisation,3,DOC,Exploitation
+E5,Exploitation,Maintenance et mises à jour,3,DOC,Exploitation
+F1,Financier,Coût récurrent (licences et support),9,DOC + ESTIMÉ,Coût
+F2,Financier,"Coûts ponctuels (migration, formation, matériel)",5,ESTIMÉ,Coût
+F3,Financier,Coût de compétence (HYPOTHÈSE),4,ESTIMÉ,Coût
+G1,Stratégique,Ouverture et réversibilité,5,DOC,Ouverture
+G2,Stratégique,Pérennité de l'éditeur,4,DOC,Pérennité et écosystème
+G3,Stratégique,Écosystème et support,3,DOC + enquête,Pérennité et écosystème
+G4,Stratégique,Prévisibilité tarifaire,2,DOC,Ouverture
