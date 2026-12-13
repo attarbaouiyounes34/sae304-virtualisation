@@ -12,7 +12,7 @@ Pour que les trois techniciens testent et notent **de la même façon**, avant d
 |---|---|
 | `01-grille-criteres.md` | 23 critères en 5 familles, type de preuve, qui, pondération Profil A |
 | `02-bareme-notation.md` | Ce que valent 1, 3 et 5 pour chaque critère (pour noter pareil) |
-| `03-protocole-test.md` | 18 tests (P01 à P18), ce qui est valable en nested ou non |
+| `03-protocole-test.md` | 9 tests retenus (noyau M) sur les 18 du protocole d'origine ; les 9 autres sont optionnels ; validité nested de chacun |
 | `04-modele-guide-installation.md` | Modèle unique des annexes et des fiches de test |
 | `05-cadre-financier.md` | Méthode de TCO sur 3 et 5 ans pour le Profil A, hypothèses, sources datées |
 | `06-plan-repartition.md` | Qui fait quoi, dans quel ordre, lien avec les tickets Jira existants |

@@ -1,6 +1,7 @@
 # Journal de tests : XCP-ng
 
 > Un bloc par test (`docs/methodologie/03-protocole-test.md`). Technicien : **Younes** (attarbaouiyounes34). Branche : `younes/xcpng`. Ticket parapluie : KAN-46.
+> **Sélection v0.3 (2026-12-13)** : seuls les 9 tests M sont à faire (P01, P02, P03, P04, P05, P06, P08, P10, P12). Les autres fiches sont optionnelles : ne les remplir que si le temps le permet, sinon laisser « retiré » (le critère passe en preuve DOC).
 > Mesures chiffrées aussi dans `data/resultats-tests.csv`. **Pas de secret** dans les sorties collées. Test non fait = « non réalisé » (le critère passe en ND), jamais une valeur inventée.
 
 ## Suivi
@@ -13,18 +14,18 @@
 | P04 | Cluster/pool de 2 hôtes | T3, T1 | M | ✓ | KAN-40 | à faire | | |
 | P05 | Stockage partagé + option répliquée/hyperconvergée | T3 | M | ✓ fonctions / ✗ performances | KAN-41 | à faire | | |
 | P06 | Migration à chaud (avec et sans stockage partagé) | T2 | M | ⚠ | KAN-44 | à faire | | |
-| P07 | Snapshots | T5 | S | ✓ | à créer | à faire | | |
+| P07 | Snapshots | T5 | S | ✓ | à créer | retiré (optionnel) | | |
 | P08 | Sauvegarde et restauration complète | T5 | M | ✓ fonctions / ✗ débits | à créer | à faire | | |
-| P09 | Réplication asynchrone et RPO réel | T4 | S | ✓ | KAN-43 | à faire | | |
+| P09 | Réplication asynchrone et RPO réel | T4 | S | ✓ | KAN-43 | retiré (optionnel) | | |
 | P10 | Panne simulée d'un hôte + HA | T1 | M | ⚠ | KAN-44 | à faire | | |
-| P11 | PRA : reprise sur « site de repli » simulé | T4 | S | ⚠ | à créer | à faire | | |
+| P11 | PRA : reprise sur « site de repli » simulé | T4 | S | ⚠ | à créer | retiré (optionnel) | | |
 | P12 | Import d'une VM depuis vSphere/OVF | T7, F2 | M | ✓ | à créer | à faire | | |
-| P13 | Export et import croisé vers une autre solution | G1 | S | ✓ | à créer | à faire | | |
-| P14 | Sécurité : 2FA, RBAC, audit, chiffrement, ports exposés | S1 à S3 | S | ✓ | à créer | à faire | | |
-| P15 | Supervision et alertes | E3 | C | ✓ | à créer | à faire | | |
-| P16 | API / automatisation | E4 | C | ✓ | à créer | à faire | | |
-| P17 | Mise à jour d'un hôte sans arrêt des VM | E5 | S | ✓ | à créer | à faire | | |
-| P18 | Indicateurs de performance (non classant) | aucun | C | ✗ en valeur absolue | à créer | à faire | | |
+| P13 | Export et import croisé vers une autre solution | G1 | S | ✓ | à créer | retiré (optionnel) | | |
+| P14 | Sécurité : 2FA, RBAC, audit, chiffrement, ports exposés | S1 à S3 | S | ✓ | à créer | retiré (optionnel) | | |
+| P15 | Supervision et alertes | E3 | C | ✓ | à créer | retiré (optionnel) | | |
+| P16 | API / automatisation | E4 | C | ✓ | à créer | retiré (optionnel) | | |
+| P17 | Mise à jour d'un hôte sans arrêt des VM | E5 | S | ✓ | à créer | retiré (optionnel) | | |
+| P18 | Indicateurs de performance (non classant) | aucun | C | ✗ en valeur absolue | à créer | retiré (optionnel) | | |
 
 ---
 
