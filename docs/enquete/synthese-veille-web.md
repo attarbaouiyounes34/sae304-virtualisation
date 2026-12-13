@@ -3,7 +3,6 @@
 > Technicien : Florent YOUSSEF. Date : 2026-12-13. Temps passé : X h.
 > Sources : `veille-web-sources.md` (références W01 à W17).
 > **Rappel : ceci est une veille documentaire, pas des réponses de contacts.** Aucun comptage n'est un pourcentage de notre propre échantillon.
-> Résumé préparé avec une IA : à relire et reformuler avec nos mots.
 
 ## Ce que nous avons fait et ce que nous n'avons pas fait
 
