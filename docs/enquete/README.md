@@ -9,10 +9,11 @@
 
 ## Réponses de contacts
 
-Aucune réponse reçue à ce jour (KAN-25 en cours). Méthode : `methode-mini-enquete.md`. Les réponses vont dans `data/enquete.csv`.
+**1 réponse reçue** (KAN-25). Détail complet : `reponses-pro-01.md`. Méthode : `methode-mini-enquete.md`.
 
 | Contact (poste, type d'entreprise) | Solution | Stockage | Remarques |
 |---|---|---|---|
+| Ingénieur DSI, grand groupe public (≈220 000 pers., ~500 VM / 20 hôtes) | VMware vSphere | non précisé | Support éditeur max, licences négociées au niveau groupe ; départ étudié au niveau groupe ; choix guidé par l'auditabilité/compétences ; mises à jour VMware de plus en plus fréquentes et manuelles |
 
 ## Veille web (complément, 2026-12-13)
 
