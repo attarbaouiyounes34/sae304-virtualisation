@@ -11,6 +11,7 @@ Comparer plusieurs solutions de virtualisation à vSphere (échapper au vendor l
 - **Proxmox VE** installé en bare metal sur les Dell : ZFS avec le même nom de pool sur chaque nœud, cluster Corosync + QDevice, bridge VLAN-aware. Plateforme de test et candidat évalué.
 - Les autres solutions tournent en **nested** dans des VM Proxmox (CPU type `host`), chacune avec 2-3 services (DNS, DHCP, NTP).
 - **Configuration de base de chaque VM hyperviseur (nested)** : **24 Gio de RAM**, **32 vCPU** (4 sockets x 8 coeurs), **type de CPU `host`** pour exposer les extensions de virtualisation nécessaires au nested.
+- **Serveur d'ISO commun** (mis en place par Maxime) : les images d'installation (Proxmox, Debian, Windows Server) sont hébergées sur **iso2mesh** à l'adresse **10.202.96.8**, pour que les trois techniciens installent depuis la même source. Les ISO ne sont pas versionnées dans le dépôt.
 
 ## Répartition
 | Technicien | Solution | Focus |
