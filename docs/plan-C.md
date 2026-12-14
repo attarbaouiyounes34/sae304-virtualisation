@@ -10,6 +10,7 @@ Comparer plusieurs solutions de virtualisation à vSphere (échapper au vendor l
 ## Architecture
 - **Proxmox VE** installé en bare metal sur les Dell : ZFS avec le même nom de pool sur chaque nœud, cluster Corosync + QDevice, bridge VLAN-aware. Plateforme de test et candidat évalué.
 - Les autres solutions tournent en **nested** dans des VM Proxmox (CPU type `host`), chacune avec 2-3 services (DNS, DHCP, NTP).
+- **Configuration de base de chaque VM hyperviseur (nested)** : **24 Gio de RAM**, **32 vCPU** (4 sockets x 8 coeurs), **type de CPU `host`** pour exposer les extensions de virtualisation nécessaires au nested.
 
 ## Répartition
 | Technicien | Solution | Focus |
@@ -42,7 +43,7 @@ Le nested ajoute une couche : on compare les fonctionnalités et la facilité d'
 | KAN-6 | Rendu final |
 
 ## Points ouverts
-- Specs RAM, CPU et disques des Dell (budget RAM du nested) : KAN-33.
+- Specs disques des Dell et budget RAM global du nested (base par VM hyperviseur : 24 Gio, 32 vCPU 4x8, CPU `host`) : KAN-33.
 - Quorum : QDevice ou 3e nœud du rack : KAN-34.
 - Partitionnement ZFS, à décider avant d'installer Proxmox : KAN-35.
 - Validé par l'enseignant : ESXi standalone en témoin limité (licence d'évaluation 60 j, sans vCenter ; pas de cluster) : KAN-47.
