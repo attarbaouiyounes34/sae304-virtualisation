@@ -8,7 +8,7 @@
 
 | Test | Intitulé | Critère | Prio | Nested | Jira | Statut | Date | Durée (h) |
 |---|---|---|---|---|---|---|---|---|
-| P01 | Installation de l'hyperviseur | E1 | M | ✓ | KAN-39 | à faire | | |
+| P01 | Installation de l'hyperviseur | E1 | M | ✓ | KAN-39 | **fait** | 2026-12-14 | 0,9 |
 | P02 | Création de VM-L et VM-W + 5 tâches courantes chronométrées | E2 | M | ✓ | à créer | à faire | | |
 | P03 | Réseau : VLAN, trunk, isolation | T6 | M | ⚠ | à créer | à faire | | |
 | P04 | Cluster/pool de 2 hôtes | T3, T1 | M | ✓ | KAN-40 | à faire | | |
@@ -32,7 +32,7 @@
 ### P01 : Installation de l'hyperviseur
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
+| Technicien / date / durée | Younes / 2026-12-14 / 0,9 h (voir `xcpng-guide-installation.md`) |
 | Tâche Jira | KAN-39 |
 | Critère alimenté | E1 |
 | Version / environnement | à compléter |
