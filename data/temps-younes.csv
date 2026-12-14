@@ -1,0 +1,25 @@
+date,technicien,tache,jira,duree_h,solution
+2026-12-07,Younes,"Mise en place GitHub, Jira, Drive + guide GitHub pour l'équipe (estimé)",KAN-7,3.5,commun
+2026-12-07,Younes,"Choix des technos, lecture doc, réflexion sur l'environnement de test (estimé)",KAN-8,2.5,commun
+2026-12-07,Younes,Répartition des tâches entre les 3 techniciens (estimé),KAN-9,1.0,commun
+2026-12-08,Younes,Branches par personne et coordination GitHub (estimé),KAN-9,1.0,commun
+2026-12-08,Younes,Diagrammes en araignée (choix du scénario et du plan) (estimé),KAN-52,1.5,commun
+2026-12-08,Younes,Mise à jour de Jira (estimé),KAN-61,0.5,commun
+2026-12-08,Younes,Début de lecture de la documentation XCP-ng (estimé),KAN-39,0.5,xcpng
+2026-12-08,Younes,Discussion sur le choix des tests des hyperviseurs (estimé),KAN-55,2.5,commun
+2026-12-08,Younes,Lecture documentation XCP-ng (estimé),KAN-39,1.0,xcpng
+2026-12-09,Younes,Lecture des rapports Proxmox de Maxime (estimé),KAN-12,1.0,proxmox
+2026-12-09,Younes,Discussion d'équipe sur les tests (estimé),KAN-55,1.0,commun
+2026-12-09,Younes,Début de la mini-enquête entreprises (estimé),KAN-25,1.5,commun
+2026-12-09,Younes,Accès distant Tailscale : routeurs LXC et test de bascule (estimé),KAN-71,2.5,commun
+2026-12-09,Younes,Plan de test commun (estimé),KAN-55,1.5,commun
+2026-12-10,Younes,Préparation et envoi du mail au prof (estimé),KAN-54,0.5,commun
+2026-12-10,Younes,Répartition de la RAM avec Florent (XCP-ng et Proxmox en parallèle) (estimé),KAN-57,1.0,commun
+2026-12-10,Younes,Recherche documentaire vSphere HA (estimé),KAN-22,2.5,commun
+2026-12-11,Younes,"Envoi de la mini-enquête, avec Florent (estimé)",KAN-25,0.5,commun
+2026-12-11,Younes,Début de configuration XCP-ng (estimé),KAN-39,1.0,xcpng
+2026-12-11,Younes,Rectifications GitHub (estimé),KAN-61,0.5,commun
+2026-12-11,Younes,"Nouvelle sélection de tests, peu de temps (estimé)",KAN-55,0.5,commun
+2026-12-11,Younes,"Doc XCP-ng : fonctions, sécurité et exploitation (estimé)",KAN-24,0.75,xcpng
+2026-12-11,Younes,Doc XCP-ng : licences et migration (estimé),KAN-23,0.75,xcpng
+2026-12-13,Younes,"Travail perso à domicile : documentation GitHub, relecture, commits et pull requests (estimé)",KAN-61,4.0,commun

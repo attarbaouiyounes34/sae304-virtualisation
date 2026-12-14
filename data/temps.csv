@@ -1,2 +1,64 @@
 date,technicien,tache,jira,duree_h,solution
 2026-12-07 08:39,Younes,Test git depuis IUT,SAE-0,0.1,aucune
+2026-12-07,Florent,"Connexion au dépôt, Jira, Google Doc partagé (estimé)",KAN-7,2.0,commun
+2026-12-07,Florent,"Préparation du plan, comparaison des solutions et choix des technos (estimé)",KAN-8,2.0,commun
+2026-12-07,Florent,Répartition des tâches dans le groupe (estimé),KAN-9,0.5,commun
+2026-12-07,Florent,Lecture de la doc ESXi nested (vSphere en témoin) (estimé),KAN-47,1.5,commun
+2026-12-07,Maxime,Configuration de l'iDRAC (réseau et compte) (estimé),KAN-29,1.0,proxmox
+2026-12-07,Maxime,"Réinstallation de Proxmox sur les 2 serveurs, mots de passe (10h-14h) (estimé)",KAN-12,3.0,proxmox
+2026-12-07,Maxime,Configuration des dépôts pour la mise à jour de Proxmox (estimé),KAN-12,0.5,proxmox
+2026-12-07,Maxime,"Choix des technos, répartition, lecture doc Hyper-V (estimé)",KAN-8,1.0,commun
+2026-12-07,Maxime,Lecture de la documentation Hyper-V (estimé),KAN-17,0.5,hyperv
+2026-12-07,Maxime,"Switch Catalyst et accès au HP layer 3, préparation des configs (estimé)",KAN-11,1.5,commun
+2026-12-07,Maxime,Bridge monté sur les 2 Proxmox (estimé),KAN-11,0.5,proxmox
+2026-12-07,Maxime,Création du cluster Proxmox (estimé),KAN-13,0.5,proxmox
+2026-12-07,Younes,"Mise en place GitHub, Jira, Drive + guide GitHub pour l'équipe (estimé)",KAN-7,3.5,commun
+2026-12-07,Younes,"Choix des technos, lecture doc, réflexion sur l'environnement de test (estimé)",KAN-8,2.5,commun
+2026-12-07,Younes,Répartition des tâches entre les 3 techniciens (estimé),KAN-9,1.0,commun
+2026-12-08,Florent,Commit de la doc vSphere sur GitHub (estimé),KAN-22,1.5,commun
+2026-12-08,Florent,Installation de CachyOS sur le poste (estimé),KAN-7,2.0,commun
+2026-12-08,Florent,Suite de l'installation du poste : DNS (estimé),KAN-7,2.0,commun
+2026-12-08,Florent,"Paquets nécessaires : paru, corosync (estimé)",KAN-7,1.5,commun
+2026-12-08,Maxime,Disques ZFS (estimé),KAN-14,1.5,proxmox
+2026-12-08,Maxime,"Préparation du cluster g8cluster, choix d'un 3e nœud (estimé)",KAN-34,1.0,proxmox
+2026-12-08,Maxime,Problème de racine STP sur le switch (estimé),KAN-11,1.0,commun
+2026-12-08,Maxime,Proxmox dans le VLAN 10 (estimé),KAN-11,0.5,proxmox
+2026-12-08,Maxime,VLAN : routeur virtuel faute d'accès à 255.254 (estimé),KAN-11,2.0,commun
+2026-12-08,Maxime,Installation de Uptime Kuma (supervision) (estimé),KAN-2,1.5,commun
+2026-12-08,Younes,Branches par personne et coordination GitHub (estimé),KAN-9,1.0,commun
+2026-12-08,Younes,Diagrammes en araignée (choix du scénario et du plan) (estimé),KAN-52,1.5,commun
+2026-12-08,Younes,Mise à jour de Jira (estimé),KAN-61,0.5,commun
+2026-12-08,Younes,Début de lecture de la documentation XCP-ng (estimé),KAN-39,0.5,xcpng
+2026-12-08,Younes,Discussion sur le choix des tests des hyperviseurs (estimé),KAN-55,2.5,commun
+2026-12-08,Younes,Lecture documentation XCP-ng (estimé),KAN-39,1.0,xcpng
+2026-12-09,Florent,Choix Proxmox ou Incus (estimé),KAN-8,0.5,commun
+2026-12-09,Florent,"Vérification de host2 : nested AMD-V, RAM, ZFS, réseau (estimé)",KAN-10,1.0,proxmox
+2026-12-09,Florent,"ISO Proxmox 9.3, VM pve1 (201) et pve2 (202), première installation (estimé)",KAN-48,2.5,proxmox
+2026-12-09,Florent,"Réinstallation de pve1 et pve2 sur le VLAN 30, DNS, accès SSH via host2 (estimé)",KAN-48,2.5,proxmox
+2026-12-09,Florent,"Réseaux internes cluster (VLAN 100) et Ceph (VLAN 200), cluster pvecm, snapshots (estimé)",KAN-49,1.5,proxmox
+2026-12-09,Maxime,Réplication des VM (estimé),KAN-14,1.0,proxmox
+2026-12-09,Maxime,Upload de l'ISO Hyper-V et installation (8h53-11h28 et plus) (estimé),KAN-17,2.5,hyperv
+2026-12-09,Maxime,Quorum Proxmox (estimé),KAN-13,2.0,proxmox
+2026-12-09,Maxime,Décision de quorum : QDevice ou 3e nœud (estimé),KAN-34,2.0,proxmox
+2026-12-09,Younes,Lecture des rapports Proxmox de Maxime (estimé),KAN-12,1.0,proxmox
+2026-12-09,Younes,Discussion d'équipe sur les tests (estimé),KAN-55,1.0,commun
+2026-12-09,Younes,Début de la mini-enquête entreprises (estimé),KAN-25,1.5,commun
+2026-12-09,Younes,Accès distant Tailscale : routeurs LXC et test de bascule (estimé),KAN-71,2.5,commun
+2026-12-09,Younes,Plan de test commun (estimé),KAN-55,1.5,commun
+2026-12-10,Florent,"Protocole de test, VM-L, migrations sur VLAN 100, essai 1 de migration à chaud P06 (estimé)",KAN-50,4.0,proxmox
+2026-12-10,Maxime,Ajout du PC3 au cluster (estimé),KAN-34,2.0,proxmox
+2026-12-10,Maxime,Création du cluster (estimé),KAN-13,0.5,proxmox
+2026-12-10,Maxime,Pool ZFS rpool-vm en raidz sur 3 disques (estimé),KAN-14,1.0,proxmox
+2026-12-10,Maxime,Choix de Proxmox Backup Server pour sauvegarder les VM (estimé),KAN-16,0.5,proxmox
+2026-12-10,Younes,Préparation et envoi du mail au prof (estimé),KAN-54,0.5,commun
+2026-12-10,Younes,Répartition de la RAM avec Florent (XCP-ng et Proxmox en parallèle) (estimé),KAN-57,1.0,commun
+2026-12-10,Younes,Recherche documentaire vSphere HA (estimé),KAN-22,2.5,commun
+2026-12-11,Younes,"Envoi de la mini-enquête, avec Florent (estimé)",KAN-25,0.5,commun
+2026-12-11,Younes,Début de configuration XCP-ng (estimé),KAN-39,1.0,xcpng
+2026-12-11,Younes,Rectifications GitHub (estimé),KAN-61,0.5,commun
+2026-12-11,Younes,"Nouvelle sélection de tests, peu de temps (estimé)",KAN-55,0.5,commun
+2026-12-11,Younes,"Doc XCP-ng : fonctions, sécurité et exploitation (estimé)",KAN-24,0.75,xcpng
+2026-12-11,Younes,Doc XCP-ng : licences et migration (estimé),KAN-23,0.75,xcpng
+2026-12-13,Younes,"Travail perso à domicile : documentation GitHub, relecture, commits et pull requests (estimé)",KAN-61,4.0,commun
+2026-12-13,Maxime,"Travail perso à domicile : lecture GitHub, commits et pull requests (estimé)",KAN-61,1.5,commun
+2026-12-13,Florent,"Travail perso à domicile : lecture GitHub, commits et pull requests (estimé)",KAN-61,1.5,commun
