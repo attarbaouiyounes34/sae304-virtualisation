@@ -62,3 +62,4 @@ date,technicien,tache,jira,duree_h,solution
 2026-12-13,Younes,"Travail perso à domicile : documentation GitHub, relecture, commits et pull requests (estimé)",KAN-61,4.0,commun
 2026-12-13,Maxime,"Travail perso à domicile : lecture GitHub, commits et pull requests (estimé)",KAN-61,1.5,commun
 2026-12-13,Florent,"Travail perso à domicile : lecture GitHub, commits et pull requests (estimé)",KAN-61,1.5,commun
+2026-12-14,Younes,Installation XCP-ng 8.3 nested,KAN-39,0.9,xcpng
