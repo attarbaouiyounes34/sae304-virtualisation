@@ -1,9 +1,23 @@
 # 03. Protocole de test commun
 
-> Brouillon v0.3, 2026-12-13 : **sélection réduite aux 9 tests M** (retard sur le planning). Les commandes citées (brouillon v0.2 du 2026-12-09) sont des **pistes à vérifier dans la documentation officielle de votre version** : ce document fixe *quoi* tester et *quoi* mesurer, pas la recette exacte de chaque hyperviseur.
+> Brouillon v0.4, 2026-12-14 : **sélection réduite aux 9 tests M** (retard sur le planning) + correspondance avec les fonctions VMware du tableau blanc. Les commandes citées (brouillon v0.2 du 2026-12-09) sont des **pistes à vérifier dans la documentation officielle de votre version** : ce document fixe *quoi* tester et *quoi* mesurer, pas la recette exacte de chaque hyperviseur.
 
 ## Principe
-**Noyau retenu : 9 tests (P01, P02, P03, P04, P05, P06, P08, P10, P12), identiques** pour Proxmox (nested, Florent), Hyper-V sur Windows Server (Maxime) et XCP-ng (Younes). Les 9 autres tests (P07, P09, P11, P13 à P18) sont **retirés du plan** : leurs fiches restent plus bas, en option, et les critères concernés passent en preuve **DOC** (voir `01-grille-criteres.md`). Le socle Proxmox bare metal sert de point de comparaison pour estimer l'effet du nested (voir P18). Objectif : comparer **les fonctionnalités et la facilité d'exploitation**, pas les performances brutes.
+**Noyau retenu : 9 tests (P01, P02, P03, P04, P05, P06, P08, P10, P12), identiques** pour Proxmox (nested, Florent), Hyper-V sur Windows Server (Maxime) et XCP-ng (Younes). Les 10 autres tests (P07, P09, P11, P13 à P19) sont **retirés du plan** : leurs fiches restent plus bas, en option, et les critères concernés passent en preuve **DOC** (voir `01-grille-criteres.md`). Le socle Proxmox bare metal sert de point de comparaison pour estimer l'effet du nested (voir P18). Objectif : comparer **les fonctionnalités et la facilité d'exploitation**, pas les performances brutes.
+
+## Correspondance avec les fonctions VMware (tableau blanc)
+Les six briques VMware listées au tableau blanc et leur équivalent chez nous. Point de départ : chacun vérifie dans la documentation officielle de sa version et note la date de consultation.
+
+| VMware | Proxmox VE | XCP-ng | Hyper-V (Windows Server) | Test | Critère |
+|---|---|---|---|---|---|
+| vCenter Server (gestion centralisée) | Interface web de chaque nœud (pas de serveur central) | Xen Orchestra | Cluster de basculement + Windows Admin Center | P02, P04 (observation) | E2 |
+| vMotion | Migration en ligne | Migration à chaud du pool | Live Migration | P06 | T2 |
+| vSphere HA | Gestionnaire HA | HA du pool (heartbeat) | Rôle clusterisé | P10 | T1 |
+| DRS (équilibrage) | Ordonnanceur du cluster (selon version) | Plugin d'équilibrage de Xen Orchestra | Équilibrage des VM (Windows Server récent), SCVMM en option payante | non testé — DOC (P19 en option) | T2 (observation) |
+| vSAN (hyperconvergé) | Ceph ou ZFS répliqué | XOSTOR (à évaluer) | Storage Spaces Direct (Datacenter) | P05 | T3 |
+| Veeam + VADP (sauvegarde) | Proxmox Backup Server (compat. Veeam à vérifier) | Sauvegarde Xen Orchestra (compat. Veeam à vérifier) | Windows Server Backup / Veeam | P08 | T5, G3 |
+
+vMotion (P06), HA (P10), vSAN (P05) et la sauvegarde (P08) sont **testés**. Le DRS et la qualité de vCenter ne sont **pas testés** : documentés sur sources officielles (DOC), vCenter étant observé via P02 et P04. XCP-ng et Hyper-V demandent un outil de gestion en plus (Xen Orchestra, Windows Admin Center), Proxmox non — à écrire dans le rapport. *« Veeam + VADP » lu sur la photo du tableau, écriture ambiguë : à confirmer avec l'enseignant.*
 
 ## Conditions communes
 - **VM de test.** `VM-L` : Linux Debian stable, 2 vCPU, 2 Go, 20 Go. `VM-W` : Windows Server (licence/évaluation fournie par le responsable), 4 vCPU, 4 Go, 40 Go, avec les pilotes/outils invités de la solution. Même spécification pour tout le monde.
@@ -38,8 +52,9 @@ Priorité : **M** = indispensable, **S** = souhaitable, **C** = si le temps le p
 | P16 | API / automatisation : créer et supprimer une VM par script | E4 | C | ✓ | 1,5 h | Optionnel (retiré du plan) |
 | P17 | Mise à jour d'un hôte sans arrêt des VM | E5 | S | ✓ | 1,5 h | Optionnel (retiré du plan) |
 | P18 | Indicateurs de performance (non classant) | aucun (mesure du biais nested) | C | ✗ en valeur absolue | 1,5 h | Optionnel (retiré du plan) |
+| P19 | Équilibrage de charge du cluster (équivalent DRS) | T2 (observation) | C | ✓ fonctions / DOC | 1,5 h | Optionnel (retiré du plan) |
 
-**Noyau retenu (9 tests M) ≈ 14,5 h par technicien**, hors rédaction. Les tests retirés représentent ≈ 14,5 h de plus : ils ne sont faits que si le temps se libère, dans cet ordre de valeur : P09 (RPO réel, exigence du Profil A), P07, P17, P14, P13, P11, P15, P16, P18. Un critère dont le test est retiré est noté sur la **documentation officielle** (DOC, notation croisée) et le rapport l'écrit dans « Limites ».
+**Noyau retenu (9 tests M) ≈ 14,5 h par technicien**, hors rédaction. Les tests retirés représentent ≈ 14,5 h de plus : ils ne sont faits que si le temps se libère, dans cet ordre de valeur : P09 (RPO réel, exigence du Profil A), P07, P17, P14, P13, P11, P15, P16, P18, P19. Un critère dont le test est retiré est noté sur la **documentation officielle** (DOC, notation croisée) et le rapport l'écrit dans « Limites ».
 
 ## Fiches de test
 
@@ -164,6 +179,12 @@ Priorité : **M** = indispensable, **S** = souhaitable, **C** = si le temps le p
 - **Attendu :** écart nested vs bare metal mesuré.
 - **Mesure :** deux colonnes dans le rapport : « mesuré (nested) » et « estimé sans nesting » avec l'incertitude. **Jamais** utilisé pour noter une solution.
 - **Preuve :** sorties brutes, fichier `data/resultats-tests.csv`.
+
+### P19 Équilibrage de charge (équivalent DRS)
+- **Action :** vérifier si la solution propose un équilibrage automatique des VM entre hôtes du cluster (Proxmox : ordonnanceur selon version ; XCP-ng : plugin d'équilibrage de Xen Orchestra ; Hyper-V : équilibrage du cluster, SCVMM en option payante).
+- **Attendu :** fonction présente/activable, ou documentée comme absente/payante.
+- **Mesure :** disponible natif / via composant / payant ; conditions. En nested, on se limite à l'observation des fonctions (pas de mesure de charge réelle).
+- **Preuve :** capture de la configuration ou source officielle datée (DOC). *Équivalent du DRS de VMware (non testé en valeur, voir la table de correspondance).*
 
 ## Valeur de chaque test pour le rapport
 Chaque test alimente un critère de `01-grille-criteres.md` (colonne « Critère »). Le rapport décrit la démarche en une page, les fiches détaillées vont en annexe (modèle dans `04-modele-guide-installation.md`).
