@@ -16,7 +16,7 @@ Comparer plusieurs solutions de virtualisation à vSphere (échapper au vendor l
 |---|---|---|
 | Maxime | Hyper-V | Cluster, Hyper-V Replica, Active Directory |
 | Younes | XCP-ng | Pool, stockage partagé, Xen Orchestra, réplication |
-| Florent | ESXi nested (témoin vSphere) + référent stockage | Mêmes tests que les autres sur la référence ; comparatif ZFS / Ceph / NFS-iSCSI |
+| Florent | ESXi standalone nested (témoin, éval 60 j, sans vCenter) + référent stockage | Opérations de base mesurées sur un hôte unique ; les fonctions de cluster (HA, vMotion, DRS) restent documentaires faute de vCenter ; comparatif ZFS / Ceph / NFS-iSCSI |
 | Tous | Proxmox | Socle commun, évalué comme candidat |
 
 ## Écartés (à justifier dans le rapport)
@@ -45,7 +45,7 @@ Le nested ajoute une couche : on compare les fonctionnalités et la facilité d'
 - Specs RAM, CPU et disques des Dell (budget RAM du nested) : KAN-33.
 - Quorum : QDevice ou 3e nœud du rack : KAN-34.
 - Partitionnement ZFS, à décider avant d'installer Proxmox : KAN-35.
-- Valider avec l'enseignant l'installation d'ESXi en témoin (barré au tableau ; l'image 7.0 de l'IUT est ancienne) : KAN-47.
+- Validé par l'enseignant : ESXi standalone en témoin limité (licence d'évaluation 60 j, sans vCenter ; pas de cluster) : KAN-47.
 
 ## Prochaines étapes
 1. Récupérer les specs des Dell.

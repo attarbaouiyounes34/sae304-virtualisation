@@ -21,7 +21,7 @@ Il est solide sur le stockage, mais :
 - Il ne donnait pas non plus de référence mesurée sur vSphere.
 
 ## Ce que le plan C apporte en plus
-Un ESXi en nested sert de témoin : nous déroulons le même protocole de test sur toutes les solutions, et notre tableau de synthèse repose alors sur des mesures comparables.
+Un ESXi standalone en nested (licence d'évaluation 60 jours) sert de témoin : il permet de mesurer les **opérations de base sur un hôte unique** et de les comparer aux candidats. Les fonctions de cluster de vSphere (HA, vMotion, DRS), qui exigent vCenter, restent **documentaires** : l'IUT ne dispose pas de licence ni d'évaluation vCenter.
 
 ## Limite assumée
 Le nested ne permet pas de comparer les performances brutes, seulement les fonctionnalités et la facilité d'exploitation. Nous le disons donc explicitement.

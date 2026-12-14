@@ -4,7 +4,7 @@ Trois répartitions des solutions entre nous étaient possibles. Nous les compar
 
 - **Plan A** : Hyper-V, XCP-ng, Incus
 - **Plan B** : Hyper-V, XCP-ng, Proxmox avancé (référent stockage)
-- **Plan C** : Hyper-V, XCP-ng, ESXi nested en témoin vSphere (référent stockage)
+- **Plan C** : Hyper-V, XCP-ng, ESXi standalone en témoin (éval 60 j, sans vCenter) + référent stockage
 
 Proxmox est le socle commun des trois plans.
 
@@ -23,7 +23,7 @@ Proxmox est le socle commun des trois plans.
 
 - **Équilibre de charge.** A : Incus se pilote entièrement en ligne de commande, avec peu de tutoriels. Il nous a paru nettement plus long à monter, et une seule personne risquait de porter l'essentiel du retard.
 - **Solutions réellement différentes.** A apporte le plus de familles d'hyperviseurs. B n'ajoute aucune solution nouvelle : Proxmox est déjà évalué par nous trois comme socle. C ajoute ESXi.
-- **Référence de mesure vSphere.** Seul C déroule le même protocole de test sur vSphere (ESXi nested). Avec A et B, vSphere n'est comparé que sur la documentation et les prix.
+- **Référence de mesure vSphere.** Seul C fournit un témoin ESXi mesuré sur un hôte unique (éval 60 j) ; les fonctions de cluster (HA, vMotion), qui demandent vCenter, restent documentaires. Avec A et B, vSphere n'est comparé que sur la documentation et les prix.
 - **Couverture du stockage réparti.** B y consacre un plan entier (ZFS, Ceph, NFS/iSCSI). C garde un référent stockage tout en ajoutant la référence. A couvre le stockage via Incus, plus récent et moins documenté.
 - **Faisabilité en 7 jours.** C : ESXi en nested demande l'accord de l'enseignant (il avait été barré au tableau) et l'image 7.0 de l'IUT est ancienne, d'où un 3 et non un 4.
 
@@ -31,7 +31,7 @@ Le sujet exige au moins deux solutions parmi Proxmox, Hyper-V, Incus et XCP-ng :
 
 ## Décision
 
-**Plan C.** Le tableau de synthèse repose sur des essais comparables, vSphere compris, avec un référent stockage conservé.
+**Plan C.** Le tableau de synthèse repose sur des essais comparables ; pour vSphere, un témoin ESXi apporte des mesures de base (hôte unique), le cluster restant documentaire. Un référent stockage est conservé.
 
 ## Limites
 

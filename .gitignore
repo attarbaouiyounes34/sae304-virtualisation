@@ -20,3 +20,6 @@ build/
 # Divers
 .DS_Store
 *.swp
+
+# Config machine locale (non versionnée)
+configs/startup.cfg
