@@ -5,6 +5,20 @@
 ## Principe
 **Noyau retenu : 9 tests (P01, P02, P03, P04, P05, P06, P08, P10, P12), identiques** pour Proxmox (nested, Florent), Hyper-V sur Windows Server (Maxime) et XCP-ng (Younes). Les 9 autres tests (P07, P09, P11, P13 à P18) sont **retirés du plan** : leurs fiches restent plus bas, en option, et les critères concernés passent en preuve **DOC** (voir `01-grille-criteres.md`). Le socle Proxmox bare metal sert de point de comparaison pour estimer l'effet du nested (voir P18). Objectif : comparer **les fonctionnalités et la facilité d'exploitation**, pas les performances brutes.
 
+## Correspondance avec les fonctions VMware (tableau blanc)
+Les six briques VMware listées au tableau blanc et leur équivalent chez nous. Point de départ : chacun vérifie dans la documentation officielle de sa version et note la date de consultation.
+
+| VMware | Proxmox VE | XCP-ng | Hyper-V (Windows Server) | Test | Critère |
+|---|---|---|---|---|---|
+| vCenter Server (gestion centralisée) | Interface web de chaque nœud (pas de serveur central) | Xen Orchestra | Cluster de basculement + Windows Admin Center | P02, P04 (observation) | E2 |
+| vMotion | Migration en ligne | Migration à chaud du pool | Live Migration | P06 | T2 |
+| vSphere HA | Gestionnaire HA | HA du pool (heartbeat) | Rôle clusterisé | P10 | T1 |
+| DRS (équilibrage) | Ordonnanceur du cluster (selon version) | Plugin d'équilibrage de Xen Orchestra | Équilibrage des VM (Windows Server récent), SCVMM en option payante | non testé — DOC (P19 en option) | T2 (observation) |
+| vSAN (hyperconvergé) | Ceph ou ZFS répliqué | XOSTOR (à évaluer) | Storage Spaces Direct (Datacenter) | P05 | T3 |
+| Veeam + VADP (sauvegarde) | Proxmox Backup Server (compat. Veeam à vérifier) | Sauvegarde Xen Orchestra (compat. Veeam à vérifier) | Windows Server Backup / Veeam | P08 | T5, G3 |
+
+vMotion (P06), HA (P10), vSAN (P05) et la sauvegarde (P08) sont **testés**. Le DRS et la qualité de vCenter ne sont **pas testés** : documentés sur sources officielles (DOC), vCenter étant observé via P02 et P04. XCP-ng et Hyper-V demandent un outil de gestion en plus (Xen Orchestra, Windows Admin Center), Proxmox non — à écrire dans le rapport. *« Veeam + VADP » lu sur la photo du tableau, écriture ambiguë : à confirmer avec l'enseignant.*
+
 ## Conditions communes
 - **VM de test.** `VM-L` : Linux Debian stable, 2 vCPU, 2 Go, 20 Go. `VM-W` : Windows Server (licence/évaluation fournie par le responsable), 4 vCPU, 4 Go, 40 Go, avec les pilotes/outils invités de la solution. Même spécification pour tout le monde.
 - **Hôtes de test.** Au moins **2 hôtes** par solution (nested) pour migration, réplication, HA ; plus un arbitre/témoin si la solution l'exige (quorum). Dimensionnement exact à arbitrer dans `06-plan-repartition.md` (RAM des Dell).
