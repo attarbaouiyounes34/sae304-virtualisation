@@ -1,0 +1,16 @@
+date,technicien,tache,jira,duree_h,solution
+2026-12-07,Florent,"Connexion au dépôt, Jira, Google Doc partagé (estimé)",KAN-7,2.0,commun
+2026-12-07,Florent,"Préparation du plan, comparaison des solutions et choix des technos (estimé)",KAN-8,2.0,commun
+2026-12-07,Florent,Répartition des tâches dans le groupe (estimé),KAN-9,0.5,commun
+2026-12-07,Florent,Lecture de la doc ESXi nested (vSphere en témoin) (estimé),KAN-47,1.5,commun
+2026-12-08,Florent,Commit de la doc vSphere sur GitHub (estimé),KAN-22,1.5,commun
+2026-12-08,Florent,Installation de CachyOS sur le poste (estimé),KAN-7,2.0,commun
+2026-12-08,Florent,Suite de l'installation du poste : DNS (estimé),KAN-7,2.0,commun
+2026-12-08,Florent,"Paquets nécessaires : paru, corosync (estimé)",KAN-7,1.5,commun
+2026-12-09,Florent,Choix Proxmox ou Incus (estimé),KAN-8,0.5,commun
+2026-12-09,Florent,"Vérification de host2 : nested AMD-V, RAM, ZFS, réseau (estimé)",KAN-10,1.0,proxmox
+2026-12-09,Florent,"ISO Proxmox 9.3, VM pve1 (201) et pve2 (202), première installation (estimé)",KAN-48,2.5,proxmox
+2026-12-09,Florent,"Réinstallation de pve1 et pve2 sur le VLAN 30, DNS, accès SSH via host2 (estimé)",KAN-48,2.5,proxmox
+2026-12-09,Florent,"Réseaux internes cluster (VLAN 100) et Ceph (VLAN 200), cluster pvecm, snapshots (estimé)",KAN-49,1.5,proxmox
+2026-12-10,Florent,"Protocole de test, VM-L, migrations sur VLAN 100, essai 1 de migration à chaud P06 (estimé)",KAN-50,4.0,proxmox
+2026-12-13,Florent,"Travail perso à domicile : lecture GitHub, commits et pull requests (estimé)",KAN-61,1.5,commun
