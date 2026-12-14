@@ -2,34 +2,55 @@
 
 Alternatives open source à VMware vSphere Enterprise pour échapper au vendor lock-in. Trois techniciens, trois Dell, virtualisation imbriquée (nested) sur un socle Proxmox VE.
 
+## Équipe
+
 | Technicien | GitHub | Rôle | Branche |
 |---|---|---|---|
 | Younes | [@attarbaouiyounes34](https://github.com/attarbaouiyounes34) | XCP-ng 8.3 + Xen Orchestra | `younes/xcpng` |
 | Maxime | [@zombiexcool](https://github.com/zombiexcool) | Hyper-V sur Windows Server | `maxime/hyperv` |
-| Florent | [@florentyoussef-crypto](https://github.com/florentyoussef-crypto) | Proxmox VE nested, stockage, référence vSphere | `florent/esxi-stockage` |
+| Florent | [@florentyoussef-crypto](https://github.com/florentyoussef-crypto) | ESXi nested (témoin), stockage, socle Proxmox | `florent/esxi-stockage` |
 
-vSphere est une référence **documentaire, non testée** (pas de licence) : chaque valeur cite une source datée.
+Proxmox VE est le **socle commun** des trois solutions comparées. Côté vSphere : **vCenter et les fonctions de cluster restent documentaires** (pas de licence) ; seul un **ESXi standalone** sert de **témoin limité** (licence d'évaluation 60 jours, un hôte, sans cluster).
 
-## Documentation
+## Par où commencer
 
-| Guide | Contenu |
-|---|---|
-| [Plan C](docs/plan-C.md) | architecture retenue, répartition, protocole de test, limites du nested |
-| [Pourquoi le plan C](docs/pourquoi-plan-C.md) | pourquoi les plans A et B ont été écartés |
-| [Méthodologie](docs/methodologie/) | grille de critères, barème, protocole de test, cadre financier |
-| [Socle Proxmox](docs/Proxmox.md) | installation, ZFS, cluster, notes du socle commun |
-| [Accès distant Tailscale](docs/tailscale-config.md) | deux subnet routers LXC, accès au labo depuis l'extérieur, test de bascule |
-| [Référence vSphere](docs/vsphere-reference/) | fonctionnalités et tarifs, sources datées |
-| [Comparatif stockage](docs/stockage/comparatif-stockage.md) | ZFS, Ceph, NFS/iSCSI |
-| [Annexes](docs/annexes/_TEMPLATE.md) | modèle d'annexe : technicien, date, temps passé, ticket Jira |
-| [Mini-enquête](docs/enquete/) | retours de professionnels et d'anciens étudiants |
-| [Données](data/) | temps passé, scores des plans et des scénarios |
-| [Diagrammes](scripts/radar.py) | génération des diagrammes en araignée |
-| [Contribuer](CONTRIBUTING.md) | branches, commits, pull requests |
+- **[Index complet de la documentation](docs/README.md)** — toute l'arborescence `docs/` avec une description par fichier.
+- **Choix du projet** : [Plan C retenu](docs/plan-C.md) · [Pourquoi les plans A et B ont été écartés](docs/pourquoi-plan-C.md).
+- **Évaluations chiffrées** : [choix du plan](docs/evaluation-plans.md) · [choix du scénario](docs/evaluation-scenarios.md) (diagrammes en araignée).
+- **Méthode** : [dossier méthodologie](docs/methodologie/) — grille de critères, barème, protocole, TCO, limites.
+- **Fiches par solution** : [Proxmox](docs/documentation/proxmox/) · [Hyper-V](docs/documentation/hyperv/) · [XCP-ng](docs/documentation/xcpng/).
+- **Spécialités** : [comparatif stockage](docs/stockage/) · [référence vSphere](docs/vsphere-reference/) · [mini-enquête](docs/enquete/).
+- **Mise en place** : [socle Proxmox](docs/Proxmox.md) · [accès distant Tailscale](docs/tailscale-config.md).
+- **Preuves et suivi** : [annexes](docs/annexes/) · [données (temps, scores)](data/) · [rapport](docs/rapport.md) · [contribuer](CONTRIBUTING.md).
+
+## Arborescence du dépôt
+
+```
+docs/
+  plan-C.md, pourquoi-plan-C.md          choix du plan retenu / plans écartés
+  evaluation-plans.md, evaluation-scenarios.md   évaluations chiffrées + diagrammes radar
+  rapport.md                             rapport final (source du PDF)
+  methodologie/                          grille, barème, protocole, TCO, limites (voir son README)
+  documentation/                         fiches DOC par solution : proxmox/, hyperv/, xcpng/
+  annexes/                               guides d'installation et journaux de tests (preuves)
+  stockage/                              comparatif ZFS / Ceph / NFS-iSCSI
+  vsphere-reference/                     référence vSphere documentaire (grille, sources)
+  enquete/                               mini-enquête + veille web
+  Proxmox.md                             socle Proxmox (installation, ZFS, cluster)
+  tailscale-config.md                    accès distant au labo
+  images/, schemas/                      captures d'écran et schémas
+data/
+  temps.csv + temps-<nom>.csv            suivi du temps (complet et par personne)
+  criteres.csv, scores-*.csv             grille de notation et scores (source des radars)
+scripts/
+  radar.py                               génère les diagrammes en araignée
+configs/                                 configurations réseau réellement utilisées
+CONTRIBUTING.md                          conventions de branches, commits et pull requests
+```
 
 ## Règles
 
-- Une branche par personne et par thème, jamais de commit direct sur `main`.
-- Commits : `type(zone): message [KAN-xx]`, fusion des PR avec « Create a merge commit ».
+- Une branche par personne et par thème.
+- Commits : `type(zone): message [KAN-xx]`, fusion des pull requests avec « Create a merge commit ».
 - Chaque session : mettre à jour `data/temps.csv`.
 - Aucun mot de passe, clé ou token dans le dépôt.
