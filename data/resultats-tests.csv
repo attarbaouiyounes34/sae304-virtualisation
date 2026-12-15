@@ -32,3 +32,14 @@ date,technicien,solution,contexte,test_id,mesure,valeur,unite,essai,preuve,comme
 2026-12-14,Florent,proxmox,nested,P02,tache_d_redemarrage,0.8,s,1,docs/images/proxmox-nested/P02-04-grille-chrono.png,ligne de commande ; 0 erreur
 2026-12-14,Florent,proxmox,nested,P02,tache_e_clone_complet,4.2,s,1,docs/images/proxmox-nested/P02-04-grille-chrono.png,ligne de commande ; 0 erreur
 2026-12-14,Florent,proxmox,nested,P12,import_vsphere,ND,,,,pas d'export VMware le 14/12 ; test repris par Younes
+2026-12-14,Maxime,hyperv,nested,P04,detection_panne_noeud,45,s,1,docs/images/hyperv/30-hyperv-cluster-HVCLU.png,Test-Cluster 2 noeuds ; qm stop -> Down
+2026-12-14,Maxime,hyperv,nested,P05,ecriture_s2d_proprietaire,90,Mo/s,1,docs/annexes/hyperv-journal-tests.md,S2D Vol1 miroir ReFS (noeud proprietaire)
+2026-12-14,Maxime,hyperv,nested,P05,ecriture_s2d_non_proprietaire,64,Mo/s,1,docs/annexes/hyperv-journal-tests.md,acces par le reseau (SMB)
+2026-12-14,Maxime,hyperv,nested,P05,coupure_proprietaire_pendant_ecriture,38,s,1,docs/annexes/hyperv-journal-tests.md,ecriture reprend apres bascule du volume
+2026-12-14,Maxime,hyperv,nested,P06,migration_live,4.7,s,1,docs/annexes/hyperv-journal-tests.md,indisponibilite 1.0s (evenement 20415)
+2026-12-14,Maxime,hyperv,nested,P06,indisponibilite_live,1.0,s,1,docs/annexes/hyperv-journal-tests.md,mesuree par Hyper-V
+2026-12-14,Maxime,hyperv,nested,P06,migration_rapide,1.9,s,1,docs/annexes/hyperv-journal-tests.md,quick migration
+2026-12-14,Maxime,hyperv,nested,P06,migration_stockage,19.5,s,1,docs/annexes/hyperv-journal-tests.md,disque 10 Go dynamique
+2026-12-14,Maxime,hyperv,nested,P10,rto_defaut,250,s,1,docs/annexes/hyperv-journal-tests.md,periode de resilience 240s par defaut
+2026-12-14,Maxime,hyperv,nested,P10,rto_resilience_30s,41,s,1,docs/annexes/hyperv-journal-tests.md,ResiliencyDefaultPeriod=30
+2026-12-14,Maxime,hyperv,nested,P10,retour_auto_proprietaire,27,s,1,docs/annexes/hyperv-journal-tests.md,AutoFailback vers proprietaire prefere
