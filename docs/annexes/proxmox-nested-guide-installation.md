@@ -31,6 +31,10 @@ Installer deux hyperviseurs Proxmox VE à l'intérieur de VM du socle Proxmox (`
 - ISO Proxmox VE 9.3 téléversée sur le socle, **empreinte vérifiée** avant installation.
 - Trois réseaux prévus : VLAN 30 gestion, VLAN 100 cluster/migration, VLAN 200 stockage.
 
+Vérification du socle (virtualisation imbriquée active, adresses libres) :
+![](../images/proxmox-nested/P01-04-verif-host2.png)
+![](../images/proxmox-nested/P01-05-nested-actif-ip-libres.png)
+
 ## Manipulations
 
 ### 1. Vérifier l'empreinte de l'ISO
@@ -39,11 +43,21 @@ Installer deux hyperviseurs Proxmox VE à l'intérieur de VM du socle Proxmox (`
   sha256sum proxmox-ve_9.3.iso   # comparer à l'empreinte officielle
   ```
 - **Pourquoi :** s'assurer que le média n'est pas corrompu avant d'installer.
+- **Preuve :**
+![](../images/proxmox-nested/P01-01-somme-controle.png)
+![](../images/proxmox-nested/P01-06-iso-telechargee.png)
 
 ### 2. Créer la VM hôte et installer Proxmox
-- **Action :** créer la VM (CPU `host`, disque ZFS, cartes sur les ponts VLAN-aware), démarrer sur l'ISO, installer Proxmox VE 9.3.
-- **Résultat obtenu :** `pveversion` confirme la version 9.3 installée.
-- **Preuve (le socle et ses VM) :** ![](../images/infra/proxmox-routeur-dns/10-machines-virtuelles.png)
+- **Action :** créer la VM (CPU `host`, disque ZFS, carte sur le pont VLAN-aware), démarrer sur l'ISO, installer Proxmox VE 9.3.
+- **Résultat obtenu :** `pveversion` confirme la version 9.3.
+- **Preuves (création, carte réseau, installeur, écran final, version) :**
+![](../images/proxmox-nested/P01-07-creation-vm-nested.png)
+![](../images/proxmox-nested/P01-08-carte-reseau-vlan30.png)
+![](../images/proxmox-nested/P01-09-installeur-reseau.png)
+![](../images/proxmox-nested/P01-10-installeur-resume.png)
+![](../images/proxmox-nested/P01-11-installation-reussie.png)
+![](../images/proxmox-nested/P01-02-ecran-final.png)
+![](../images/proxmox-nested/P01-03-version.png)
 
 ### 3. Corriger l'ordre de démarrage
 - **Commande :**
@@ -51,10 +65,24 @@ Installer deux hyperviseurs Proxmox VE à l'intérieur de VM du socle Proxmox (`
   qm set <id> --boot order='scsi0;ide2'
   ```
 - **Pourquoi :** la case « Automatically reboot » laissée cochée faisait redémarrer la VM **sur l'ISO** ; on force le disque en premier.
+- **Preuve :**
+![](../images/proxmox-nested/P01-12-ordre-demarrage.png)
 
-### 4. Réseau : ponts VLAN-aware et adresses des nœuds
-- **Action :** placer les cartes des VM sur les ponts VLAN-aware du socle (VLAN 30/100/200), adresser chaque nœud (`pve1 = .11`, `pve2 = .12` sur chaque VLAN).
-- **Preuve (ponts VLAN du socle) :** ![](../images/infra/proxmox-routeur-dns/06-ponts-vlan-host1.png)
+### 4. Première connexion et test réseau
+- **Action :** se connecter au nœud, vérifier l'accès réseau (ping de la passerelle).
+- **Preuve :**
+![](../images/proxmox-nested/P01-13-connexion-ping-passerelle.png)
+
+## Configuration du banc
+
+Mise en place des réseaux (VLAN 30 gestion, réseaux internes des nœuds, passerelle `.253`) et des points de retour (snapshots) :
+
+![](../images/proxmox-nested/CFG-01-host2-vlan30-echec.png)
+![](../images/proxmox-nested/CFG-02-host2-vlan30-ok.png)
+![](../images/proxmox-nested/CFG-03-pve1-reseaux-internes.png)
+![](../images/proxmox-nested/CFG-04-pve2-ping-vlan100-200.png)
+![](../images/proxmox-nested/CFG-06-passerelle-253.png)
+![](../images/proxmox-nested/CFG-05-snapshots.png)
 
 ## Vérifications
 
@@ -66,9 +94,7 @@ Installer deux hyperviseurs Proxmox VE à l'intérieur de VM du socle Proxmox (`
 
 ## Résultat et preuves
 
-Deux hôtes Proxmox imbriqués opérationnels, réunis dans le cluster `sae-nested`, prêts pour les tests de stockage et de migration.
-
-![](../images/infra/proxmox-routeur-dns/01-cluster-proxmox.png)
+Deux hôtes Proxmox imbriqués opérationnels, réunis dans le cluster `sae-nested`, prêts pour les tests de stockage et de migration. Preuves détaillées par test dans `proxmox-nested-journal-tests.md`.
 
 ## Problèmes rencontrés et solutions
 
@@ -76,6 +102,8 @@ Deux hôtes Proxmox imbriqués opérationnels, réunis dans le cluster `sae-nest
 |---|---|---|---|---|
 | 1 | Mot de passe root refusé après installation | Touche morte `^` mal interprétée dans la console noVNC | Réinstallation, puis travail en SSH depuis host2 | ~20 min |
 | 2 | La VM redémarre sur l'ISO | Case « Automatically reboot » laissée cochée | `qm set <id> --boot order='scsi0;ide2'` | ~10 min |
+
+![](../images/proxmox-nested/INC-01-console-login-refuse.png)
 
 ## Durée réelle
 

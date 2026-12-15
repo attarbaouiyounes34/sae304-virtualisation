@@ -15,6 +15,13 @@
 - **VM-W** : pas encore créée au 14/12 (pas d'ISO Windows Server sur host2) ; prévue le 15/12 pour P02 et P08.
 - **Réserve nested** : toutes les durées sont mesurées dans des VM imbriquées ; elles servent à comparer les fonctions, pas les performances.
 
+
+**Incidents du banc (captures) :**
+
+![](../images/proxmox-nested/INC-01-console-login-refuse.png)
+![](../images/proxmox-nested/INC-02-dns-bloque.png)
+![](../images/proxmox-nested/INC-03-dns-retabli.png)
+![](../images/proxmox-nested/INC-04-vm-201-24go-32vcpu.png)
 ## Suivi
 
 | Test | Intitulé | Critère | Prio | Nested | Jira | Statut | Date | Durée (h) |
@@ -110,6 +117,23 @@ time qm clone 300 301 --name vm-p02-clone --full                                
 **Problèmes et résolution :** lors d'un premier passage, le changement de VLAN sans préciser l'adresse MAC a été mis en attente (nouvelle carte réseau). En gardant la même MAC, il s'applique à chaud, comme au P03. Mot de passe root de l'interface propre à chaque nœud (PAM local) : à connaître pour pve1 et pour pve2.
 **Note proposée (critère) :** à compléter ; **relecteur :** nom
 
+
+**Captures :**
+
+![](../images/proxmox-nested/P02-01-vm-l-creee.png)
+![](../images/proxmox-nested/P02-02-vm-w-creee.png)
+![](../images/proxmox-nested/P02-03-outils-invites-vm-w.png)
+![](../images/proxmox-nested/P02-03-outils-invites.png)
+![](../images/proxmox-nested/P02-04-grille-chrono.png)
+![](../images/proxmox-nested/P02-05-image-debian.png)
+![](../images/proxmox-nested/P02-06-import-disque.png)
+![](../images/proxmox-nested/P02-07-vm-l-ping.png)
+![](../images/proxmox-nested/P02-08-vm-w-iso-telechargees.png)
+![](../images/proxmox-nested/P02-09-vm-w-creation.png)
+![](../images/proxmox-nested/P02-10-vm-w-installation-langue.png)
+![](../images/proxmox-nested/P02-11-vm-w-pilote-vioscsi.png)
+![](../images/proxmox-nested/P02-12-vm-w-disque-visible.png)
+![](../images/proxmox-nested/P02-13-vm-w-reseau-ping.png)
 ### P03 : Réseau : VLAN, trunk, isolation
 | Champ | Valeur |
 |---|---|
@@ -155,6 +179,13 @@ ssh debian@192.168.30.21 "ping -c 4 -W 1 192.168.30.22"
 **Problèmes et résolution :** une commande lancée depuis pve2 au lieu de host2 a échoué (`Permission denied`, la clé SSH de VM-L est celle de host2) ; relancée depuis host2.
 **Note proposée (critère) :** à compléter ; **relecteur :** nom
 
+
+**Captures :**
+
+![](../images/proxmox-nested/P03-01-config-reseau.png)
+![](../images/proxmox-nested/P03-02-ping-ok.png)
+![](../images/proxmox-nested/P03-03-ping-isole.png)
+![](../images/proxmox-nested/P03-04-trunk-socle.png)
 ### P04 : Cluster/pool de 2 hôtes
 | Champ | Valeur |
 |---|---|
@@ -183,6 +214,15 @@ pvecm status
 **Problèmes et résolution :** `pvecm add` via 10.10.10.11 échouait (vérification du nom d'hôte), résolu en passant par l'IP de gestion avec `--link0` sur le VLAN 100.
 **Note proposée (critère) :** à compléter ; **relecteur :** nom
 
+
+**Captures :**
+
+![](../images/proxmox-nested/P04-01-etat-cluster.png)
+![](../images/proxmox-nested/P04-02-deux-noeuds.png)
+![](../images/proxmox-nested/P04-03-quorum.png)
+![](../images/proxmox-nested/P04-04-creation-cluster.png)
+![](../images/proxmox-nested/P04-05-erreur-certificat.png)
+![](../images/proxmox-nested/P04-06-etat-cluster-qdevice.png)
 ### P05 : Stockage partagé + option répliquée/hyperconvergée
 | Champ | Valeur |
 |---|---|
@@ -218,6 +258,17 @@ pvesr run --id 101-0 --verbose
 **Problèmes et résolution :** à compléter
 **Note proposée (critère) :** à compléter ; **relecteur :** nom
 
+
+**Captures :**
+
+![](../images/proxmox-nested/P05-01-stockage-partage.png)
+![](../images/proxmox-nested/P05-02-vm-sur-stockage.png)
+![](../images/proxmox-nested/P05-03-option-repliquee.png)
+![](../images/proxmox-nested/P05-04-lecture-ecriture.png)
+![](../images/proxmox-nested/P05-05-nas-obs-nfs-qnetd.png)
+![](../images/proxmox-nested/P05-06-pools-zrepl.png)
+![](../images/proxmox-nested/P05-07-creation-replication.png)
+![](../images/proxmox-nested/P05-08-creation-nas-obs.png)
 ### P06 : Migration à chaud (avec et sans stockage partagé)
 | Champ | Valeur |
 |---|---|
@@ -251,6 +302,24 @@ qm migrate 100 pve2 --online --with-local-disks
 **Problèmes et résolution :** `local-lvm` trop petit pour la migration avec disques locaux : disque système de pve agrandi de 40 Go puis `pvresize` et `lvextend`.
 **Note proposée (critère) :** à compléter ; **relecteur :** nom
 
+
+**Captures :**
+
+![](../images/proxmox-nested/P06-01-tache-migration-essai2.png)
+![](../images/proxmox-nested/P06-01-tache-migration-essai3.png)
+![](../images/proxmox-nested/P06-01-tache-migration-nfs-essai1.png)
+![](../images/proxmox-nested/P06-01-tache-migration-nfs-essai2.png)
+![](../images/proxmox-nested/P06-01-tache-migration-nfs-essai3.png)
+![](../images/proxmox-nested/P06-01-tache-migration.png)
+![](../images/proxmox-nested/P06-02-ping-pendant-essai2.png)
+![](../images/proxmox-nested/P06-02-ping-pendant-essai3.png)
+![](../images/proxmox-nested/P06-02-ping-pendant.png)
+![](../images/proxmox-nested/P06-03-ping-sans-stockage-essai2.png)
+![](../images/proxmox-nested/P06-03-ping-sans-stockage-essai3.png)
+![](../images/proxmox-nested/P06-03-ping-sans-stockage.png)
+![](../images/proxmox-nested/P06-04-reseau-migration.png)
+![](../images/proxmox-nested/P06-05-echec-place.png)
+![](../images/proxmox-nested/P06-06-stockage-agrandi.png)
 ### P07 : Snapshots
 | Champ | Valeur |
 |---|---|
@@ -304,6 +373,21 @@ sha256sum temoin.txt temoin.bin
 **Problèmes et résolution :** PVE 9.3 refuse d'écraser un invité différent par `qmrestore --force` (protection d'identité) : la VM 101 est supprimée avant chaque restauration.
 **Note proposée (critère) :** à compléter ; **relecteur :** nom
 
+
+**Captures :**
+
+![](../images/proxmox-nested/P08-01-tache-sauvegarde-essais2-3.png)
+![](../images/proxmox-nested/P08-01-tache-sauvegarde.png)
+![](../images/proxmox-nested/P08-02-tache-restauration-essais2-3.png)
+![](../images/proxmox-nested/P08-02-tache-restauration.png)
+![](../images/proxmox-nested/P08-03-empreintes-avant.png)
+![](../images/proxmox-nested/P08-03-empreintes.png)
+![](../images/proxmox-nested/P08-04-refus-identite-invite.png)
+![](../images/proxmox-nested/P08-05-vm-w-empreintes-avant.png)
+![](../images/proxmox-nested/P08-06-vm-w-sauvegardes-serie2.png)
+![](../images/proxmox-nested/P08-06-vm-w-sauvegardes.png)
+![](../images/proxmox-nested/P08-07-vm-w-restauration.png)
+![](../images/proxmox-nested/P08-08-vm-w-empreintes-apres.png)
 ### P09 : Réplication asynchrone et RPO réel
 | Champ | Valeur |
 |---|---|
@@ -370,6 +454,19 @@ ha-manager status; journalctl -u pve-ha-crm --since '-15 min' | grep -iE 'fence|
 
 **Note proposée (critère) :** à compléter ; **relecteur :** nom
 
+
+**Captures :**
+
+![](../images/proxmox-nested/P10-02-ping-coupure-essai2.png)
+![](../images/proxmox-nested/P10-02-ping-coupure-essai3.png)
+![](../images/proxmox-nested/P10-02-ping-coupure.png)
+![](../images/proxmox-nested/P10-03-journal-ha-essai2.png)
+![](../images/proxmox-nested/P10-03-journal-ha-essai3.png)
+![](../images/proxmox-nested/P10-03-journal-ha.png)
+![](../images/proxmox-nested/P10-04-vm-redemarree.png)
+![](../images/proxmox-nested/P10-05-incident-modifs-en-attente-202.png)
+![](../images/proxmox-nested/P10-06-incident-taches-pve2.png)
+![](../images/proxmox-nested/P10-07-incident-qmreboot-202.png)
 ### P11 : PRA : reprise sur « site de repli » simulé
 | Champ | Valeur |
 |---|---|
