@@ -1,62 +1,55 @@
 # SAÉ 3.04 — Des alternatives à VMware vSphere
 
-**En une phrase :** depuis le rachat de VMware par Broadcom, les licences vSphere coûtent beaucoup plus cher. On a donc testé *pour de vrai* trois autres solutions de virtualisation — **Proxmox VE**, **XCP-ng** et **Hyper-V** — pour voir laquelle pourrait remplacer vSphere dans une salle comme la nôtre, et à quel prix.
+Depuis le rachat de VMware par Broadcom, les licences vSphere coûtent beaucoup plus cher. Ce projet teste en conditions réelles trois autres solutions de virtualisation — **Proxmox VE**, **XCP-ng** et **Hyper-V** — pour déterminer laquelle pourrait remplacer vSphere dans une salle comme la nôtre, et à quel coût.
 
-Trois techniciens, trois serveurs Dell, le tout monté en **virtualisation imbriquée** (chaque hyperviseur tourne dans une VM) sur un socle **Proxmox** commun. vSphere sert de **référence** : vCenter est documenté (pas de licence au département) et un ESXi « témoin » limité sert de point de comparaison.
+Trois techniciens, trois serveurs Dell, le tout monté en virtualisation imbriquée (chaque hyperviseur tourne dans une VM) sur un socle Proxmox commun. vSphere sert de référence : vCenter est documenté (pas de licence au département) et un ESXi « témoin » limité sert de point de comparaison.
 
-> BUT Réseaux & Télécoms — IUT de Béziers · rendu Classroom le **11/12/2026**.
+BUT Réseaux & Télécoms — IUT de Béziers. Rendu Classroom le 11/12/2026.
 
----
+## L'équipe
 
-## 👥 L'équipe
-
-| Technicien | GitHub | Sa partie |
+| Technicien | GitHub | Partie |
 |---|---|---|
-| **Younes** | [@attarbaouiyounes34](https://github.com/attarbaouiyounes34) | XCP-ng + coordination (README, GitHub, Jira) |
-| **Maxime** | [@zombiexcool](https://github.com/zombiexcool) | Hyper-V : cluster, stockage S2D, migration, haute dispo |
-| **Florent** | [@florentyoussef-crypto](https://github.com/florentyoussef-crypto) | Proxmox nested, stockage, réseau (Cisco/HPE), référence vSphere |
+| Younes | [@attarbaouiyounes34](https://github.com/attarbaouiyounes34) | XCP-ng et coordination (README, GitHub, Jira) |
+| Maxime | [@zombiexcool](https://github.com/zombiexcool) | Hyper-V : cluster, stockage S2D, migration, haute disponibilité |
+| Florent | [@florentyoussef-crypto](https://github.com/florentyoussef-crypto) | Proxmox nested, stockage, réseau (Cisco/HPE), référence vSphere |
 
----
+## Documents à lire
 
-## 📖 À lire en premier (dans l'ordre)
+Parcours conseillé, du cadrage aux résultats :
 
-Si vous découvrez le projet, suivez ce parcours :
+| # | Document | Ce que vous y trouverez |
+|---|---|---|
+| 1 | [Choix du projet](docs/plan-C.md) · [pistes écartées](docs/pourquoi-plan-C.md) | Pourquoi comparer ces trois solutions, et comment |
+| 2 | [Méthodologie](docs/methodologie/) | Grille de critères, barème et protocole des tests |
+| 3 | [Journal Proxmox VE](docs/annexes/proxmox-nested-journal-tests.md) | Tests et mesures Proxmox — Florent ([guide d'installation](docs/annexes/proxmox-nested-guide-installation.md)) |
+| 4 | [Journal Hyper-V](docs/annexes/hyperv-journal-tests.md) | Tests et mesures Hyper-V — Maxime ([guide d'installation](docs/annexes/hyperv-guide-installation.md)) |
+| 5 | [Journal XCP-ng](docs/annexes/xcpng-journal-tests.md) | Tests et mesures XCP-ng — Younes ([guide d'installation](docs/annexes/xcpng-guide-installation.md)) |
+| 6 | [Compte rendu réseau](docs/infra-reseau-cr.md) | Câblage, VLAN, agrégats LACP, routeur/NAT, DNS, sauvegardes PBS, carte 3D |
+| 7 | [Évaluation des plans](docs/evaluation-plans.md) · [des scénarios](docs/evaluation-scenarios.md) | Comparaisons notées (diagrammes en araignée) |
+| 8 | [Comparatif stockage](docs/stockage/comparatif-stockage.md) | Les options de stockage face à face |
+| 9 | [Mini-enquête et veille](docs/enquete/) | Avis de professionnels et veille technique |
+| 10 | [Rapport final](docs/rapport.md) | La synthèse rendue |
 
-1. **Pourquoi ce projet et comment on s'y prend** → [`docs/plan-C.md`](docs/plan-C.md) (le plan retenu) et [`docs/pourquoi-plan-C.md`](docs/pourquoi-plan-C.md) (pourquoi on a écarté les autres pistes).
-2. **Comment on note** → [`docs/methodologie/`](docs/methodologie/) : la [grille de critères](docs/methodologie/01-grille-criteres.md), le [barème](docs/methodologie/02-bareme-notation.md) et le [protocole des tests](docs/methodologie/03-protocole-test.md).
-3. **Les résultats des tests** (ce qu'on a réellement mesuré sur le banc) :
-   - 🟩 Proxmox VE → [`journal`](docs/annexes/proxmox-nested-journal-tests.md) · [guide d'install](docs/annexes/proxmox-nested-guide-installation.md)
-   - 🟦 Hyper-V → [`journal`](docs/annexes/hyperv-journal-tests.md) · [guide d'install](docs/annexes/hyperv-guide-installation.md)
-   - 🟧 XCP-ng → [`journal`](docs/annexes/xcpng-journal-tests.md) · [guide d'install](docs/annexes/xcpng-guide-installation.md)
-4. **Le réseau de la salle** → [`docs/infra-reseau-cr.md`](docs/infra-reseau-cr.md) : câblage, VLAN, agrégats LACP, routeur/NAT, DNS, sauvegardes PBS et la carte 3D « iso2mesh ».
-5. **Les comparaisons chiffrées** → [choix du plan](docs/evaluation-plans.md) et [choix du scénario](docs/evaluation-scenarios.md) (diagrammes en araignée), et le [comparatif stockage](docs/stockage/comparatif-stockage.md).
-6. **L'avis des pros** → [`docs/enquete/`](docs/enquete/) : mini-enquête auprès d'intervenants + veille web.
-7. **Le rapport final** → [`docs/rapport.md`](docs/rapport.md).
+Index complet et détaillé de la documentation : [docs/README.md](docs/README.md).
 
-👉 **Index complet et détaillé de toute la doc : [`docs/README.md`](docs/README.md).**
-
----
-
-## 🗂️ Où est quoi, en bref
+## Organisation du dépôt
 
 ```
 docs/
-├── plan-C.md, pourquoi-plan-C.md   → le choix du projet
-├── methodologie/                   → critères, barème, protocole des tests
-├── annexes/                        → guides d'install + journaux de tests (Proxmox, Hyper-V, XCP-ng)
-├── infra-reseau-cr.md              → compte rendu réseau (Cisco / HPE / Proxmox)
-├── evaluation-*.md                 → comparaisons notées (radars)
-├── stockage/                       → comparatif des solutions de stockage
-├── enquete/                        → mini-enquête pro + veille web
-├── vsphere-reference/              → ce qui sert de référence vSphere
-├── images/                         → captures (infra, hyperv) + radars
-└── rapport.md                      → le rapport
-data/                               → mesures, temps passé, scores (CSV)
+  plan-C.md, pourquoi-plan-C.md    choix du projet
+  methodologie/                    critères, barème, protocole
+  annexes/                         guides d'installation et journaux de tests
+  infra-reseau-cr.md               compte rendu réseau (Cisco / HPE / Proxmox)
+  evaluation-*.md                  comparaisons notées
+  stockage/                        comparatif stockage
+  enquete/                         mini-enquête et veille
+  vsphere-reference/               référence vSphere
+  images/                          captures (infra, Hyper-V) et radars
+  rapport.md                       rapport final
+data/                              mesures, temps passé, scores (CSV)
 ```
 
----
+## Contribuer
 
-## 🤝 Contribuer
-
-Une branche par personne (`younes/…`, `maxime/…`, `florent/…`), commits au format
-`type(zone): message [KAN-xx]`, et fusion dans `main` par pull request. Le suivi des tâches est sur Jira (projet **KAN**).
+Une branche par personne (`younes/…`, `maxime/…`, `florent/…`), commits au format `type(zone): message [KAN-xx]`, fusion dans `main` par pull request. Le suivi des tâches est sur Jira (projet **KAN**).
