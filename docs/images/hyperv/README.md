@@ -12,3 +12,12 @@ Relevées le 15/12/2026 sur le banc Hyper-V (VM imbriquées sur le socle Proxmox
 | `hyperv-2-session-verrouillee.png`, `hyperv-dc-session-verrouillee.png` | Sessions Windows verrouillées (preuve d'état) |
 
 Détails et mesures : [`../../annexes/hyperv-journal-tests.md`](../../annexes/hyperv-journal-tests.md).
+
+## Aperçu
+
+Supervision des nœuds Hyper-V (Uptime-Kuma, 20 sondes dont 5 pour Hyper-V) :
+![Sondes Uptime-Kuma](31-kuma-sondes.png)
+
+Sessions Windows verrouillées (preuve d'état des nœuds et du contrôleur de domaine) :
+![Session verrouillée (nœud)](hyperv-2-session-verrouillee.png)
+![Session verrouillée (contrôleur de domaine)](hyperv-dc-session-verrouillee.png)
