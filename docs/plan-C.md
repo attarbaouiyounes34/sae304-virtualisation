@@ -55,4 +55,4 @@ Le nested ajoute une couche : on compare les fonctionnalités et la facilité d'
 3. Installer Proxmox et le cluster, tous ensemble.
 4. Phase nested, par technicien.
 5. Protocole de test, analyse financière, mini-enquête.
-6. Rapport, oral, remise à blanc.
+6. Rapport final et remise à blanc des serveurs (**pas d'oral prévu**).
