@@ -1,56 +1,62 @@
-# SAÉ 3.04 : infrastructure virtualisée
+# SAÉ 3.04 — Des alternatives à VMware vSphere
 
-Alternatives open source à VMware vSphere Enterprise pour échapper au vendor lock-in. Trois techniciens, trois Dell, virtualisation imbriquée (nested) sur un socle Proxmox VE.
+**En une phrase :** depuis le rachat de VMware par Broadcom, les licences vSphere coûtent beaucoup plus cher. On a donc testé *pour de vrai* trois autres solutions de virtualisation — **Proxmox VE**, **XCP-ng** et **Hyper-V** — pour voir laquelle pourrait remplacer vSphere dans une salle comme la nôtre, et à quel prix.
 
-## Équipe
+Trois techniciens, trois serveurs Dell, le tout monté en **virtualisation imbriquée** (chaque hyperviseur tourne dans une VM) sur un socle **Proxmox** commun. vSphere sert de **référence** : vCenter est documenté (pas de licence au département) et un ESXi « témoin » limité sert de point de comparaison.
 
-| Technicien | GitHub | Rôle | Branche |
-|---|---|---|---|
-| Younes | [@attarbaouiyounes34](https://github.com/attarbaouiyounes34) | XCP-ng 8.3 + Xen Orchestra | `younes/xcpng` |
-| Maxime | [@zombiexcool](https://github.com/zombiexcool) | Hyper-V sur Windows Server | `maxime/hyperv` |
-| Florent | [@florentyoussef-crypto](https://github.com/florentyoussef-crypto) | ESXi nested (témoin), stockage, socle Proxmox | `florent/esxi-stockage` |
+> BUT Réseaux & Télécoms — IUT de Béziers · rendu Classroom le **11/12/2026**.
 
-Proxmox VE est le **socle commun** des trois solutions comparées. Côté vSphere : **vCenter et les fonctions de cluster restent documentaires** (pas de licence) ; seul un **ESXi standalone** sert de **témoin limité** (licence d'évaluation 60 jours, un hôte, sans cluster).
+---
 
-## Par où commencer
+## 👥 L'équipe
 
-- **[Index complet de la documentation](docs/README.md)** — toute l'arborescence `docs/` avec une description par fichier.
-- **Choix du projet** : [Plan C retenu](docs/plan-C.md) · [Pourquoi les plans A et B ont été écartés](docs/pourquoi-plan-C.md).
-- **Évaluations chiffrées** : [choix du plan](docs/evaluation-plans.md) · [choix du scénario](docs/evaluation-scenarios.md) (diagrammes en araignée).
-- **Méthode** : [dossier méthodologie](docs/methodologie/) — grille de critères, barème, protocole, TCO, limites.
-- **Fiches par solution** : [Proxmox](docs/documentation/proxmox/) · [Hyper-V](docs/documentation/hyperv/) · [XCP-ng](docs/documentation/xcpng/).
-- **Spécialités** : [comparatif stockage](docs/stockage/) · [référence vSphere](docs/vsphere-reference/) · [mini-enquête](docs/enquete/).
-- **Mise en place** : [socle Proxmox](docs/Proxmox.md) · [accès distant Tailscale](docs/tailscale-config.md).
-- **Preuves et suivi** : [annexes](docs/annexes/) · [données (temps, scores)](data/) · [rapport](docs/rapport.md) · [contribuer](CONTRIBUTING.md).
+| Technicien | GitHub | Sa partie |
+|---|---|---|
+| **Younes** | [@attarbaouiyounes34](https://github.com/attarbaouiyounes34) | XCP-ng + coordination (README, GitHub, Jira) |
+| **Maxime** | [@zombiexcool](https://github.com/zombiexcool) | Hyper-V : cluster, stockage S2D, migration, haute dispo |
+| **Florent** | [@florentyoussef-crypto](https://github.com/florentyoussef-crypto) | Proxmox nested, stockage, réseau (Cisco/HPE), référence vSphere |
 
-## Arborescence du dépôt
+---
+
+## 📖 À lire en premier (dans l'ordre)
+
+Si vous découvrez le projet, suivez ce parcours :
+
+1. **Pourquoi ce projet et comment on s'y prend** → [`docs/plan-C.md`](docs/plan-C.md) (le plan retenu) et [`docs/pourquoi-plan-C.md`](docs/pourquoi-plan-C.md) (pourquoi on a écarté les autres pistes).
+2. **Comment on note** → [`docs/methodologie/`](docs/methodologie/) : la [grille de critères](docs/methodologie/01-grille-criteres.md), le [barème](docs/methodologie/02-bareme-notation.md) et le [protocole des tests](docs/methodologie/03-protocole-test.md).
+3. **Les résultats des tests** (ce qu'on a réellement mesuré sur le banc) :
+   - 🟩 Proxmox VE → [`journal`](docs/annexes/proxmox-nested-journal-tests.md) · [guide d'install](docs/annexes/proxmox-nested-guide-installation.md)
+   - 🟦 Hyper-V → [`journal`](docs/annexes/hyperv-journal-tests.md) · [guide d'install](docs/annexes/hyperv-guide-installation.md)
+   - 🟧 XCP-ng → [`journal`](docs/annexes/xcpng-journal-tests.md) · [guide d'install](docs/annexes/xcpng-guide-installation.md)
+4. **Le réseau de la salle** → [`docs/infra-reseau-cr.md`](docs/infra-reseau-cr.md) : câblage, VLAN, agrégats LACP, routeur/NAT, DNS, sauvegardes PBS et la carte 3D « iso2mesh ».
+5. **Les comparaisons chiffrées** → [choix du plan](docs/evaluation-plans.md) et [choix du scénario](docs/evaluation-scenarios.md) (diagrammes en araignée), et le [comparatif stockage](docs/stockage/comparatif-stockage.md).
+6. **L'avis des pros** → [`docs/enquete/`](docs/enquete/) : mini-enquête auprès d'intervenants + veille web.
+7. **Le rapport final** → [`docs/rapport.md`](docs/rapport.md).
+
+👉 **Index complet et détaillé de toute la doc : [`docs/README.md`](docs/README.md).**
+
+---
+
+## 🗂️ Où est quoi, en bref
 
 ```
 docs/
-  plan-C.md, pourquoi-plan-C.md          choix du plan retenu / plans écartés
-  evaluation-plans.md, evaluation-scenarios.md   évaluations chiffrées + diagrammes radar
-  rapport.md                             rapport final (source du PDF)
-  methodologie/                          grille, barème, protocole, TCO, limites (voir son README)
-  documentation/                         fiches DOC par solution : proxmox/, hyperv/, xcpng/
-  annexes/                               guides d'installation et journaux de tests (preuves)
-  stockage/                              comparatif ZFS / Ceph / NFS-iSCSI
-  vsphere-reference/                     référence vSphere documentaire (grille, sources)
-  enquete/                               mini-enquête + veille web
-  Proxmox.md                             socle Proxmox (installation, ZFS, cluster)
-  tailscale-config.md                    accès distant au labo
-  images/, schemas/                      captures d'écran et schémas
-data/
-  temps.csv + temps-<nom>.csv            suivi du temps (complet et par personne)
-  criteres.csv, scores-*.csv             grille de notation et scores (source des radars)
-scripts/
-  radar.py                               génère les diagrammes en araignée
-configs/                                 configurations réseau réellement utilisées
-CONTRIBUTING.md                          conventions de branches, commits et pull requests
+├── plan-C.md, pourquoi-plan-C.md   → le choix du projet
+├── methodologie/                   → critères, barème, protocole des tests
+├── annexes/                        → guides d'install + journaux de tests (Proxmox, Hyper-V, XCP-ng)
+├── infra-reseau-cr.md              → compte rendu réseau (Cisco / HPE / Proxmox)
+├── evaluation-*.md                 → comparaisons notées (radars)
+├── stockage/                       → comparatif des solutions de stockage
+├── enquete/                        → mini-enquête pro + veille web
+├── vsphere-reference/              → ce qui sert de référence vSphere
+├── images/                         → captures (infra, hyperv) + radars
+└── rapport.md                      → le rapport
+data/                               → mesures, temps passé, scores (CSV)
 ```
 
-## Règles
+---
 
-- Une branche par personne et par thème.
-- Commits : `type(zone): message [KAN-xx]`, fusion des pull requests avec « Create a merge commit ».
-- Chaque session : mettre à jour `data/temps.csv`.
-- Aucun mot de passe, clé ou token dans le dépôt.
+## 🤝 Contribuer
+
+Une branche par personne (`younes/…`, `maxime/…`, `florent/…`), commits au format
+`type(zone): message [KAN-xx]`, et fusion dans `main` par pull request. Le suivi des tâches est sur Jira (projet **KAN**).
