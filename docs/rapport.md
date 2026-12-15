@@ -1,7 +1,7 @@
 ---
 title: "Étude d'alternatives à VMware vSphere"
 subtitle: "SAÉ 3.04 — BUT Réseaux & Télécoms"
-author: ["Younes", "Maxime"]
+author: ["Younes", "Maxime", "Florent"]
 date: "2026"
 ---
 
