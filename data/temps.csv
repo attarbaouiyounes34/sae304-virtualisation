@@ -63,3 +63,10 @@ date,technicien,tache,jira,duree_h,solution
 2026-12-13,Maxime,"Travail perso à domicile : lecture GitHub, commits et pull requests (estimé)",KAN-61,1.5,commun
 2026-12-13,Florent,"Travail perso à domicile : lecture GitHub, commits et pull requests (estimé)",KAN-61,1.5,commun
 2026-12-14,Younes,Installation XCP-ng 8.3 nested,KAN-39,0.9,xcpng
+2026-12-14,Florent,"Vérifications du banc, passerelle .253, VM nas-obs (NFS commun + QDevice), P05 stockage partagé et réplication ZFS (estimé)",KAN-49,1.5,proxmox
+2026-12-14,Florent,"P06 migration à chaud avec stockage partagé, 3 essais (estimé)",KAN-50,0.5,proxmox
+2026-12-14,Florent,"P08 sauvegarde vzdump et restauration, 3 essais + empreintes (estimé)",KAN-68,0.5,proxmox
+2026-12-14,Florent,"P10 HA : QDevice, 3 coupures de nœud, incident reboot pve2 (estimé)",KAN-50,1.5,proxmox
+2026-12-14,Florent,"P03 trunk VLAN, pont VLAN aware, test d'isolation (estimé)",KAN-68,0.5,proxmox
+2026-12-14,Florent,"Accès à l'interface du nested (tunnel SSH, sessions) et P02 en ligne de commande (estimé)",KAN-50,2.5,proxmox
+2026-12-14,Florent,"Rédaction du journal de tests, captures, CSV (estimé)",KAN-50,1.0,proxmox
