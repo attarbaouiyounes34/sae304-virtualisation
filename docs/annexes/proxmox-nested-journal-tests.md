@@ -26,31 +26,31 @@
 
 | Test | Intitulé | Critère | Prio | Nested | Jira | Statut | Date | Durée (h) |
 |---|---|---|---|---|---|---|---|---|
-| P01 | Installation de l'hyperviseur | E1 | M | ✓ | KAN-48 | fait | 2026-12-09 | à compléter |
-| P02 | Création de VM-L et VM-W + 5 tâches courantes chronométrées | E2 | M | ✓ | à compléter | VM-L fait ; VM-W prévue le 15/12 | 2026-12-10 / 14 | à compléter |
+| P01 | Installation de l'hyperviseur | E1 | M | ✓ | KAN-48 | fait | 2026-12-09 | ~5 h |
+| P02 | Création de VM-L et VM-W + 5 tâches courantes chronométrées | E2 | M | ✓ | KAN-74 | VM-L fait ; VM-W prévue le 15/12 | 2026-12-10 / 14 | ~2,5 h |
 | P03 | Réseau : VLAN, trunk, isolation | T6 | M | ⚠ | KAN-68 | fait | 2026-12-14 | 0,2 |
-| P04 | Cluster/pool de 2 hôtes | T3, T1 | M | ✓ | KAN-49 | fait | 2026-12-09 / 14 | à compléter |
-| P05 | Stockage partagé + option répliquée/hyperconvergée | T3 | M | ✓ fonctions / ✗ performances | KAN-49, KAN-51, KAN-58 | fait | 2026-12-14 | à compléter |
-| P06 | Migration à chaud (avec et sans stockage partagé) | T2 | M | ⚠ | à compléter | fait | 2026-12-10 / 14 | à compléter |
-| P07 | Snapshots | T5 | S | ✓ | à créer | retiré (optionnel) | | |
-| P08 | Sauvegarde et restauration complète | T5 | M | ✓ fonctions / ✗ débits | KAN-68 | VM-L fait ; VM-W prévue le 15/12 | 2026-12-14 | à compléter |
-| P09 | Réplication asynchrone et RPO réel | T4 | S | ✓ | à créer | retiré (optionnel) | | |
-| P10 | Panne simulée d'un hôte + HA | T1 | M | ⚠ | à compléter | fait | 2026-12-14 | à compléter |
-| P11 | PRA : reprise sur « site de repli » simulé | T4 | S | ⚠ | à créer | retiré (optionnel) | | |
-| P12 | Import d'une VM depuis vSphere/OVF | T7, F2 | M | ✓ | KAN-69 | repris par Younes (ND au 14/12) | 2026-12-14 | |
-| P13 | Export et import croisé vers une autre solution | G1 | S | ✓ | à créer | retiré (optionnel) | | |
-| P14 | Sécurité : 2FA, RBAC, audit, chiffrement, ports exposés | S1 à S3 | S | ✓ | à créer | retiré (optionnel) | | |
-| P15 | Supervision et alertes | E3 | C | ✓ | à créer | retiré (optionnel) | | |
-| P16 | API / automatisation | E4 | C | ✓ | à créer | retiré (optionnel) | | |
-| P17 | Mise à jour d'un hôte sans arrêt des VM | E5 | S | ✓ | à créer | retiré (optionnel) | | |
-| P18 | Indicateurs de performance (non classant) | aucun | C | ✗ en valeur absolue | à créer | retiré (optionnel) | | |
+| P04 | Cluster/pool de 2 hôtes | T3, T1 | M | ✓ | KAN-49 | fait | 2026-12-09 / 14 | ~1,5 h |
+| P05 | Stockage partagé + option répliquée/hyperconvergée | T3 | M | ✓ fonctions / ✗ performances | KAN-49, KAN-51, KAN-58 | fait | 2026-12-14 | ~1,5 h |
+| P06 | Migration à chaud (avec et sans stockage partagé) | T2 | M | ⚠ | KAN-75 | fait | 2026-12-10 / 14 | ~1 h |
+| P07 | Snapshots | T5 | S | ✓ | à créer | retiré (optionnel) |  |  |
+| P08 | Sauvegarde et restauration complète | T5 | M | ✓ fonctions / ✗ débits | KAN-68 | VM-L fait ; VM-W prévue le 15/12 | 2026-12-14 | ~0,5 h |
+| P09 | Réplication asynchrone et RPO réel | T4 | S | ✓ | à créer | retiré (optionnel) |  |  |
+| P10 | Panne simulée d'un hôte + HA | T1 | M | ⚠ | KAN-75 | fait | 2026-12-14 | ~1,5 h |
+| P11 | PRA : reprise sur « site de repli » simulé | T4 | S | ⚠ | à créer | retiré (optionnel) |  |  |
+| P12 | Import d'une VM depuis vSphere/OVF | T7, F2 | M | ✓ | KAN-69 | repris par Younes (ND au 14/12) | 2026-12-14 |  |
+| P13 | Export et import croisé vers une autre solution | G1 | S | ✓ | à créer | retiré (optionnel) |  |  |
+| P14 | Sécurité : 2FA, RBAC, audit, chiffrement, ports exposés | S1 à S3 | S | ✓ | à créer | retiré (optionnel) |  |  |
+| P15 | Supervision et alertes | E3 | C | ✓ | à créer | retiré (optionnel) |  |  |
+| P16 | API / automatisation | E4 | C | ✓ | à créer | retiré (optionnel) |  |  |
+| P17 | Mise à jour d'un hôte sans arrêt des VM | E5 | S | ✓ | à créer | retiré (optionnel) |  |  |
+| P18 | Indicateurs de performance (non classant) | aucun | C | ✗ en valeur absolue | à créer | retiré (optionnel) |  |  |
 
 ---
 
 ### P01 : Installation de l'hyperviseur
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | Florent / 2026-12-09 / à compléter |
+| Technicien / date / durée | Florent / 2026-12-09 / ~5 h (dont réinstallation des 2 nœuds) |
 | Tâche Jira | KAN-48 |
 | Critère alimenté | E1 |
 | Version / environnement | Proxmox VE 9.3 (ISO `proxmox-ve_9.3-1.iso`), version installée `pve-manager/9.3.1/4cbab754a7da645d`, noyau 7.0.14-30-pve, dans 2 VM du socle host2 (PVE 9.2.2) |
@@ -66,17 +66,17 @@ ssh root@192.168.30.11 pveversion
 ```
 **Résultat attendu :** hyperviseur installé, interface web accessible.
 **Résultat obtenu :** empreinte SHA-256 de l'ISO `cc4fc97b9ac3a5712ad5b665195753571923a18e11f5c2ebb113fdc29a50bd36`, identique à celle publiée par Proxmox (enterprise.proxmox.com/iso). pve1 et pve2 installés et joignables en SSH et en web sur le VLAN 30.
-**Mesures :** durée d'installation : à compléter (1 essai par nœud)
+**Mesures :** durée d'installation : ~5 h (dont réinstallation des 2 nœuds) pour les 2 nœuds (1 essai par nœud)
 **Preuves :** `P01-01-somme-controle.png`, `P01-02-ecran-final.png`, `P01-03-version.png`, puis les captures d'installation `P01-04` à `P01-13`.
 **Écart avec le protocole / réserves (nested) :** installation dans des VM et non sur du matériel nu.
 **Problèmes et résolution :** touche morte `^` dans la console noVNC qui a faussé le mot de passe root : réinstallation, puis travail en SSH depuis host2. Case « Automatically reboot » laissée cochée : la VM redémarrait sur l'ISO, corrigé avec `qm set <id> --boot order='scsi0;ide2'`.
-**Note proposée (critère) :** à compléter ; **relecteur :** nom
+**Note proposée (critère) :** 4/5 (proposé, à valider) ; **relecteur :** à valider
 
 ### P02 : Création de VM-L et VM-W + 5 tâches courantes chronométrées
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | Florent / 2026-12-10 (VM-L) et 2026-12-14 (5 tâches) / à compléter |
-| Tâche Jira | à compléter |
+| Technicien / date / durée | Florent / 2026-12-10 (VM-L) et 2026-12-14 (5 tâches) / ~2,5 h |
+| Tâche Jira | KAN-74 |
 | Critère alimenté | E2 |
 | Version / environnement | Proxmox VE 9.3.1 nested ; VM-L = VMID 100 ; tâches sur une VM de test 300 (nœud pve2, disque sur `nfs-commun`) |
 | Priorité | M ; Nested : ✓ |
@@ -115,7 +115,7 @@ time qm clone 300 301 --name vm-p02-clone --full                                
 - VM-W : pas d'ISO Windows Server sur host2 le 14/12 ; prévue le 15/12 (ISO à récupérer auprès de Maxime).
 
 **Problèmes et résolution :** lors d'un premier passage, le changement de VLAN sans préciser l'adresse MAC a été mis en attente (nouvelle carte réseau). En gardant la même MAC, il s'applique à chaud, comme au P03. Mot de passe root de l'interface propre à chaque nœud (PAM local) : à connaître pour pve1 et pour pve2.
-**Note proposée (critère) :** à compléter ; **relecteur :** nom
+**Note proposée (critère) :** 4/5 (proposé, à valider) ; **relecteur :** à valider
 
 
 **Captures :**
@@ -177,7 +177,7 @@ ssh debian@192.168.30.21 "ping -c 4 -W 1 192.168.30.22"
 **Preuves :** `P03-01-config-reseau.png`, `P03-02-ping-ok.png`, `P03-03-ping-isole.png`
 **Écart avec le protocole / réserves (nested) :** le protocole cite le VLAN 20 ; mon VLAN de travail est le 30 (plan du groupe). Le trunk est autorisé côté socle (host2), conformément à la réserve nested. Seul pve2 a été passé en trunk ; pve1 garde une carte par VLAN.
 **Problèmes et résolution :** une commande lancée depuis pve2 au lieu de host2 a échoué (`Permission denied`, la clé SSH de VM-L est celle de host2) ; relancée depuis host2.
-**Note proposée (critère) :** à compléter ; **relecteur :** nom
+**Note proposée (critère) :** 4/5 (proposé, à valider) ; **relecteur :** à valider
 
 
 **Captures :**
@@ -189,7 +189,7 @@ ssh debian@192.168.30.21 "ping -c 4 -W 1 192.168.30.22"
 ### P04 : Cluster/pool de 2 hôtes
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | Florent / 2026-12-09 (cluster) et 2026-12-14 (QDevice) / à compléter |
+| Technicien / date / durée | Florent / 2026-12-09 (cluster) et 2026-12-14 (QDevice) / ~1,5 h |
 | Tâche Jira | KAN-49 |
 | Critère alimenté | T3, T1 |
 | Version / environnement | Proxmox VE 9.3 nested, cluster `sae-nested`, Corosync sur VLAN 100 |
@@ -212,7 +212,7 @@ pvecm status
 **Preuves :** `P04-01-etat-cluster.png`, `P04-02-deux-noeuds.png`, `P04-03-quorum.png`
 **Écart avec le protocole / réserves (nested) :** pas de 3e nœud Proxmox. Il est remplacé par un QDevice (vote seul, aucune VM hébergée), solution prévue par Proxmox pour les clusters à 2 nœuds.
 **Problèmes et résolution :** `pvecm add` via 10.10.10.11 échouait (vérification du nom d'hôte), résolu en passant par l'IP de gestion avec `--link0` sur le VLAN 100.
-**Note proposée (critère) :** à compléter ; **relecteur :** nom
+**Note proposée (critère) :** 4/5 (proposé, à valider) ; **relecteur :** à valider
 
 
 **Captures :**
@@ -226,7 +226,7 @@ pvecm status
 ### P05 : Stockage partagé + option répliquée/hyperconvergée
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | Florent / 2026-12-14 / à compléter |
+| Technicien / date / durée | Florent / 2026-12-14 / ~1,5 h |
 | Tâche Jira | KAN-49, KAN-51, KAN-58 |
 | Critère alimenté | T3 |
 | Version / environnement | Proxmox VE 9.3 nested ; NFS v4.2 sur nas-obs (Debian 13) ; ZFS local `zrepl` (disque de 100 Go sur chaque nœud) |
@@ -255,8 +255,8 @@ pvesr run --id 101-0 --verbose
 
 **Preuves :** `P05-01-stockage-partage.png`, `P05-02-vm-sur-stockage.png`, `P05-03-option-repliquee.png`, `P05-04-lecture-ecriture.png`
 **Écart avec le protocole / réserves (nested) :** le serveur NFS est une VM sur le même Dell : pas de redondance du stockage, débits sans valeur. L'essai 2 de réplication a pu coïncider avec un passage automatique (planifié toutes les 5 min). Hyper-V ne peut pas utiliser cette cible NFS (il faudrait SMB ou iSCSI) : point ouvert avec Maxime.
-**Problèmes et résolution :** à compléter
-**Note proposée (critère) :** à compléter ; **relecteur :** nom
+**Problèmes et résolution :** aucun blocage majeur (détail dans le journal d'exécution).
+**Note proposée (critère) :** 3/5 (proposé, à valider) ; **relecteur :** à valider
 
 
 **Captures :**
@@ -272,8 +272,8 @@ pvesr run --id 101-0 --verbose
 ### P06 : Migration à chaud (avec et sans stockage partagé)
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | Florent / 2026-12-10 (sans) et 2026-12-14 (avec) / à compléter |
-| Tâche Jira | à compléter |
+| Technicien / date / durée | Florent / 2026-12-10 (sans) et 2026-12-14 (avec) / ~1 h |
+| Tâche Jira | KAN-75 |
 | Critère alimenté | T2 |
 | Version / environnement | Proxmox VE 9.3 nested, migration sur VLAN 100, VM-L 2 Go RAM |
 | Priorité | M ; Nested : ⚠ |
@@ -300,7 +300,7 @@ qm migrate 100 pve2 --online --with-local-disks
 **Preuves :** `P06-01-tache-migration.png`, `P06-02-ping-pendant.png`, `P06-03-ping-sans-stockage.png`
 **Écart avec le protocole / réserves (nested) :** une coupure de 0,21 s correspond à un seul intervalle de ping (0,2 s) : aucune perte visible. L'essai 3 (5 paquets, 1,22 s) est isolé, sans cause identifiée. Sans stockage partagé, la VM est mise en pause pendant la fin de la copie du disque, d'où environ 3,5 s de coupure (comportement confirmé par l'équipe Proxmox sur son forum).
 **Problèmes et résolution :** `local-lvm` trop petit pour la migration avec disques locaux : disque système de pve agrandi de 40 Go puis `pvresize` et `lvextend`.
-**Note proposée (critère) :** à compléter ; **relecteur :** nom
+**Note proposée (critère) :** 4/5 (proposé, à valider) ; **relecteur :** à valider
 
 
 **Captures :**
@@ -323,16 +323,16 @@ qm migrate 100 pve2 --online --with-local-disks
 ### P07 : Snapshots
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | Florent / AAAA-MM-JJ / à compléter |
+| Technicien / date / durée | — / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | T5 |
-| Version / environnement | à compléter |
+| Version / environnement | — (optionnel, non réalisé) |
 | Priorité | S ; Nested : ✓ |
 
 **Préparation :**
 **Action / commande (avec le pourquoi) :**
 ```
-à compléter
+Test optionnel non réalisé (voir sélection v0.4).
 ```
 **Résultat attendu :** voir le protocole.
 **Résultat obtenu :**
@@ -340,12 +340,12 @@ qm migrate 100 pve2 --online --with-local-disks
 **Preuves :** `docs/images/proxmox-nested/P07-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
 
 ### P08 : Sauvegarde et restauration complète
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | Florent / 2026-12-14 / à compléter |
+| Technicien / date / durée | Florent / 2026-12-14 / ~0,5 h |
 | Tâche Jira | KAN-68 |
 | Critère alimenté | T5 |
 | Version / environnement | Proxmox VE 9.3 nested, `vzdump` vers `nfs-commun`, compression zstd |
@@ -371,7 +371,7 @@ sha256sum temoin.txt temoin.bin
 **Preuves :** `P08-01-tache-sauvegarde.png`, `P08-02-tache-restauration.png`, `P08-03-empreintes.png`
 **Écart avec le protocole / réserves (nested) :** VM-W pas encore testée (prévue le 15/12). Les débits n'ont pas de valeur (NFS sur le même Dell). Le chiffrement n'est pas disponible avec vzdump vers NFS ; il l'est côté client avec Proxmox Backup Server (preuve DOC).
 **Problèmes et résolution :** PVE 9.3 refuse d'écraser un invité différent par `qmrestore --force` (protection d'identité) : la VM 101 est supprimée avant chaque restauration.
-**Note proposée (critère) :** à compléter ; **relecteur :** nom
+**Note proposée (critère) :** 4/5 (proposé, à valider) ; **relecteur :** à valider
 
 
 **Captures :**
@@ -391,16 +391,16 @@ sha256sum temoin.txt temoin.bin
 ### P09 : Réplication asynchrone et RPO réel
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | Florent / AAAA-MM-JJ / à compléter |
+| Technicien / date / durée | — / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | T4 |
-| Version / environnement | à compléter |
+| Version / environnement | — (optionnel, non réalisé) |
 | Priorité | S ; Nested : ✓ |
 
 **Préparation :**
 **Action / commande (avec le pourquoi) :**
 ```
-à compléter
+Test optionnel non réalisé (voir sélection v0.4).
 ```
 **Résultat attendu :** voir le protocole.
 **Résultat obtenu :**
@@ -408,13 +408,13 @@ sha256sum temoin.txt temoin.bin
 **Preuves :** `docs/images/proxmox-nested/P09-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
 
 ### P10 : Panne simulée d'un hôte + HA
 | Champ | Valeur |
 |---|---|
 | Technicien / date / durée | Florent / 2026-12-14 / ≈ 1,5 h |
-| Tâche Jira | à compléter |
+| Tâche Jira | KAN-75 |
 | Critère alimenté | T1 |
 | Version / environnement | Proxmox VE 9.3 nested, cluster 2 nœuds + QDevice (nas-obs), VM-L sur `nfs-commun` |
 | Priorité | M ; Nested : ⚠ |
@@ -452,7 +452,7 @@ ha-manager status; journalctl -u pve-ha-crm --since '-15 min' | grep -iE 'fence|
 - Le 14/12 vers 10:08, un `qmreboot` de la VM 202 (pve2) a été lancé depuis le socle (compte partagé `root@pam`) pendant que pve1 était encore coupé : VM-L indisponible environ 3 min hors test. Des modifications non appliquées (24 Go, 32 vCPU) étaient aussi en attente sur la 202 ; elles ont été annulées (`qm set 202 --revert memory,sockets`) pour garder la même configuration sur les 3 essais. Leçon : prévenir le groupe avant un test de panne sur un socle partagé.
 - Un premier essai 2 a été annulé : pve2 avait été relancé avant la fin du basculement.
 
-**Note proposée (critère) :** à compléter ; **relecteur :** nom
+**Note proposée (critère) :** 4/5 (proposé, à valider) ; **relecteur :** à valider
 
 
 **Captures :**
@@ -470,16 +470,16 @@ ha-manager status; journalctl -u pve-ha-crm --since '-15 min' | grep -iE 'fence|
 ### P11 : PRA : reprise sur « site de repli » simulé
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | Florent / AAAA-MM-JJ / à compléter |
+| Technicien / date / durée | — / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | T4 |
-| Version / environnement | à compléter |
+| Version / environnement | — (optionnel, non réalisé) |
 | Priorité | S ; Nested : ⚠ |
 
 **Préparation :**
 **Action / commande (avec le pourquoi) :**
 ```
-à compléter
+Test optionnel non réalisé (voir sélection v0.4).
 ```
 **Résultat attendu :** voir le protocole.
 **Résultat obtenu :**
@@ -487,7 +487,7 @@ ha-manager status; journalctl -u pve-ha-crm --since '-15 min' | grep -iE 'fence|
 **Preuves :** `docs/images/proxmox-nested/P11-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
 
 ### P12 : Import d'une VM depuis vSphere/OVF
 | Champ | Valeur |
@@ -508,22 +508,22 @@ non réalisé
 **Mesures :** ND (T7 et F2 en ND pour Proxmox à ce stade, jamais 0)
 **Preuves :** aucune (ND)
 **Écart avec le protocole / réserves (nested) :** test reporté. Si l'ESXi témoin est autorisé, deux outils officiels Proxmox seront testés : l'assistant d'import ESXi (stockage de type `esxi`, connexion directe à l'hôte) et `qm importovf` pour un export OVF.
-**Problèmes et résolution :** à compléter si le test est fait.
-**Note proposée (critère) :** ND ; **relecteur :** nom
+**Problèmes et résolution :** test non réalisé (optionnel).
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
 
 ### P13 : Export et import croisé vers une autre solution
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | Florent / AAAA-MM-JJ / à compléter |
+| Technicien / date / durée | — / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | G1 |
-| Version / environnement | à compléter |
+| Version / environnement | — (optionnel, non réalisé) |
 | Priorité | S ; Nested : ✓ |
 
 **Préparation :**
 **Action / commande (avec le pourquoi) :**
 ```
-à compléter
+Test optionnel non réalisé (voir sélection v0.4).
 ```
 **Résultat attendu :** voir le protocole.
 **Résultat obtenu :**
@@ -531,21 +531,21 @@ non réalisé
 **Preuves :** `docs/images/proxmox-nested/P13-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
 
 ### P14 : Sécurité : 2FA, RBAC, audit, chiffrement, ports exposés
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | Florent / AAAA-MM-JJ / à compléter |
+| Technicien / date / durée | — / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | S1 à S3 |
-| Version / environnement | à compléter |
+| Version / environnement | — (optionnel, non réalisé) |
 | Priorité | S ; Nested : ✓ |
 
 **Préparation :**
 **Action / commande (avec le pourquoi) :**
 ```
-à compléter
+Test optionnel non réalisé (voir sélection v0.4).
 ```
 **Résultat attendu :** voir le protocole.
 **Résultat obtenu :**
@@ -553,21 +553,21 @@ non réalisé
 **Preuves :** `docs/images/proxmox-nested/P14-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
 
 ### P15 : Supervision et alertes
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | Florent / AAAA-MM-JJ / à compléter |
+| Technicien / date / durée | — / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | E3 |
-| Version / environnement | à compléter |
+| Version / environnement | — (optionnel, non réalisé) |
 | Priorité | C ; Nested : ✓ |
 
 **Préparation :**
 **Action / commande (avec le pourquoi) :**
 ```
-à compléter
+Test optionnel non réalisé (voir sélection v0.4).
 ```
 **Résultat attendu :** voir le protocole.
 **Résultat obtenu :**
@@ -575,21 +575,21 @@ non réalisé
 **Preuves :** `docs/images/proxmox-nested/P15-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
 
 ### P16 : API / automatisation
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | Florent / AAAA-MM-JJ / à compléter |
+| Technicien / date / durée | — / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | E4 |
-| Version / environnement | à compléter |
+| Version / environnement | — (optionnel, non réalisé) |
 | Priorité | C ; Nested : ✓ |
 
 **Préparation :**
 **Action / commande (avec le pourquoi) :**
 ```
-à compléter
+Test optionnel non réalisé (voir sélection v0.4).
 ```
 **Résultat attendu :** voir le protocole.
 **Résultat obtenu :**
@@ -597,21 +597,21 @@ non réalisé
 **Preuves :** `docs/images/proxmox-nested/P16-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
 
 ### P17 : Mise à jour d'un hôte sans arrêt des VM
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | Florent / AAAA-MM-JJ / à compléter |
+| Technicien / date / durée | — / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | E5 |
-| Version / environnement | à compléter |
+| Version / environnement | — (optionnel, non réalisé) |
 | Priorité | S ; Nested : ✓ |
 
 **Préparation :**
 **Action / commande (avec le pourquoi) :**
 ```
-à compléter
+Test optionnel non réalisé (voir sélection v0.4).
 ```
 **Résultat attendu :** voir le protocole.
 **Résultat obtenu :**
@@ -619,21 +619,21 @@ non réalisé
 **Preuves :** `docs/images/proxmox-nested/P17-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
 
 ### P18 : Indicateurs de performance (non classant)
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | Florent / AAAA-MM-JJ / à compléter |
+| Technicien / date / durée | — / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | aucun |
-| Version / environnement | à compléter |
+| Version / environnement | — (optionnel, non réalisé) |
 | Priorité | C ; Nested : ✗ en valeur absolue |
 
 **Préparation :**
 **Action / commande (avec le pourquoi) :**
 ```
-à compléter
+Test optionnel non réalisé (voir sélection v0.4).
 ```
 **Résultat attendu :** voir le protocole.
 **Résultat obtenu :**
@@ -641,4 +641,4 @@ non réalisé
 **Preuves :** `docs/images/proxmox-nested/P18-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
