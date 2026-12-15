@@ -716,3 +716,48 @@ Accès : `http://10.202.96.8:3000/`. Vérification : les 18 panneaux du tableau 
 | Alertes | Les 7 règles Prometheus n'envoient aucune notification. | Il faut ouvrir Grafana pour les voir. |
 | SR-IOV | Disponible sur host2 seulement (BIOS de host1 : non exposé). Aucune VF créée. `nic2` porte l'administration, `nic3` est sans câble. | Pas utilisable en l'état pour la VM XCP-ng sur host1. |
 | Disponibilité du routeur | Le routeur NAT (CT 101) est sur host2, sans haute disponibilité. | Si host2 tombe, les VLANs perdent Internet jusqu'à son retour. |
+
+---
+
+## Captures (preuves)
+
+Relevées le 15/12/2026. Les images des dossiers « sorties de commandes » sont le texte réel de chaque commande mis en forme ; aucune ne contient de mot de passe.
+
+### Cluster, haute disponibilité et réplication
+![Cluster Proxmox](images/infra/proxmox-routeur-dns/01-cluster-proxmox.png)
+![Haute disponibilité](images/infra/proxmox-routeur-dns/02-haute-disponibilite.png)
+![Réplication ZFS](images/infra/proxmox-routeur-dns/03-replication-zfs.png)
+![Ressources des nœuds](images/infra/proxmox-routeur-dns/14-ressources-noeuds-proxmox.png)
+
+### Réseau du socle (agrégats LACP, ponts VLAN)
+![Bond LACP host1](images/infra/proxmox-routeur-dns/04-bond-lacp-host1.png)
+![Bond LACP host2](images/infra/proxmox-routeur-dns/05-bond-lacp-host2.png)
+![Ponts VLAN host1](images/infra/proxmox-routeur-dns/06-ponts-vlan-host1.png)
+
+### Stockage et sauvegardes
+![Stockage Proxmox](images/infra/proxmox-routeur-dns/07-stockage-proxmox.png)
+![Pool ZFS tank](images/infra/proxmox-routeur-dns/08-zfs-pool-tank.png)
+![Sauvegardes PBS](images/infra/proxmox-routeur-dns/09-sauvegardes-pbs.png)
+![Planification des sauvegardes](images/infra/proxmox-routeur-dns/15-sauvegardes-planification.png)
+![Machines virtuelles](images/infra/proxmox-routeur-dns/10-machines-virtuelles.png)
+
+### Routeur : NAT, DHCP, DNS
+![NAT nftables](images/infra/proxmox-routeur-dns/11-routeur-nat-nftables.png)
+![DHCP VLAN 40](images/infra/proxmox-routeur-dns/12-routeur-dhcp-vlan40.png)
+![DNS proxmox1.cloud.fr](images/infra/proxmox-routeur-dns/13-dns-proxmox1-cloud-fr.png)
+
+### Commutateurs Cisco et HPE
+![Cisco EtherChannel / trunk](images/infra/switchs-cisco-hpe/20-cisco-etherchannel-trunk.png)
+![Cisco STP / VLANs](images/infra/switchs-cisco-hpe/21-cisco-stp-vlans.png)
+![HPE agrégat / STP](images/infra/switchs-cisco-hpe/22-hpe-agregat-stp.png)
+
+### Supervision (Prometheus)
+![Cibles toutes UP](images/infra/supervision/prometheus-cibles-toutes-UP.png)
+![Règles d'alerte](images/infra/supervision/prometheus-regles-alertes.png)
+
+### Carte réseau 3D (iso2mesh)
+![Toutes les couches](images/infra/carte-iso2mesh/carte-1-toutes-les-couches.png)
+![Couche 1 — physique](images/infra/carte-iso2mesh/carte-2-couche1-physique.png)
+![Couche 2 — commutation](images/infra/carte-iso2mesh/carte-3-couche2-commutation.png)
+![Couche 3 — adressage](images/infra/carte-iso2mesh/carte-4-couche3-adressage.png)
+![Toutes les couches avec étiquettes](images/infra/carte-iso2mesh/carte-5-toutes-couches-avec-etiquettes.png)
