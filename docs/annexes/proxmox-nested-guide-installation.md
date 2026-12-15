@@ -1,59 +1,96 @@
-# Annexe : installation de Proxmox VE (nested) (modèle à compléter)
+# Annexe : installation de Proxmox VE (nested)
 
 | Champ | Valeur |
 |---|---|
 | Technicien | Florent (florentyoussef-crypto) |
-| Date | AAAA-MM-JJ (une date par séance) |
-| Temps passé | à compléter (détail dans `data/temps.csv`) |
-| Tâche Jira | à créer ou re-scoper : KAN-48, KAN-49, KAN-50 (aujourd'hui « ESXi ») ; liés : KAN-51 (comparatif stockage), KAN-16, KAN-36 |
-| Solution et version | Proxmox VE (nested dans Proxmox) + référent stockage : version exacte à relever |
-| Environnement | VM Proxmox imbriquées dans le cluster `g8cluster`, plage d'ID 400-499 ; CPU `host` ; 2 nœuds nested + arbitre éventuel (à confirmer par vos relevés réels) |
+| Date | 2026-12-09 |
+| Temps passé | voir `data/temps.csv` |
+| Tâche Jira | KAN-48 (P01 installation nested), épique KAN-32 |
+| Solution et version | Proxmox VE **9.3** (hôtes imbriqués) sur socle Proxmox VE 9.2.2 |
+| Environnement | VM nested `pve1` (ID 201) et `pve2` (ID 202) sur `host2`, cluster imbriqué `sae-nested` |
 | Branche | `florent/esxi-stockage` |
 
-> Modèle : `docs/annexes/_TEMPLATE.md`. Tout ce qui est écrit ici doit venir de vos manipulations réelles, avec preuve. Ne rien inventer.
+> Modèle : `docs/annexes/_TEMPLATE.md`. Tout vient de manipulations réelles, avec preuve. Mesures détaillées dans `proxmox-nested-journal-tests.md`.
 
 ## Objectif
-*À écrire avec vos mots, en deux phrases.*
+
+Installer deux hyperviseurs Proxmox VE à l'intérieur de VM du socle Proxmox (`host2`), pour comparer les fonctions de cluster, de stockage partagé et de migration sans mobiliser de serveur physique supplémentaire.
 
 ## Architecture / schéma
-*Schéma dans `docs/schemas/`, lien ici.*
+
 | Nom | Rôle | vCPU | RAM | Disque | VLAN | ID |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| pve1 | hôte Proxmox imbriqué (nœud 1) | host | — | ZFS local | 30 / 100 / 200 | 201 |
+| pve2 | hôte Proxmox imbriqué (nœud 2) | host | — | ZFS local | 30 / 100 / 200 | 202 |
+| nas-obs | NFS commun + arbitre QDevice | — | — | — | 30 | 400 |
 
 ## Prérequis
-- ISO Proxmox VE (noter la version exacte ; le socle bare metal est en 9.2.2 d'après le relevé, à comparer).
-- 2 nœuds nested au minimum pour cluster, migration, réplication et HA ; prévoir un arbitre (QDevice) pour le quorum.
-- Stockage : ZFS (réplication), Ceph (démonstratif, peu de nœuds), NFS/iSCSI ; disques virtuels dédiés ajoutés aux nœuds nested. Les résultats alimentent `docs/stockage/comparatif-stockage.md` (KAN-51).
-- Comparer chaque mesure avec le socle bare metal (P18) pour estimer l'effet du nested.
-- Outil de migration depuis VMware : assistant d'import ESXi ou `qm importovf` ; noter la version testée.
+
+- Virtualisation imbriquée active sur le socle (`cat /sys/module/kvm_amd/parameters/nested` = `1`).
+- Type de processeur de la VM réglé sur `host`.
+- ISO Proxmox VE 9.3 téléversée sur le socle, **empreinte vérifiée** avant installation.
+- Trois réseaux prévus : VLAN 30 gestion, VLAN 100 cluster/migration, VLAN 200 stockage.
 
 ## Manipulations
-### 1. *Titre de l'étape*
-- **Commande / action :**
+
+### 1. Vérifier l'empreinte de l'ISO
+- **Commande :**
+  ```bash
+  sha256sum proxmox-ve_9.3.iso   # comparer à l'empreinte officielle
   ```
-  à compléter
+- **Pourquoi :** s'assurer que le média n'est pas corrompu avant d'installer.
+
+### 2. Créer la VM hôte et installer Proxmox
+- **Action :** créer la VM (CPU `host`, disque ZFS, cartes sur les ponts VLAN-aware), démarrer sur l'ISO, installer Proxmox VE 9.3.
+- **Résultat obtenu :** `pveversion` confirme la version 9.3 installée.
+- **Preuve (le socle et ses VM) :** ![](../images/infra/proxmox-routeur-dns/10-machines-virtuelles.png)
+
+### 3. Corriger l'ordre de démarrage
+- **Commande :**
+  ```bash
+  qm set <id> --boot order='scsi0;ide2'
   ```
-- **Pourquoi :** *une phrase*
-- **Résultat attendu / obtenu :**
-- **Preuve :** `docs/images/proxmox-nested/01-description.png`
+- **Pourquoi :** la case « Automatically reboot » laissée cochée faisait redémarrer la VM **sur l'ISO** ; on force le disque en premier.
+
+### 4. Réseau : ponts VLAN-aware et adresses des nœuds
+- **Action :** placer les cartes des VM sur les ponts VLAN-aware du socle (VLAN 30/100/200), adresser chaque nœud (`pve1 = .11`, `pve2 = .12` sur chaque VLAN).
+- **Preuve (ponts VLAN du socle) :** ![](../images/infra/proxmox-routeur-dns/06-ponts-vlan-host1.png)
 
 ## Vérifications
 
+| # | Test | Attendu | Résultat |
+|---|---|---|---|
+| V1 | `pveversion` | 9.3 | OK |
+| V2 | accès à l'interface web des deux nœuds | ouverte sur le VLAN 30 | OK |
+| V3 | les deux nœuds forment le cluster `sae-nested` | 2 nœuds `online` | OK (voir P04) |
+
 ## Résultat et preuves
 
+Deux hôtes Proxmox imbriqués opérationnels, réunis dans le cluster `sae-nested`, prêts pour les tests de stockage et de migration.
+
+![](../images/infra/proxmox-routeur-dns/01-cluster-proxmox.png)
+
 ## Problèmes rencontrés et solutions
+
 | # | Symptôme | Cause trouvée | Résolution | Temps perdu |
 |---|---|---|---|---|
+| 1 | Mot de passe root refusé après installation | Touche morte `^` mal interprétée dans la console noVNC | Réinstallation, puis travail en SSH depuis host2 | ~20 min |
+| 2 | La VM redémarre sur l'ISO | Case « Automatically reboot » laissée cochée | `qm set <id> --boot order='scsi0;ide2'` | ~10 min |
 
 ## Durée réelle
+
 | Phase | Durée active | Durée d'attente |
 |---|---|---|
+| Installation des deux nœuds | voir `data/temps.csv` | téléchargements |
 
 ## Ce qu'on referait différemment
 
+Travailler en SSH dès le départ (la console noVNC a faussé le mot de passe root) et décocher « Automatically reboot » avant la première installation.
+
 ## Jugement
-Facilité d'installation (critère E1) : note proposée /5 et justification en une ligne. Note validée par (relecteur, date) :
+
+Facilité d'installation (critère E1) : **4/5** — installation rapide et classique, deux pièges mineurs (console noVNC, ordre de démarrage). Note validée par (relecteur, date) :
 
 ## Signature
-Florent, date, temps passé en heures.
+
+Florent, 2026-12-09, temps dans `data/temps.csv`.
