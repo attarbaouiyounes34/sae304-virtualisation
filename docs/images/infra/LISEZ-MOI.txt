@@ -1,0 +1,20 @@
+CAPTURES DE LA SAE (infrastructure salle 202) - relevees le 15/12/2026
+
+Ce dossier contient deux sortes d'images :
+
+VRAIES CAPTURES D'ECRAN
+  1-HyperV           Ecrans des 4 machines Windows (HyperV-1, -2, -3 et le controleur de domaine),
+                     pris depuis Proxmox (affichage virtuel des VM). HyperV-1 : ecran bleu avant le
+                     redemarrage, puis ecran de connexion apres.
+  2-Carte-iso2mesh   La carte des couches 1, 2 et 3 (page http://10.202.96.8/), affichee dans un navigateur.
+  3-Supervision      Prometheus : cibles surveillees et regles d'alerte.
+
+SORTIES DE COMMANDES RENDUES EN IMAGE (pas des captures d'ecran)
+  4-Proxmox-routeur-DNS      Cluster, HA, replication, LACP, stockage, sauvegardes (et leur planification),
+                             memoire des noeuds, routeur NAT, DHCP, DNS.
+  5-Switchs-Cisco-HPE        Agregats LACP, trunks, spanning-tree, relevees sur les consoles serie.
+  6-HyperV-cluster-et-Kuma   Cluster Hyper-V HVCLU (PowerShell) et les 20 sondes Uptime Kuma, dont les 5 ajoutees pour HyperV.
+  Le texte est la sortie reelle de chaque commande, mise en forme en image ; une mention en bas de chaque image le precise.
+
+Aucun mot de passe ni secret n'apparait dans ces images.
+Pas de capture des interfaces web Proxmox, Uptime Kuma et Grafana : elles demandent une connexion.
