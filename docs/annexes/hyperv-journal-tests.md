@@ -245,3 +245,70 @@ Move-ClusterVirtualMachineRole -Name vm-test -Node HyperV-2 -MigrationType Live
 
 **Limite à écrire dans le rapport :** les 3 hôtes Hyper-V sont sur le **même serveur physique (host1)**. Ce test valide la logique du cluster Windows, pas la résistance à la perte d'un serveur : si host1 tombe, les 3 tombent ensemble. Pour un test plus réaliste, déplacer HyperV-3 sur host2 (`qm migrate 107 host2 --online --with-local-disks`, environ 24 Go de RAM à transférer par le réseau 10G).
 
+## 8. Comment l'assistant peut exécuter les commandes Windows
+
+Sans accès, l'assistant prépare, vérifie côté Proxmox et documente, mais ne peut pas taper dans Windows. Trois moyens, du plus simple au plus lourd :
+1. **OpenSSH sur les 3 VM, avec clé** (recommandé, **préparé le 2026-12-14**) : une seule fois, dans la console de chaque VM, en PowerShell administrateur, taper la ligne ci-dessous. Elle télécharge le script `hyperv-acces-ssh.ps1` (même dossier que ce journal) depuis un petit serveur web temporaire de host1 et l'exécute. Le script active `sshd`, autorise **une seule clé publique dédiée** (`hyperv-tests@host1`, créée sur host1 pour cet usage, la clé privée ne quitte pas host1) et n'ouvre le port 22 qu'à host1 (`192.168.10.11`). Ensuite, toutes les commandes passent par SSH depuis host1, sans jamais saisir de mot de passe.
+   ```powershell
+   irm http://10.202.96.5:8099/hv.txt | iex
+   ```
+   - Chemin vérifié depuis le VLAN 40 (poste de test temporaire, via le NAT du routeur) : le script est téléchargeable (HTTP 200).
+   - Pour le lire avant de l'exécuter : `irm http://10.202.96.5:8099/hv.txt`.
+   - Côté host1 : serveur `python3 -m http.server 8099` limité à `10.202.96.5`, arrêt automatique après 2 h, à arrêter dès les 3 VM faites ; route temporaire `ip route replace 192.168.40.0/24 via 192.168.10.253 dev vmbr1.10` (perdue au redémarrage).
+   - **Retrait :** les 3 dernières lignes commentées du script (arrêt de `sshd`, suppression de la clé et de la règle de pare-feu).
+2. **Session ouverte dans la console Proxmox** : l'utilisateur ouvre une session administrateur sur chaque VM et la laisse ouverte ; l'assistant tape les commandes dans la console web.
+3. **L'utilisateur exécute lui-même** les blocs de ce document et colle les sorties, qui sont reportées dans les tableaux de tests.
+
+## 9. Risques et contraintes constatés
+
+| Sujet | Constat | Conséquence |
+|---|---|---|
+| Mémoire de host1 | 3 VM × 24 Go = 72 Go, 90 Go utilisés sur 125, 35 Go disponibles | Mieux qu'avant (113 Go), mais un contrôleur de domaine et des VM imbriquées au-dessus demandent de déplacer une VM vers host2 |
+| Disque de host1 | pool `tank` de 329 Go, 37 Go utilisés | Les disques de stockage partagé (option A) doivent aller sur host2 |
+| Même serveur physique | 104, 105 et 107 sont sur host1 | La HA testée n'est pas une vraie HA matérielle |
+| Sauvegarde | 3 VM de 32 Go sauvegardées chaque nuit sur g8 à 100 Mbit/s | Les sauvegardes complètes sont lentes ; chaque nuit, seules les modifications sont envoyées |
+| Pare-feu Windows | Il bloque ping et ports entrants par défaut | Les tests réseau côté Linux (ping, ports) n'ont pas de sens : tester depuis Windows |
+
+## 10. Décisions en attente
+
+1. ~~Domaine Active Directory ?~~ **Tranché le 14/12 : oui** (domaine `hv.lab`, contrôleur `HyperV-DC`).
+2. ~~Option de stockage ?~~ **Tranché le 14/12 : option A, Espaces de stockage direct (S2D)** (édition Datacenter présente).
+3. **Déplacer HyperV-3 sur host2** pour séparer les domaines de panne et libérer de la RAM sur host1 ? (en attente)
+4. ~~Mode d'accès aux VM Windows ?~~ **Fait pour HyperV-1 et HyperV-2** (SSH par clé). **HyperV-3 :** le script d'accès n'a pas encore été exécuté dans sa console ; le serveur web temporaire qui le distribuait s'est arrêté après 2 h, il faut le relancer.
+5. ~~**Sysprep des nœuds (bloquant) :**~~ **Fait le 14/12** pour HyperV-1 et HyperV-2 (autorisé par le propriétaire des VM). L'ancien énoncé suit.
+   - Énoncé :  les nœuds ont le même SID, un cluster ne peut pas fonctionner. Il faut les généraliser avec `sysprep`, ce qui **remplace le mot de passe de l'administrateur local de chaque VM par un mot de passe aléatoire** (rangé sur host1). À valider par le propriétaire des VM.
+
+## 11. Journal d'exécution (à compléter au fil des tests)
+
+| Date et heure | Ticket | Test | Commande | Résultat | Remarque |
+|---|---|---|---|---|---|
+| 2026-12-14 vers 09:05 | KAN-17 | Accès SSH aux VM | `ssh -i hyperv_tests Administrateur@192.168.40.10` (et `.11`, `.12`) | `.10` et `.11` : connexion par clé acceptée ; `.12` : port 22 fermé | Le compte est `Administrateur` (Windows en français) ; HyperV-3 n'a pas exécuté le script |
+| 2026-12-14 vers 09:08 | KAN-17 | Relevé initial | `Get-ComputerInfo`, `Get-WindowsFeature` | Datacenter Evaluation, build 26100 ; `Hyper-V` et `Failover-Clustering` : `Available` ; même nom d'ordinateur sur les 2 VM | Renommage nécessaire |
+| 2026-12-14 09:11 | KAN-17 | Point de retour | `qm snapshot 104\|105 avant-hyperv` | instantanés créés (dont l'état TPM) | |
+| 2026-12-14 vers 09:12 | KAN-17 | Installation du rôle | `Rename-Computer` + `Install-WindowsFeature Hyper-V -IncludeManagementTools -Restart` | `Success: True`, `ExitCode: SuccessRestartRequired` sur HyperV-1 et HyperV-2 | |
+| 2026-12-14 vers 09:14 | KAN-17 | T17.1, T17.2 | `systeminfo`, `Get-WindowsFeature Hyper-V`, `Get-VMHost` | `Installed`, `vmms` démarré, 32 processeurs logiques, 23,9 Go | VBS « en cours d'exécution » |
+| 2026-12-14 vers 09:15 | KAN-17 | T17.3 | `New-VM` génération 2 + `Start-VM` | `Running` après 20 s sur HyperV-1 et HyperV-2 ; VM de test supprimée | Hyper-V imbriqué fonctionnel |
+| 2026-12-14 vers 09:50 | KAN-18 | Première version du contrôleur de domaine | clone de l'instantané de HyperV-1, `Install-ADDSForest -DomainName hv.lab` | domaine créé (niveau Windows Server 2025) | l'adresse fixe `.10` copiée de HyperV-1 provoquait un doublon d'adresse : HyperV-1 éteinte quelques minutes, adresse remplacée par la réservation DHCP `.21` |
+| 2026-12-14 vers 10:00 | KAN-18 | Jonction de HyperV-1 et HyperV-2 au domaine | `Add-Computer -DomainName hv.lab -Credential HVLAB\svc-lab` | **échec** : « nom d'utilisateur ou mot de passe incorrect » (journal du contrôleur : `0xC000006D`) | cause : SID de domaine = SID machine des nœuds (voir section 4) |
+| 2026-12-14 vers 10:08 | KAN-18 | Diagnostic | `(Get-ADDomain).DomainSID` et SID du compte `-500` de chaque nœud | les trois SID sont identiques (`S-1-5-21-3115819180-1006842125-49766864`) | cause confirmée |
+| 2026-12-14 vers 10:10 | KAN-18 | Reconstruction du contrôleur | VM 108 supprimée, recréée depuis l'instantané de HyperV-2 (adresse en DHCP), `sysprep /generalize /oobe /shutdown /unattend` | 1re tentative : `sysprep` lancé sans options (guillemets perdus) ; 2e : tué à mi-parcours à la fermeture de la session SSH ; 3e (tâche planifiée `SYSTEM`) : **réussie**, arrêt de la VM en 220 s | nouveau SID machine `S-1-5-21-1450248449-980039941-633901654` |
+| 2026-12-14 vers 10:40 | KAN-18 | Nouveau domaine `hv.lab` | `Install-ADDSForest`, `Set-DnsServerForwarder`, `New-ADUser svc-lab` | domaine créé avec un SID unique, DNS transmis à `10.255.255.200`, `svc-lab` administrateur du domaine, mot de passe validé | |
+| 2026-12-14 vers 10:45 | KAN-18 | Jonction de HyperV-1 et HyperV-2 | `Add-Computer` (script copié sur la VM puis supprimé) | **réussie** sur les deux (`PartOfDomain: True`, domaine `hv.lab`) | |
+| 2026-12-14 vers 10:47 | KAN-19 | Disques de stockage | arrêt des VM, `qm set 104\|105 --sata1 ... --sata2 ...` (40 Go, numéros de série uniques), redémarrage | `Get-PhysicalDisk` : 2 disques `SATA / SSD` de 40 Go visibles sur HyperV-1 | préparation de S2D |
+| 2026-12-14 10:49 | KAN-18 | T18.1 Validation du cluster | `Test-Cluster -Node HyperV-1,HyperV-2` (tâche sous `HVLAB\svc-lab`) | **échec** : « Accès refusé » (aussi pour `Invoke-Command` de HyperV-1 vers HyperV-2) | depuis le contrôleur (SID différent), `svc-lab` administre bien les deux nœuds : le blocage vient des SID identiques entre nœuds |
+| 2026-12-14 vers 10:55 | KAN-18 | Sysprep des nœuds (SID uniques) | sortie du domaine, instantané Proxmox `avant-sysprep`, `sysprep /generalize /oobe /shutdown /unattend` par tâche planifiée `SYSTEM`, redémarrage, nettoyage des comptes ordinateurs périmés, nouvelle jonction | **réussi** sur HyperV-1 (`S-1-5-21-69859699-934501707-2367286683`) et HyperV-2 (`S-1-5-21-1408159850-3688606360-4084920983`) ; rôles Hyper-V et Clustering conservés, adresses `.10` et `.11` conservées | le mot de passe de l'administrateur local des nœuds est maintenant un mot de passe aléatoire (fichier `node-admin`, host1) |
+| 2026-12-14 11:06 | KAN-18 | T18.1 Validation du cluster | `Test-Cluster -Node HyperV-1,HyperV-2` | `ClusterConditionallyApproved`, 1 avertissement réseau | une carte réseau par nœud |
+| 2026-12-14 11:09 | KAN-18 | Création du cluster | `New-Cluster -Name HVCLU -Node HyperV-1,HyperV-2 -StaticAddress 192.168.40.20 -NoStorage` (1re tentative : paramètre `-Confirm` inexistant) | cluster `HVCLU` créé, 2 nœuds `Up` | |
+| 2026-12-14 11:10 | KAN-18 | Témoin et tests T18.2, T18.4 | partage `\\HyperV-DC\Witness`, `Set-ClusterQuorum -FileShareWitness` | quorum : témoin de partage de fichiers ; nom, ping et port 3343 OK | |
+| 2026-12-14 11:11 | KAN-18 | T18.3 Panne d'un nœud | `qm stop 105` puis `qm start 105` | `HyperV-2 = Down` après 45 s, cluster joignable, puis `Up` | |
+| 2026-12-14 11:16 | KAN-19 | Activation de S2D et volume | `Enable-ClusterStorageSpacesDirect`, `New-Volume` | pool 158 Go `Healthy`, `Vol1` 30 Go `Online` | environ 2 min 30 pour l'activation |
+| 2026-12-14 11:20 | KAN-19 | T19.2, T19.3 | écriture 1 Go par nœud, relecture croisée avec empreinte SHA-256 | empreintes identiques ; 64 et 90 Mo/s en écriture | relecture croisée lente en petits blocs (2 Mo/s) |
+| 2026-12-14 11:30 | KAN-19 | T19.4 Panne du propriétaire pendant une écriture | `qm stop 105` pendant l'écriture de 2,5 Go | écriture suspendue 38 s puis réussie ; volume `Online` sur HyperV-1 | |
+| 2026-12-14 11:33 | KAN-20 | VM de test clusterisée | `New-VM -Generation 2 -MemoryStartupBytes 1GB -NewVHDPath C:\ClusterStorage\Vol1\vm-test\...` puis `Add-ClusterVirtualMachineRole` | `vm-test` `Online` sur HyperV-1 ; volume `Vol2` de 15 Go créé pour la migration de stockage | VM sans système d'exploitation |
+| 2026-12-14 11:33 | KAN-20 | T20.1 à T20.4 | `Move-ClusterVirtualMachineRole -MigrationType Live` / `Quick`, `Move-VMStorage` | live 4,7 s (indisponibilité 1,0 s), rapide 1,9 s, stockage 19,5 s | durées relevées dans le journal d'événements Hyper-V |
+| 2026-12-14 11:36 | KAN-21 | T21.1 Vidage planifié | `Suspend-ClusterNode -Name HyperV-1 -Drain -Wait`, `Resume-ClusterNode -Failback Immediate` | 1er essai : erreur « Échec du drainage de nœud » mais VM migrée ; 2e essai : vidage terminé (`DrainStatus: Completed`), VM sur HyperV-2, retour sur HyperV-1 à la reprise | travail de stockage en cours lors du 1er essai |
+| 2026-12-14 11:39 | KAN-21 | T21.2 Panne brutale, réglage par défaut | `qm stop 104` pendant que `vm-test` tourne sur HyperV-1 | nœud détecté absent en 9 s, **VM relancée sur HyperV-2 après 250 s** | période de résilience de 240 s (nœud « isolé ») |
+| 2026-12-14 11:44 | KAN-21 | T21.3 Retour du nœud | `qm start 104` | Windows de retour en environ 30 s, nœud `Up` en environ 1 min, la VM reste sur HyperV-2 | |
+| 2026-12-14 11:45 | KAN-21 | Réglage de la résilience | `(Get-Cluster).ResiliencyDefaultPeriod = 30` (240 s auparavant) | appliqué | réglage de laboratoire |
+| 2026-12-14 11:47 | KAN-21 | T21.2 Panne brutale, période 30 s | `qm stop 105` pendant que `vm-test` tourne sur HyperV-2 | **VM `Online` sur HyperV-1 après environ 41 s** | |
+| 2026-12-14 11:48 | KAN-21 | T21.4 Propriétaire préféré et retour automatique | `Set-ClusterOwnerNode -Owners HyperV-2,HyperV-1`, `Priority = 3000`, `AutoFailbackType = 1`, puis `qm start 105` | nœud `Up` à 11:49:11, VM de retour sur HyperV-2 à 11:49:38 | |
