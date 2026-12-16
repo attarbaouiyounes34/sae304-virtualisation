@@ -1,5 +1,7 @@
 # Mini-enquête auprès de professionnels : méthode (ticket KAN-25)
 
+> **Réalisé par :** Younes
+
 > Brouillon v0.2, 2026-12-09. **À faire plus tard** (après les premiers tests). Ce document décrit la méthode pour qu'elle soit prête.
 
 ## À quoi sert la mini-enquête

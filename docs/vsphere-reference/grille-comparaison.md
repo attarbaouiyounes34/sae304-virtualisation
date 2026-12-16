@@ -1,5 +1,7 @@
 # Grille de référence vSphere (documentaire, non testé)
 
+> **Réalisé par :** Florent
+
 > **vSphere n'a pas été testé, faute de licence.** Toutes les valeurs ci-dessous viennent de sources citées.
 > Technicien : Florent YOUSSEF. Dernière mise à jour : 2026-12-10.
 > Nature des sources : **[O]** officielle (Broadcom/VMware) · **[T]** tiers (revendeur, conseil, éditeur concurrent) · **[P]** presse.

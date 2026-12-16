@@ -7,6 +7,8 @@ date: "2026"
 
 # Synthèse pour le CTO
 
+> **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
+
 | Critère | vSphere Enterprise | Solution 1 | Solution 2 |
 |---|---|---|---|
 | Licences / souscription | | | |

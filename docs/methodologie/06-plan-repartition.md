@@ -1,5 +1,7 @@
 # 06. Plan de répartition (aligné sur le Jira KAN lu le 2026-12-09)
 
+> **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
+
 > Brouillon v0.3, 2026-12-13 : **sélection réduite aux 9 tests M** (P01, P02, P03, P04, P05, P06, P08, P10, P12). Brouillon v0.2. Les durées sont des **estimations** à recaler après la première séance (les vraies vont dans `data/temps.csv`). On réutilise les tickets existants ; seuls les manques sont à créer.
 
 ## Jalons connus (Jira)

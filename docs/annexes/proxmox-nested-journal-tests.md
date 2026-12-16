@@ -1,5 +1,7 @@
 # Journal de tests : Proxmox VE (nested)
 
+> **Réalisé par :** Florent
+
 > Un bloc par test (`docs/methodologie/03-protocole-test.md`). Technicien : **Florent** (florentyoussef-crypto). Branche : `florent/esxi-stockage`. Ticket parapluie : KAN-50.
 > **Sélection v0.4 (2026-12-13)** : seuls les 9 tests M sont à faire (P01, P02, P03, P04, P05, P06, P08, P10, P12). Les autres fiches restent « retiré (optionnel) ».
 > Mesures chiffrées aussi dans `data/resultats-tests.csv`. **Pas de secret** dans les sorties collées. Test non fait = « non réalisé » (critère en ND), jamais une valeur inventée.

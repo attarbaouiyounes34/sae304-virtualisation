@@ -1,5 +1,7 @@
 # Conventions de travail
 
+> **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
+
 ## Branches
 - `main` : version stable, modifiée uniquement par Pull Request.
 - `prénom/sujet` : une branche par personne et par thème (`younes/xcpng`, `maxime/hyperv`, `florent/esxi-stockage`).

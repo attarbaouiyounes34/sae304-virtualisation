@@ -1,5 +1,7 @@
 # Veille web : sources sur les solutions de virtualisation en entreprise (KAN-25)
 
+> **Réalisé par :** Younes
+
 > Technicien : Florent YOUSSEF. Date de consultation : 2026-12-13. Temps passé : X h.
 > **Ce document n'est pas la mini-enquête auprès de contacts.** C'est une veille documentaire (forums, presse, retours d'expérience publiés) qui complète la méthode de `methode-mini-enquete.md`. Elle ne remplace pas les réponses de vrais professionnels.
 > Règle de protection : aucun nom de personne ni d'entreprise répondante n'est repris dans le dépôt, seulement des rôles. Les entreprises citées par un éditeur dans un cas client public (W14, W15, W16) sont désignées par leur secteur.

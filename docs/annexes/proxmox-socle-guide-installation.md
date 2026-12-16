@@ -1,5 +1,7 @@
 # Annexe : socle Proxmox bare metal (modèle à compléter)
 
+> **Réalisé par :** Florent
+
 | Champ | Valeur |
 |---|---|
 | Technicien | Maxime (zombiexcool) |

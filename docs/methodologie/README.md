@@ -1,5 +1,7 @@
 # Méthodologie commune : comparaison Proxmox / Hyper-V / XCP-ng (réf. vSphere)
 
+> **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
+
 > **Statut : brouillon v0.2 du 2026-12-09, à valider par les trois techniciens.**
 > Aligné sur l'état réel du dépôt et du Jira (KAN) lus le 2026-12-09. Les prix sont des **points de départ à re-sourcer** (voir `05-cadre-financier.md`).
 

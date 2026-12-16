@@ -1,5 +1,7 @@
 # Compte rendu : infra Proxmox / Cisco 2960X / HPE 5710
 
+> **Réalisé par :** Florent
+
 > Date : 2026-12-08. Document tenu à jour au fil de la session.
 > Aucun mot de passe ni clé n'est écrit ici.
 > **Règle de la session : le HPE 5710 gère toute la salle (autres utilisateurs). Il n'est modifié qu'en ajout, uniquement pour ce qui nous concerne. Rien n'a été modifié sur le HPE pendant cette session.**
