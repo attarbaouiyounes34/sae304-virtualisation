@@ -116,3 +116,47 @@ Stop-VM test-nested -TurnOff ; Remove-VM test-nested -Force
 - **Points de retour :** instantanés Proxmox `avant-hyperv` sur les VM 104 et 105 (à supprimer une fois les tests validés : `qm delsnapshot <id> avant-hyperv`, car ils retiennent de l'espace ZFS tant qu'ils existent). Sauvegardes PBS de la nuit en plus.
 - Performances réduites attendues (deux niveaux de virtualisation) ; l'avertissement « Les fonctionnalités nécessaires à Hyper-V ne seront pas affichées » de `systeminfo` est normal quand l'hyperviseur est déjà actif.
 
+## 4. KAN-18 : cluster de basculement (3 nœuds)
+
+**Objectif :** un cluster Windows « Failover Clustering » avec HyperV-1, HyperV-2 et HyperV-3.
+
+**Décision à prendre avant de commencer (voir section 10) :** avec ou sans domaine Active Directory. Un contrôleur de domaine est une 4e VM (2 vCPU, 4 Go). Le cluster **sans domaine** (« workgroup ») existe mais la migration à chaud (KAN-20) n'y est pas supportée ; **avec domaine** tout le scénario est supporté.
+
+**Procédure (à exécuter) :**
+```powershell
+# Sur les 3 nœuds
+Install-WindowsFeature -Name Failover-Clustering -IncludeManagementTools -Restart
+
+# Depuis un nœud : validation puis création
+Test-Cluster -Node HyperV-1,HyperV-2,HyperV-3 -Include "Inventory","Network","System Configuration"
+New-Cluster -Name HVCLU -Node HyperV-1,HyperV-2,HyperV-3 -StaticAddress 192.168.40.20
+Get-ClusterNode | Select Name, State
+```
+
+**Tests :**
+
+| # | Test | Attendu | Résultat |
+|---|---|---|---|
+| T18.1 | `Test-Cluster` | aucun échec bloquant (avertissements réseau et stockage possibles) | **OK avec avertissement** (14/12, 2 nœuds) : résultat `ClusterConditionallyApproved`, un seul avertissement « Réseau - Valider la communication réseau » (une seule carte réseau par nœud). Le test échouait avant le `sysprep` (« Accès refusé », SID identiques). |
+| T18.2 | `Get-ClusterNode` | tous les nœuds `Up` | **OK** (2 nœuds : `HyperV-1 = Up`, `HyperV-2 = Up`, réseau `192.168.40.0/24`, témoin de partage de fichiers `\\HyperV-DC.hv.lab\Witness`) ; le 3e nœud (HyperV-3) reste à ajouter |
+| T18.3 | Couper un nœud côté Proxmox (`qm stop 105`) | le nœud passe `Down`, le cluster reste en quorum | **OK** : 45 s après la coupure brutale de HyperV-2, `HyperV-2 = Down`, cluster toujours joignable ; après `qm start 105`, `HyperV-2 = Up` |
+| T18.4 | Ping du nom `HVCLU` / `192.168.40.20` depuis un poste du VLAN 40 | réponse (le pare-feu Windows autorise le ping du cluster) | **OK** (testé depuis un nœud) : `hvclu.hv.lab` se résout en `192.168.40.20`, ping `True`, port du service de cluster (TCP 3343) joignable |
+
+**Quorum :** 3 nœuds, donc majorité à 2. Un témoin de partage de fichiers (`Set-ClusterQuorum -FileShareWitness`) est utile surtout si un nœud est retiré ; à décider avec le stockage (KAN-19).
+
+### État d'avancement du KAN-18 (14/12) : bloqué par des SID en doublon
+
+**Fait :** domaine `hv.lab` créé et refait avec un SID unique (voir ci-dessous), HyperV-1 et HyperV-2 **jointes au domaine**, rôle « Clustering de basculement » installé sur les deux, 2 disques de 40 Go ajoutés à chacune.
+
+**Problème 1 : les machines clonées portent toutes le même SID machine** (`S-1-5-21-3115819180-1006842125-49766864`), parce qu'elles sont des copies de la même installation Windows, sans `sysprep`. Conséquences constatées :
+1. **Un contrôleur de domaine cloné de la même image reprend ce SID comme SID de domaine** : la première version de `hv.lab` avait donc un SID de domaine égal au SID local des nœuds. Windows prenait alors les comptes du domaine pour des comptes locaux : toute connexion réseau avec `svc-lab` échouait (journal de sécurité du contrôleur : événement 4625, code `0xC000006D`, alors que la validation du mot de passe sur le contrôleur lui-même réussissait). Vérification : `(Get-ADDomain).DomainSID` identique au SID machine des nœuds.
+   **Correction :** nouveau contrôleur (VM 108 recréée à partir de l'instantané de HyperV-2, passée par `sysprep /generalize` avec un fichier de réponses : nom `HyperV-DC`, fuseau, langue). Nouveau SID machine, donc nouveau SID de domaine : `S-1-5-21-1450248449-980039941-633901654`. La jonction des nœuds a alors réussi.
+2. **Entre deux nœuds au même SID, l'accès distant est refusé** : depuis le contrôleur de domaine (SID différent), `svc-lab` administre HyperV-1 et HyperV-2 sans problème ; depuis HyperV-1 vers HyperV-2, `Invoke-Command` et `Test-Cluster` répondent « Accès refusé ». Un cluster de basculement exige des SID uniques sur ses nœuds.
+
+**Problème 2 : pièges rencontrés avec l'accès SSH à Windows** (à retenir pour la suite) :
+- les guillemets doubles d'une commande passée à `ssh` sont perdus (sysprep a été lancé sans ses options) : toujours copier un fichier `.ps1` et l'exécuter avec `-File` ;
+- **les processus lancés dans une session SSH sont tués à sa fermeture** (un premier `sysprep` a été interrompu à mi-parcours, la copie a dû être refaite) : pour une opération longue, passer par une tâche planifiée sous `SYSTEM` ou sous un compte de service ;
+- une connexion SSH par clé n'emporte pas de jeton Kerberos transmissible : les opérations Active Directory (`New-Cluster`, jonction) se lancent par une tâche planifiée sous `HVLAB\svc-lab` avec mot de passe.
+
+**Suite prévue (en attente de décision, section 10) :** appliquer `sysprep /generalize` à chaque nœud pour qu'il ait un SID unique, puis les rejoindre au domaine et créer le cluster. Le sysprep **réinitialise le mot de passe de l'administrateur local** de la VM (mot de passe aléatoire fourni par le fichier de réponses, rangé sur host1).
+
