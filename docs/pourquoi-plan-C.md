@@ -1,5 +1,7 @@
 # Pourquoi nous n'avons pas retenu les plans A et B
 
+> **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
+
 ![Diagramme en araignée du choix du plan](images/radar-plans.png)
 
 *Les trois plans comparés sur 5 critères (détail chiffré dans [evaluation-plans.md](evaluation-plans.md)).*

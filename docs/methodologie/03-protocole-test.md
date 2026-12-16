@@ -1,5 +1,7 @@
 # 03. Protocole de test commun
 
+> **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
+
 > Brouillon v0.4, 2026-12-14 : **sélection réduite aux 9 tests M** (retard sur le planning) + correspondance avec les fonctions VMware du tableau blanc. Les commandes citées (brouillon v0.2 du 2026-12-09) sont des **pistes à vérifier dans la documentation officielle de votre version** : ce document fixe *quoi* tester et *quoi* mesurer, pas la recette exacte de chaque hyperviseur.
 
 ## Principe

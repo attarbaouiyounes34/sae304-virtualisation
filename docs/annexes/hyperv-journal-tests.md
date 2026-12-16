@@ -1,5 +1,7 @@
 # Journal de tests : Hyper-V (nested)
 
+> **Réalisé par :** Maxime
+
 > Un bloc par test (`docs/methodologie/03-protocole-test.md`). Technicien : **Maxime** (zombie_cool). Branche : `maxime/hyperv`. Tickets : KAN-17 à KAN-21.
 > **Sélection v0.4 (2026-12-13)** : parmi les 9 tests M, Hyper-V couvre P01, P04, P05, P06 et P10 ; les autres relèvent de Proxmox/XCP-ng ou restent optionnels.
 > Mesures chiffrées aussi dans `data/resultats-tests.csv`. **Pas de secret** dans les sorties collées (comptes et mots de passe aléatoires rangés hors dépôt, `/root/hv-secrets` sur host1). Les heures « vers » sont approximatives.

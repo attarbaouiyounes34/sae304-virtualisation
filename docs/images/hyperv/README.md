@@ -1,5 +1,7 @@
 # Captures Hyper-V
 
+> **Réalisé par :** Maxime
+
 Relevées le 15/12/2026 sur le banc Hyper-V (VM imbriquées sur le socle Proxmox). **Aucun mot de passe ni secret n'apparaît sur ces images** (les comptes et secrets sont gérés hors dépôt).
 
 | Image | Ce qu'elle montre |

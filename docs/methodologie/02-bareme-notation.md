@@ -1,5 +1,7 @@
 # 02. Barème de notation /5
 
+> **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
+
 > Brouillon v0.2, 2026-12-09. Les **seuils chiffrés sont des conventions** que nous fixons à trois pour noter pareil ; ils ne sont pas des normes. À discuter avant les tests, puis à ne plus changer (sinon on ajuste le barème aux résultats).
 
 ## Règles générales
