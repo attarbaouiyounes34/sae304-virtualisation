@@ -1,4 +1,4 @@
-# Documentation — SAÉ 3.04
+# Documentation - SAÉ 3.04
 
 Index central de toute la documentation. Chaque sous-dossier possède aussi son propre README.
 

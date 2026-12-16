@@ -1,8 +1,8 @@
-# Mini-enquête — réponse d'un professionnel (n°1)
+# Mini-enquête - réponse d'un professionnel (n°1)
 
 > **Source identifiée (traçabilité interne).** Conformément à notre méthode et au message d'invitation (« pas de nom, pas d'entreprise »), le **rapport citera ce témoignage de façon anonyme** : « un ingénieur d'une DSI d'un grand groupe public ». À la question de la citation, l'intervenant a répondu « peu importe ».
 
-- **Intervenant :** Kilian Toulliou — kilian.toulliou@umontpellier.fr (intervenant)
+- **Intervenant :** Kilian Toulliou - kilian.toulliou@umontpellier.fr (intervenant)
 - **Organisation :** Groupe La Poste, branche DSI (BA)
 - **Date de la réponse :** 2026-12-14
 - **Ticket :** KAN-25
@@ -27,7 +27,7 @@ Administré par un(e) **ingénieur(e) Windows/VMware** et un(e) **ingénieur(e) 
 Recrutement **difficile** : beaucoup de demande pour peu d'offres, et il est compliqué de trouver un profil compétent au niveau de salaire proposé. On recherche aussi des **soft skills** : gestion de projet, communication.
 
 ## 7. Sauvegarde et reprise d'activité
-Outil : **Veeam**. Une **restauration complète a déjà été testée** — un **test de restauration est obligatoire** pour valider une mise en production.
+Outil : **Veeam**. Une **restauration complète a déjà été testée** - un **test de restauration est obligatoire** pour valider une mise en production.
 
 ## 8. Deux plus gros problèmes d'exploitation
 Les **mises à jour VMware sont de plus en plus fréquentes** (d'environ tous les 2 mois à toutes les quelques semaines). En entreprise, elles ne sont **pas automatiques** : la mise à jour et sa configuration sont **manuelles**.

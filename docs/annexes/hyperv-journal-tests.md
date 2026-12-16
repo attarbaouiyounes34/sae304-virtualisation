@@ -160,7 +160,7 @@ New-Volume -FriendlyName Vol1 -FileSystem CSVFS_ReFS -StoragePoolFriendlyName 'S
 - Le volume est en mode **« redirection du système de fichiers » (`FileSystemReFs`)** sur les deux nœuds : c'est le comportement normal d'un volume ReFS sur S2D, les accès d'un nœud non propriétaire passent par le réseau (SMB) jusqu'au propriétaire. Les cartes réseau (Intel PRO/1000 virtuelles, 1 Gbit/s) sont le facteur limitant.
 - Pas de RDMA ni de réseau de stockage séparé : une seule carte réseau pour tout (client, cluster, stockage). C'est ce qui produit l'avertissement de `Test-Cluster` (KAN-18).
 
-### P06 : Migration à chaud — live, rapide, stockage (KAN-20)
+### P06 : Migration à chaud - live, rapide, stockage (KAN-20)
 
 **Objectif :** déplacer une VM imbriquée d'un hôte Hyper-V à un autre.
 
@@ -208,7 +208,7 @@ Move-ClusterVirtualMachineRole -Name vm-test -Node HyperV-2 -MigrationType Live
 
 **Limite à écrire dans le rapport :** les 3 hôtes Hyper-V sont sur le **même serveur physique (host1)**. Ce test valide la logique du cluster Windows, pas la résistance à la perte d'un serveur : si host1 tombe, les 3 tombent ensemble. Pour un test plus réaliste, déplacer HyperV-3 sur host2 (`qm migrate 107 host2 --online --with-local-disks`, environ 24 Go de RAM à transférer par le réseau 10G).
 
-### Annexe A — Accès aux VM Windows
+### Annexe A - Accès aux VM Windows
 
 Les VM Windows n'ont pas d'agent invité : pour y exécuter les commandes depuis l'extérieur, trois moyens, du plus simple au plus lourd :
 1. **OpenSSH sur les 3 VM, avec clé** (recommandé, **préparé le 2026-12-14**) : une seule fois, dans la console de chaque VM, en PowerShell administrateur, taper la ligne ci-dessous. Elle télécharge le script `hyperv-acces-ssh.ps1` (même dossier que ce journal) depuis un petit serveur web temporaire de host1 et l'exécute. Le script active `sshd`, autorise **une seule clé publique dédiée** (`hyperv-tests@host1`, créée sur host1 pour cet usage, la clé privée ne quitte pas host1) et n'ouvre le port 22 qu'à host1 (`192.168.10.11`). Ensuite, toutes les commandes passent par SSH depuis host1, sans jamais saisir de mot de passe.
@@ -222,7 +222,7 @@ Les VM Windows n'ont pas d'agent invité : pour y exécuter les commandes depuis
 2. **Session ouverte dans la console Proxmox** : on ouvre une session administrateur sur chaque VM et on tape les commandes dans la console web.
 3. **L'utilisateur exécute lui-même** les blocs de ce document et colle les sorties, qui sont reportées dans les tableaux de tests.
 
-### Annexe B — Risques et contraintes constatés
+### Annexe B - Risques et contraintes constatés
 
 | Sujet | Constat | Conséquence |
 |---|---|---|
@@ -232,7 +232,7 @@ Les VM Windows n'ont pas d'agent invité : pour y exécuter les commandes depuis
 | Sauvegarde | 3 VM de 32 Go sauvegardées chaque nuit sur g8 à 100 Mbit/s | Les sauvegardes complètes sont lentes ; chaque nuit, seules les modifications sont envoyées |
 | Pare-feu Windows | Il bloque ping et ports entrants par défaut | Les tests réseau côté Linux (ping, ports) n'ont pas de sens : tester depuis Windows |
 
-### Annexe C — Journal d'exécution détaillé (14/12)
+### Annexe C - Journal d'exécution détaillé (14/12)
 
 | Date et heure | Ticket | Test | Commande | Résultat | Remarque |
 |---|---|---|---|---|---|

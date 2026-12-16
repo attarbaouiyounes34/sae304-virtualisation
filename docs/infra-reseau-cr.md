@@ -386,7 +386,7 @@ pct create 121 local:vztmpl/debian-13-standard_13.6-1_amd64.tar.zst --hostname i
 apt-get install -y --no-install-recommends octave git ca-certificates tetgen gnuplot-nox zip unzip fonts-dejavu-core fonts-freefont-otf
 git clone --depth 1 https://github.com/fangq/iso2mesh.git /opt/iso2mesh     # commit f1b06e2 du 2026-10-26, iso2meshver = 1.9.8-Rev
 ```
-Conteneur sans privilèges dans le VLAN 10 avec GNU Octave 9.4, `git`, `tetgen`, `gnuplot` (tracé), `zip` (format `.jmsh`) et des polices (tracé de texte). Le dépôt iso2mesh est cloné tel quel ; ses exécutables fournis (`cgalmesh`, `tetgen`…) sont ceux que la bibliothèque appelle.
+Conteneur sans privilèges dans le VLAN 10 avec GNU Octave 9.4, `git`, `tetgen`, `gnuplot` (tracé), `zip` (format `.jmsh`) et des polices (tracé de texte). Le dépôt iso2mesh est cloné tel quel ; ses exécutables fournis (`cgalmesh`, `tetgen`...) sont ceux que la bibliothèque appelle.
 
 **4. Génération des maillages**
 ```bash
@@ -757,7 +757,7 @@ Relevées le 15/12/2026. Les images des dossiers « sorties de commandes » sont
 
 ### Carte réseau 3D (iso2mesh)
 ![Toutes les couches](images/infra/carte-iso2mesh/carte-1-toutes-les-couches.png)
-![Couche 1 — physique](images/infra/carte-iso2mesh/carte-2-couche1-physique.png)
-![Couche 2 — commutation](images/infra/carte-iso2mesh/carte-3-couche2-commutation.png)
-![Couche 3 — adressage](images/infra/carte-iso2mesh/carte-4-couche3-adressage.png)
+![Couche 1 - physique](images/infra/carte-iso2mesh/carte-2-couche1-physique.png)
+![Couche 2 - commutation](images/infra/carte-iso2mesh/carte-3-couche2-commutation.png)
+![Couche 3 - adressage](images/infra/carte-iso2mesh/carte-4-couche3-adressage.png)
 ![Toutes les couches avec étiquettes](images/infra/carte-iso2mesh/carte-5-toutes-couches-avec-etiquettes.png)

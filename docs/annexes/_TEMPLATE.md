@@ -1,4 +1,4 @@
-# Annexe X — Titre
+# Annexe X - Titre
 
 | Champ | Valeur |
 |---|---|

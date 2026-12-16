@@ -29,7 +29,7 @@ Anciens étudiants de la formation en poste, contacts professionnels, administra
 > Bonjour, nous sommes trois étudiants de BUT R&T et nous réalisons une étude comparative de solutions de virtualisation (Proxmox, Hyper-V, XCP-ng, par rapport à VMware). Pourrions-vous répondre à 10 questions rapides (5 minutes) sur ce que vous utilisez en entreprise ? Vos réponses seront anonymisées dans notre rapport (pas de nom, pas d'entreprise). Merci d'avance !
 
 ## Règles de protection des personnes
-- **Pas de nom, d'entreprise, de e-mail ni de téléphone dans le dépôt GitHub.** Identifier chaque réponse par un code (`E01`, `E02`, …) et ne garder que : tranche d'effectif, secteur général, nombre de VM approximatif.
+- **Pas de nom, d'entreprise, de e-mail ni de téléphone dans le dépôt GitHub.** Identifier chaque réponse par un code (`E01`, `E02`, ...) et ne garder que : tranche d'effectif, secteur général, nombre de VM approximatif.
 - Demander l'accord de citation (question 10). Si refus, on ne cite pas, on compte seulement la réponse.
 - Ne pas demander d'informations confidentielles de l'entreprise (mots de passe, architecture sensible).
 
@@ -38,7 +38,7 @@ Dans `data/enquete.csv` (modèle vide fourni) :
 `id,date,effectif_tranche,secteur,nb_vm_approx,solution_actuelle,migration_depuis,migration_vers,raison_choix,support,profil_admin,recrutement_difficulte,outil_sauvegarde,restauration_testee,problemes,critere_principal,citation_ok`
 
 ## Analyse
-- Comptes simples (« 4 réponses sur 7 utilisent… »), jamais de pourcentages si moins de 20 réponses.
+- Comptes simples (« 4 réponses sur 7 utilisent... »), jamais de pourcentages si moins de 20 réponses.
 - Courtes citations anonymes, marquées comme témoignages.
 - Mettre en regard : ce que dit l'enquête vs notre hypothèse (F3, G3). Si l'enquête contredit l'hypothèse, **on le dit** et on ajuste les scénarios du TCO.
 

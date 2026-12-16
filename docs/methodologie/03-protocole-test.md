@@ -13,11 +13,11 @@ Les six briques VMware listées au tableau blanc et leur équivalent chez nous. 
 | vCenter Server (gestion centralisée) | Interface web de chaque nœud (pas de serveur central) | Xen Orchestra | Cluster de basculement + Windows Admin Center | P02, P04 (observation) | E2 |
 | vMotion | Migration en ligne | Migration à chaud du pool | Live Migration | P06 | T2 |
 | vSphere HA | Gestionnaire HA | HA du pool (heartbeat) | Rôle clusterisé | P10 | T1 |
-| DRS (équilibrage) | Ordonnanceur du cluster (selon version) | Plugin d'équilibrage de Xen Orchestra | Équilibrage des VM (Windows Server récent), SCVMM en option payante | non testé — DOC (P19 en option) | T2 (observation) |
+| DRS (équilibrage) | Ordonnanceur du cluster (selon version) | Plugin d'équilibrage de Xen Orchestra | Équilibrage des VM (Windows Server récent), SCVMM en option payante | non testé - DOC (P19 en option) | T2 (observation) |
 | vSAN (hyperconvergé) | Ceph ou ZFS répliqué | XOSTOR (à évaluer) | Storage Spaces Direct (Datacenter) | P05 | T3 |
 | Veeam + VADP (sauvegarde) | Proxmox Backup Server (compat. Veeam à vérifier) | Sauvegarde Xen Orchestra (compat. Veeam à vérifier) | Windows Server Backup / Veeam | P08 | T5, G3 |
 
-vMotion (P06), HA (P10), vSAN (P05) et la sauvegarde (P08) sont **testés**. Le DRS et la qualité de vCenter ne sont **pas testés** : documentés sur sources officielles (DOC), vCenter étant observé via P02 et P04. XCP-ng et Hyper-V demandent un outil de gestion en plus (Xen Orchestra, Windows Admin Center), Proxmox non — à écrire dans le rapport. *« Veeam + VADP » lu sur la photo du tableau, écriture ambiguë : à confirmer avec l'enseignant.*
+vMotion (P06), HA (P10), vSAN (P05) et la sauvegarde (P08) sont **testés**. Le DRS et la qualité de vCenter ne sont **pas testés** : documentés sur sources officielles (DOC), vCenter étant observé via P02 et P04. XCP-ng et Hyper-V demandent un outil de gestion en plus (Xen Orchestra, Windows Admin Center), Proxmox non - à écrire dans le rapport. *« Veeam + VADP » lu sur la photo du tableau, écriture ambiguë : à confirmer avec l'enseignant.*
 
 ## Conditions communes
 - **VM de test.** `VM-L` : Linux Debian stable, 2 vCPU, 2 Go, 20 Go. `VM-W` : Windows Server (licence/évaluation fournie par le responsable), 4 vCPU, 4 Go, 40 Go, avec les pilotes/outils invités de la solution. Même spécification pour tout le monde.

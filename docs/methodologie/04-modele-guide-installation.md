@@ -22,23 +22,23 @@
 ### Pxx : <titre du test>
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | <…> |
+| Technicien / date / durée | <...> |
 | Tâche Jira | <KAN-xx> |
 | Critère alimenté | <ex. T2> |
-| Version / environnement | <…> |
+| Version / environnement | <...> |
 | Priorité | <M/S/C> ; Nested : <✓/⚠/✗> |
 
-**Préparation :** <…>
+**Préparation :** <...>
 **Action / commande (avec le pourquoi) :**
 ```
-<…>
+<...>
 ```
-**Résultat attendu :** <…>
-**Résultat obtenu :** <…>
+**Résultat attendu :** <...>
+**Résultat obtenu :** <...>
 **Mesures :** <durée, paquets perdus, RTO/RPO réel, essais 1/2/3, médiane>
 **Preuves :** <chemins des captures, sorties>
 **Écart avec le protocole / réserves :** <ce qui diffère, limites du nested>
-**Problèmes et résolution :** <…>
+**Problèmes et résolution :** <...>
 **Note proposée (critère) :** <1 à 5 ou ND> ; **relecteur :** <nom>
 ````
 

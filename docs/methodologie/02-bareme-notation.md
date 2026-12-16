@@ -49,9 +49,9 @@
 
 | ID | Formule du score | Remarque |
 |---|---|---|
-| **F1** | `score = 1 + 4 × (1 − coût5ans_X / coût5ans_vSphere)`, borné à [1 ; 5] | 5 = coût nul, 1 = aussi cher que vSphere (ou plus). Coûts sur 5 ans, devise unique, taux de change daté. |
-| **F2** | `score = 5 − 4 × (coût_X / coût_max)` | `coût_max` = le plus élevé des coûts ponctuels parmi les solutions. |
-| **F3** | `score = 5 − 4 × (surcoût_X / surcoût_max)` sur le **scénario central** | **Hypothèse** : donner aussi les scénarios « écart nul », « +10 % », « −10 % » (voir `05-cadre-financier.md`). |
+| **F1** | `score = 1 + 4 × (1 - coût5ans_X / coût5ans_vSphere)`, borné à [1 ; 5] | 5 = coût nul, 1 = aussi cher que vSphere (ou plus). Coûts sur 5 ans, devise unique, taux de change daté. |
+| **F2** | `score = 5 - 4 × (coût_X / coût_max)` | `coût_max` = le plus élevé des coûts ponctuels parmi les solutions. |
+| **F3** | `score = 5 - 4 × (surcoût_X / surcoût_max)` sur le **scénario central** | **Hypothèse** : donner aussi les scénarios « écart nul », « +10 % », « -10 % » (voir `05-cadre-financier.md`). |
 
 ## Famille Stratégique
 

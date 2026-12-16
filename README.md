@@ -1,16 +1,16 @@
-# SAÉ 3.04 — Des alternatives à VMware vSphere
+# SAÉ 3.04 - Des alternatives à VMware vSphere
 
-Depuis le rachat de VMware par Broadcom, les licences vSphere coûtent beaucoup plus cher. Ce projet teste en conditions réelles trois autres solutions de virtualisation — **Proxmox VE**, **XCP-ng** et **Hyper-V** — pour déterminer laquelle pourrait remplacer vSphere dans une salle comme la nôtre, et à quel coût.
+Depuis le rachat de VMware par Broadcom, les licences vSphere coûtent beaucoup plus cher. Ce projet teste en conditions réelles trois autres solutions de virtualisation - **Proxmox VE**, **XCP-ng** et **Hyper-V** - pour déterminer laquelle pourrait remplacer vSphere dans une salle comme la nôtre, et à quel coût.
 
 Trois techniciens, trois serveurs Dell, le tout monté en virtualisation imbriquée (chaque hyperviseur tourne dans une VM) sur un socle Proxmox commun. vSphere sert de référence : vCenter est documenté (pas de licence au département) et un ESXi « témoin » limité sert de point de comparaison.
 
-BUT Réseaux & Télécoms — IUT de Béziers.
+BUT Réseaux & Télécoms - IUT de Béziers.
 
 ## Organisation du dépôt et du travail
 
-Ce dépôt est **administré par Younes** (mise en place, structure du dépôt, fusions des branches). Chaque membre travaille sur sa branche (`younes/…`, `maxime/…`, `florent/…`) et ses commits sont à son nom ; les captures et les mesures de chacun proviennent de ses propres manipulations sur le banc de test.
+Ce dépôt est **administré par Younes** (mise en place, structure du dépôt, fusions des branches). Chaque membre travaille sur sa branche (`younes/...`, `maxime/...`, `florent/...`) et ses commits sont à son nom ; les captures et les mesures de chacun proviennent de ses propres manipulations sur le banc de test.
 
-Pour simplifier la coordination, les contributions sont parfois **regroupées et poussées en lot par Younes** lors des phases de consolidation, en particulier avant le rendu — d'où des commits parfois rapprochés dans le temps. Le détail du travail de chacun se lit dans les journaux de test (`docs/annexes/`) et dans les branches correspondantes.
+Pour simplifier la coordination, les contributions sont parfois **regroupées et poussées en lot par Younes** lors des phases de consolidation, en particulier avant le rendu - d'où des commits parfois rapprochés dans le temps. Le détail du travail de chacun se lit dans les journaux de test (`docs/annexes/`) et dans les branches correspondantes.
 
 ## L'équipe
 
@@ -28,9 +28,9 @@ Parcours conseillé, du cadrage aux résultats :
 |---|---|---|
 | 1 | [Choix du projet](docs/plan-C.md) · [pistes écartées](docs/pourquoi-plan-C.md) | Pourquoi comparer ces trois solutions, et comment |
 | 2 | [Méthodologie](docs/methodologie/) | Grille de critères, barème et protocole des tests |
-| 3 | [Journal Proxmox VE](docs/annexes/proxmox-nested-journal-tests.md) | Tests et mesures Proxmox — Florent ([guide d'installation](docs/annexes/proxmox-nested-guide-installation.md)) |
-| 4 | [Journal Hyper-V](docs/annexes/hyperv-journal-tests.md) | Tests et mesures Hyper-V — Maxime ([guide d'installation](docs/annexes/hyperv-guide-installation.md)) |
-| 5 | [Journal XCP-ng](docs/annexes/xcpng-journal-tests.md) | Tests et mesures XCP-ng — Younes ([guide d'installation](docs/annexes/xcpng-guide-installation.md)) |
+| 3 | [Journal Proxmox VE](docs/annexes/proxmox-nested-journal-tests.md) | Tests et mesures Proxmox - Florent ([guide d'installation](docs/annexes/proxmox-nested-guide-installation.md)) |
+| 4 | [Journal Hyper-V](docs/annexes/hyperv-journal-tests.md) | Tests et mesures Hyper-V - Maxime ([guide d'installation](docs/annexes/hyperv-guide-installation.md)) |
+| 5 | [Journal XCP-ng](docs/annexes/xcpng-journal-tests.md) | Tests et mesures XCP-ng - Younes ([guide d'installation](docs/annexes/xcpng-guide-installation.md)) |
 | 6 | [Compte rendu réseau](docs/infra-reseau-cr.md) | Câblage, VLAN, agrégats LACP, routeur/NAT, DNS, sauvegardes PBS, carte 3D |
 | 7 | [Évaluation des plans](docs/evaluation-plans.md) · [des scénarios](docs/evaluation-scenarios.md) | Comparaisons notées (diagrammes en araignée) |
 | 8 | [Comparatif stockage](docs/stockage/comparatif-stockage.md) | Les options de stockage face à face |
@@ -58,4 +58,4 @@ data/                              mesures, temps passé, scores (CSV)
 
 ## Contribuer
 
-Une branche par personne (`younes/…`, `maxime/…`, `florent/…`), commits au format `type(zone): message [KAN-xx]`, fusion dans `main` par pull request. Le suivi des tâches est sur Jira (projet **KAN**).
+Une branche par personne (`younes/...`, `maxime/...`, `florent/...`), commits au format `type(zone): message [KAN-xx]`, fusion dans `main` par pull request. Le suivi des tâches est sur Jira (projet **KAN**).

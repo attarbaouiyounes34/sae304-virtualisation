@@ -23,7 +23,7 @@ Installer le rôle Hyper-V sur trois Windows Server imbriqués (chacun une VM Pr
 | HyperV-1 | hôte Hyper-V (nœud 1) | 32 (4×8) | 24 Go | 32 Go + 2×40 Go (S2D) | 40 | 104 |
 | HyperV-2 | hôte Hyper-V (nœud 2) | 32 (4×8) | 24 Go | 32 Go + 2×40 Go (S2D) | 40 | 105 |
 | HyperV-3 | hôte Hyper-V (nœud 3, à intégrer) | 32 (4×8) | 24 Go | 32 Go | 40 | 107 |
-| HyperV-DC | contrôleur de domaine `hv.lab` | 2 | 4 Go | — | 40 | 108 |
+| HyperV-DC | contrôleur de domaine `hv.lab` | 2 | 4 Go | - | 40 | 108 |
 
 ## Prérequis
 
@@ -91,7 +91,7 @@ Rôle Hyper-V installé et fonctionnel sur HyperV-1 et HyperV-2 ; une VM imbriqu
 |---|---|---|---|---|
 | 1 | Écran bleu `HYPERVISOR_ERROR` au démarrage | Pile de virtualisation imbriquée instable | Redémarrage ; surveiller, désactiver VBS si récurrent | ~15 min |
 | 2 | Les 3 VM ont le même nom et le même SID | Clonées sans `sysprep` | Renommage + `sysprep /generalize` sur les nœuds | voir journal P04 |
-| 3 | Commandes longues coupées en SSH | Session SSH fermée = processus tué ; guillemets perdus | Passer par un `.ps1` et une tâche planifiée `SYSTEM` | — |
+| 3 | Commandes longues coupées en SSH | Session SSH fermée = processus tué ; guillemets perdus | Passer par un `.ps1` et une tâche planifiée `SYSTEM` | - |
 
 ![](../images/hyperv/hyperv-1-ecran-bleu-HYPERVISOR_ERROR.png)
 
@@ -107,7 +107,7 @@ Faire le `sysprep` **avant** tout clonage, pour éviter le blocage des SID ident
 
 ## Jugement
 
-Facilité d'installation (critère E1) : **4/5** — rôle installé en un redémarrage, mais virtualisation imbriquée fragile (écran bleu) et pilotage à distance à monter à la main (pas d'agent invité). Note validée par (relecteur, date) :
+Facilité d'installation (critère E1) : **4/5** - rôle installé en un redémarrage, mais virtualisation imbriquée fragile (écran bleu) et pilotage à distance à monter à la main (pas d'agent invité). Note validée par (relecteur, date) :
 
 ## Signature
 

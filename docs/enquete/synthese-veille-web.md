@@ -62,5 +62,5 @@ Dans les sources, on cite comme destination :
 ## À faire pour finir KAN-25
 
 1. Envoyer le message d'invitation de `methode-mini-enquete.md` à 5 à 10 vrais contacts.
-2. Reporter leurs réponses dans `data/enquete.csv` (codes `E01`, `E02`…).
+2. Reporter leurs réponses dans `data/enquete.csv` (codes `E01`, `E02`...).
 3. Mettre en regard avec ce document et mettre à jour la page « Mini-enquête » du rapport.

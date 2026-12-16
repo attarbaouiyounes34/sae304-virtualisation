@@ -17,7 +17,7 @@ Pour que les trois techniciens testent et notent **de la même façon**, avant d
 | `05-cadre-financier.md` | Méthode de TCO sur 3 et 5 ans pour le Profil A, hypothèses, sources datées |
 | `06-plan-repartition.md` | Qui fait quoi, dans quel ordre, lien avec les tickets Jira existants |
 | `07-limites-biais.md` | Biais possibles de l'étude (pour la section « Limites » du rapport) |
-| `ajustements-depot.md` | Petites corrections à faire à la main sur des fichiers existants (README, CONTRIBUTING, Jira…) |
+| `ajustements-depot.md` | Petites corrections à faire à la main sur des fichiers existants (README, CONTRIBUTING, Jira...) |
 | `../enquete/methode-mini-enquete.md` | Méthode de la mini-enquête (à faire plus tard) |
 | `../annexes/_TEMPLATE.md` | Modèle d'annexe mis à jour (garde les titres d'origine) |
 
