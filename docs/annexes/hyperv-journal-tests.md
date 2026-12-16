@@ -228,3 +228,20 @@ Move-ClusterVirtualMachineRole -Name vm-test -Node HyperV-2 -MigrationType Live
 
 **À savoir sur la mesure (14/12) :** le compteur `Uptime` de `Get-VM` repart à zéro après chaque migration (il suit le processus de la VM sur l'hôte), il ne prouve donc pas qu'une VM a redémarré ; la preuve d'une migration à chaud est l'événement 20415 et sa durée d'indisponibilité. La VM de test n'a pas de système (`id 18603` : « n'a pas pu démarrer le système d'exploitation ») : le test d'une vraie charge (ping continu, service qui répond) nécessiterait une VM avec un système installé. Les migrations ont été faites avec un seul réseau pour tout (client, cluster, migration), sur des cartes virtuelles de 1 Gbit/s.
 
+## 7. KAN-21 : haute disponibilité
+
+**Objectif :** une VM imbriquée redémarre automatiquement sur un autre hôte quand son hôte tombe.
+
+**Tests :**
+
+| # | Test | Attendu | Résultat |
+|---|---|---|---|
+| T21.1 | Vidage planifié d'un nœud (`Suspend-ClusterNode -Name HyperV-1 -Drain`) | les VM migrent seules vers les autres nœuds | **OK au 2e essai** (14/12) : la VM passe sur HyperV-2 (migration à chaud, indisponibilité 1,0 s), le nœud devient `Paused` avec `DrainStatus = Completed`, tous les rôles du cluster passent sur HyperV-2 ; `Resume-ClusterNode -Failback Immediate` ramène la VM sur HyperV-1 en moins de 25 s. **Le 1er essai a renvoyé « Échec du drainage de nœud »** alors que la VM avait bien migré (le stockage venait de reprendre un travail de resynchronisation après la panne précédente : `Vol1` était à `InService`) ; le 2e essai, après la fin des travaux de stockage, s'est terminé sans erreur. |
+| T21.2 | Panne brutale : `qm stop 104` sur host1 (coupe l'alimentation de HyperV-1) | `vm-test` redémarre sur HyperV-2 ou 3 ; durée de reprise à relever (attendu : moins de 2 minutes) | **OK, avec un réglage nécessaire.** **1er essai (réglage par défaut) : 250 s** entre la coupure (11:39:01) et la VM `Online` sur HyperV-2 (11:43:11). Le cluster détecte la panne en **9 s** (événement 1135 à 11:39:10) mais place le nœud en état **« isolé »** (événement 1673) : les VM d'un nœud isolé restent non surveillées pendant la **période de résilience, 240 s par défaut** (niveau `AlwaysIsolate`), puis sont relancées (événement 1682 à 11:43:10). **2e essai, période réglée à 30 s** (`(Get-Cluster).ResiliencyDefaultPeriod = 30`) : coupure de HyperV-2 à 11:47:03, `vm-test` `Online` sur HyperV-1 à 11:47:44, soit **environ 41 s**. Dépasse l'attendu (moins de 2 minutes) uniquement avec le réglage par défaut. |
+| T21.3 | Retour du nœud (`qm start 104`) | le nœud repasse `Up`, la VM peut revenir (`Move-ClusterVirtualMachineRole`) | **OK** : après `qm start 104`, Windows répond en SSH au bout d'environ 30 s et le nœud est `Up` dans le cluster au bout d'environ une minute ; sans réglage de retour automatique, la VM **reste** sur le nœud qui l'a reprise |
+| T21.4 | Priorités de démarrage et propriétaire préféré (`Set-ClusterOwnerNode`) | respectés après une panne | **OK** : réglé `Priority = 3000` (haute), propriétaires préférés `HyperV-2` puis `HyperV-1`, retour automatique immédiat (`AutoFailbackType = 1`). Après `qm start 105`, le nœud est `Up` à 11:49:11 et la VM est de nouveau `Online` **sur HyperV-2 à 11:49:38** (environ 27 s plus tard), sans intervention |
+
+**Réglage conseillé à retenir (14/12) :** la période de résilience par défaut (240 s) retarde de 4 minutes la reprise d'une VM après la perte brutale de son nœud. Pour un laboratoire où l'on veut une reprise rapide, `ResiliencyDefaultPeriod` à 30 s a donné environ 41 s au total. En production, la valeur par défaut protège des coupures réseau brèves (la VM n'est pas relancée pour rien) : à choisir selon le besoin.
+
+**Limite à écrire dans le rapport :** les 3 hôtes Hyper-V sont sur le **même serveur physique (host1)**. Ce test valide la logique du cluster Windows, pas la résistance à la perte d'un serveur : si host1 tombe, les 3 tombent ensemble. Pour un test plus réaliste, déplacer HyperV-3 sur host2 (`qm migrate 107 host2 --online --with-local-disks`, environ 24 Go de RAM à transférer par le réseau 10G).
+
