@@ -43,3 +43,6 @@ date,technicien,solution,contexte,test_id,mesure,valeur,unite,essai,preuve,comme
 2026-12-14,Maxime,hyperv,nested,P10,rto_defaut,250,s,1,docs/annexes/hyperv-journal-tests.md,periode de resilience 240s par defaut
 2026-12-14,Maxime,hyperv,nested,P10,rto_resilience_30s,41,s,1,docs/annexes/hyperv-journal-tests.md,ResiliencyDefaultPeriod=30
 2026-12-14,Maxime,hyperv,nested,P10,retour_auto_proprietaire,27,s,1,docs/annexes/hyperv-journal-tests.md,AutoFailback vers proprietaire prefere
+2026-12-16,Florent,proxmox,nested,P03,migration_froid_ct,9.2,s,1,docs/annexes/proxmox-tests-P03-P08-P12.md,pct migrate --restart host1->host2
+2026-12-16,Florent,proxmox,nested,P03,isolation_vlan20_vers_30,100,%perte,1,docs/annexes/proxmox-tests-P03-P08-P12.md,isolation OK (bloque)
+2026-12-16,Florent,proxmox,nested,P03,latence_trunk_passerelle,0.34,ms,1,docs/annexes/proxmox-tests-P03-P08-P12.md,802.1Q vlan20 de bout en bout
