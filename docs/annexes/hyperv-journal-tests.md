@@ -160,3 +160,40 @@ Get-ClusterNode | Select Name, State
 
 **Suite prévue (en attente de décision, section 10) :** appliquer `sysprep /generalize` à chaque nœud pour qu'il ait un SID unique, puis les rejoindre au domaine et créer le cluster. Le sysprep **réinitialise le mot de passe de l'administrateur local** de la VM (mot de passe aléatoire fourni par le fichier de réponses, rangé sur host1).
 
+## 5. KAN-19 : stockage partagé
+
+**Objectif :** un stockage commun visible des 3 nœuds pour héberger les disques des machines virtuelles imbriquées (volume partagé de cluster, CSV).
+
+**Options (non tranchées) :**
+
+| Option | Principe | Avantages | Inconvénients |
+|---|---|---|---|
+| **A. Espaces de stockage direct (S2D)** | chaque VM reçoit 2 à 4 disques virtuels, Windows en fait un volume répliqué | aucune machine de plus ; scénario standard d'un laboratoire imbriqué | exige l'édition **Datacenter** (**présente**, constaté le 14/12), un domaine, et plus de RAM et de disque |
+| **B. Cible iSCSI** | une VM ou un conteneur Linux (LIO) expose 2 LUN (volume + témoin) | léger ; proche d'un vrai SAN | un point unique de défaillance ; LIO ne tourne pas dans un conteneur sans privilèges (il faut une VM) |
+| **C. Partage SMB3** | un serveur Samba héberge le volume des VM et un témoin | très simple | Samba n'a pas toutes les fonctions SMB3 de basculement transparent ; authentification des comptes machines à prévoir |
+
+**À faire côté Proxmox selon l'option :**
+- **A :** ajouter des disques aux VM : `qm set <id> --scsi1 local-zfs:50,discard=on --scsi2 local-zfs:50,discard=on` (Proxmox crée un disque ZFS de 50 Go pour chaque ligne), puis redémarrer Windows. Espace nécessaire : environ 100 Go par VM, soit 300 Go ; **host1 n'a que 329 Go de ZFS** (37 utilisés) : à répartir sur host2 (1,6 To) avant de commencer.
+- **B ou C :** créer la VM ou le conteneur de stockage dans le VLAN 40 (`192.168.40.22`), sur host2.
+
+**Tests (communs) :**
+
+| # | Test | Attendu | Résultat |
+|---|---|---|---|
+| T19.1 | `Get-ClusterSharedVolume` | volume `Online`, visible sur les 3 nœuds sous `C:\ClusterStorage\` | **OK** (2 nœuds, 14/12) : `Disque virtuel de cluster (Vol1)` `Online`, propriétaire HyperV-2, visible sous `C:\ClusterStorage\Vol1` des deux nœuds ; HyperV-3 reste à ajouter |
+| T19.2 | Écriture de 1 Go depuis chaque nœud | succès, le fichier est visible des 3 | **OK** : 1 Go d'octets aléatoires écrit par chaque nœud ; relu par les deux nœuds, **empreintes SHA-256 identiques** (4 relectures sur 4) |
+| T19.3 | Débit (`diskspd`) | à relever, aucun seuil imposé | **Relevé, avec réserves** (`diskspd` non installé, mesure faite en PowerShell) : écriture synchrone de 1 Go par blocs de 16 Mo : **64 Mo/s** (HyperV-1, qui n'est pas propriétaire du volume) et **90 Mo/s** (HyperV-2, propriétaire). Lecture d'un fichier local par `Get-FileHash` : 125 Mo/s ; lecture du fichier de l'autre nœud avec les petits blocs de `Get-FileHash` : **2 Mo/s** (433 s pour 1 Go, limitée par la latence des échanges réseau, pas par le débit). Les relectures par blocs de 8 Mo mesurées ensuite (2 à 3 Go/s) viennent du cache et ne sont pas représentatives. |
+| T19.4 | Coupure d'un nœud pendant une écriture | le volume reste `Online` sur les 2 autres | **OK** : écriture de 2,5 Go en cours sur HyperV-1, coupure brutale du propriétaire HyperV-2 (`qm stop 105`) à 11:30:51 : l'écriture **se bloque environ 38 s** (de 11:30:45 à 11:31:23), puis **reprend et se termine avec succès** ; le volume repasse `Online` avec HyperV-1 pour propriétaire |
+
+### État d'avancement du KAN-19 (14/12) : S2D en service sur 2 nœuds
+
+Commandes exécutées (tâche planifiée sous `HVLAB\svc-lab`, depuis HyperV-1) :
+```powershell
+Enable-ClusterStorageSpacesDirect -CacheState Disabled -SkipEligibilityChecks -Confirm:$false
+New-Volume -FriendlyName Vol1 -FileSystem CSVFS_ReFS -StoragePoolFriendlyName 'S2D*' -Size 30GB -ResiliencySettingName Mirror
+```
+- `-CacheState Disabled` : pas de disque de cache (disques virtuels identiques) ; `-SkipEligibilityChecks` : Windows refuse sinon des disques virtuels pour S2D.
+- Résultat : pool **`S2D on HVCLU`** de 158 Go, `Healthy`, 4 disques de 40 Go (`MediaType` détecté `SSD`) ; volume miroir **Vol1** de 30 Go en CSVFS ReFS, `Healthy`, plus un volume système `ClusterPerformanceHistory` de 22 Go créé par Windows.
+- Le volume est en mode **« redirection du système de fichiers » (`FileSystemReFs`)** sur les deux nœuds : c'est le comportement normal d'un volume ReFS sur S2D, les accès d'un nœud non propriétaire passent par le réseau (SMB) jusqu'au propriétaire. Les cartes réseau (Intel PRO/1000 virtuelles, 1 Gbit/s) sont le facteur limitant.
+- Pas de RDMA ni de réseau de stockage séparé : une seule carte réseau pour tout (client, cluster, stockage). C'est ce qui produit l'avertissement de `Test-Cluster` (KAN-18).
+
