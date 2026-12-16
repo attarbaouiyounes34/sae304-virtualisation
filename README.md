@@ -1,5 +1,7 @@
 # SAÉ 3.04 - Des alternatives à VMware vSphere
 
+> **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
+
 Depuis le rachat de VMware par Broadcom, les licences vSphere coûtent beaucoup plus cher. Ce projet teste en conditions réelles trois autres solutions de virtualisation - **Proxmox VE**, **XCP-ng** et **Hyper-V** - pour déterminer laquelle pourrait remplacer vSphere dans une salle comme la nôtre, et à quel coût.
 
 Trois techniciens, trois serveurs Dell, le tout monté en virtualisation imbriquée (chaque hyperviseur tourne dans une VM) sur un socle Proxmox commun. vSphere sert de référence : vCenter est documenté (pas de licence au département) et un ESXi « témoin » limité sert de point de comparaison.

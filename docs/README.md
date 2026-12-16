@@ -1,5 +1,7 @@
 # Documentation - SAÉ 3.04
 
+> **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
+
 Index central de toute la documentation. Chaque sous-dossier possède aussi son propre README.
 
 ## Choix du projet

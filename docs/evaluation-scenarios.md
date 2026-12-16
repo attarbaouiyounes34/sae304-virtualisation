@@ -1,5 +1,7 @@
 # Évaluation du choix du scénario
 
+> **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
+
 Trois entreprises fictives étaient possibles pour appuyer l'étude (profil A : usine, B : clinique, C : éditeur de logiciels). Nous les comparons sur **5 critères de même poids**, notés de **1 (défavorable) à 5 (très favorable)**.
 
 ![Diagramme en araignée du choix du scénario](images/radar-scenarios.png)

@@ -1,5 +1,7 @@
 # Évaluation du choix du plan
 
+> **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
+
 Trois répartitions des solutions entre nous étaient possibles. Nous les comparons sur **5 critères de même poids**, notés de **1 (défavorable) à 5 (très favorable)**. Le détail de chaque plan est dans [plan-C.md](plan-C.md) et [pourquoi-plan-C.md](pourquoi-plan-C.md).
 
 - **Plan A** : Hyper-V, XCP-ng, Incus

@@ -1,5 +1,7 @@
 # Récap : Plan C retenu (7 décembre 2026)
 
+> **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
+
 ![Diagramme en araignée du choix du plan](images/radar-plans.png)
 
 *Plan C (ESXi témoin) retenu, total 20/25 (détail dans [evaluation-plans.md](evaluation-plans.md)).*
