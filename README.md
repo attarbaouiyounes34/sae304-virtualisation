@@ -6,6 +6,12 @@ Trois techniciens, trois serveurs Dell, le tout monté en virtualisation imbriqu
 
 BUT Réseaux & Télécoms — IUT de Béziers.
 
+## Organisation du dépôt et du travail
+
+Ce dépôt est **administré par Younes** (mise en place, structure du dépôt, fusions des branches). Chaque membre travaille sur sa branche (`younes/…`, `maxime/…`, `florent/…`) et ses commits sont à son nom ; les captures et les mesures de chacun proviennent de ses propres manipulations sur le banc de test.
+
+Pour simplifier la coordination, les contributions sont parfois **regroupées et poussées en lot par Younes** lors des phases de consolidation, en particulier avant le rendu — d'où des commits parfois rapprochés dans le temps. Le détail du travail de chacun se lit dans les journaux de test (`docs/annexes/`) et dans les branches correspondantes.
+
 ## L'équipe
 
 | Technicien | GitHub | Partie |
