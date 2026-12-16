@@ -1,7 +1,6 @@
 # Compte rendu : infra Proxmox / Cisco 2960X / HPE 5710
 
-> **Réalisé par :** Florent
-
+> **Auteur : Maxime Maura**
 > Date : 2026-12-08. Document tenu à jour au fil de la session.
 > Aucun mot de passe ni clé n'est écrit ici.
 > **Règle de la session : le HPE 5710 gère toute la salle (autres utilisateurs). Il n'est modifié qu'en ajout, uniquement pour ce qui nous concerne. Rien n'a été modifié sur le HPE pendant cette session.**
@@ -486,6 +485,56 @@ Réservation de l'adresse `192.168.40.21` pour le contrôleur de domaine, et le 
 
 **Constats importants :** des VM clonées sans `sysprep` ont toutes le même SID machine : impossible d'y monter un domaine puis un cluster ; les processus lancés dans une session SSH Windows sont tués à sa fermeture (utiliser une tâche planifiée) ; les 3 nœuds Hyper-V sont sur le même serveur physique (host1).
 
+### 4.13 Captures pour le rapport et plantage de HyperV-1 (15 décembre 2026)
+
+**Captures.** Dossier `~/Images/Captures d'écran/SAE-salle202-captures/` et zip du même nom (32 images après l'ajout des sondes HyperV, explications dans `LISEZ-MOI.txt`). Méthodes, toutes en lecture seule :
+```bash
+# écran d'une VM (vraie capture, depuis le moniteur QEMU de Proxmox), puis conversion PPM -> PNG
+echo "screendump /tmp/vm104.ppm" | qm monitor 104
+# écran « endormi » (noir) : une touche Maj le réveille, sans rien saisir d'autre
+echo "sendkey shift" | qm monitor 105
+# pages web : Firefox sans fenêtre
+firefox --headless --no-remote --profile <dossier> --window-size=1700,1050 --screenshot <fichier.png> <url>
+# sorties de commandes : relevées en SSH (pvecm status, ha-manager status, pvesr status, pvesm status, nft list ruleset...)
+#   et sur les consoles série (Cisco, HPE), puis mises en image ; l'image le précise en bas
+```
+Les captures de Prometheus passent par un tunnel SSH temporaire (`ssh -N -L 19090:192.168.10.30:9090 root@10.202.96.5`), refermé ensuite.
+
+**HyperV-1 (VM 104) plantée.** Son écran affichait un écran bleu figé, `HYPERVISOR_ERROR (0x20001)` à 100 %. La VM ne répondait plus (ni ping, ni SSH) : le cluster `HVCLU` tournait sans ce nœud, sans alerte (Prometheus ne surveille pas les VM). Elle n'est pas gérée par la HA Proxmox. Redémarrage, avec accord :
+```bash
+qm reset 104        # équivalent du bouton Reset : arrêt immédiat puis démarrage de la VM
+```
+Environ 40 s plus tard : ping et SSH (port 22) répondent, `ClusSvc` est `Running` et `Get-ClusterNode` donne HyperV-1 et HyperV-2 `Up`. L'événement Windows 1001 confirme la vérification d'erreur `0x00020001` (un fichier d'image mémoire est enregistré dans `C:\WINDOWS\MEMORY.DMP`). **La cause n'est pas établie** : à surveiller si cela se reproduit (virtualisation imbriquée sous KVM, CPU `host`, 8 cœurs, 24 Go).
+
+**Sondes Uptime Kuma pour les VM Windows (ids 16 à 20).** Cause : HyperV-1 est restée plantée sans aucune alerte. Le compte administrateur de Kuma n'est pas utilisé ici : j'ai donc ajouté les sondes directement dans la base de données de Kuma, dans le conteneur 100, en copiant une sonde TCP existante (id 11) :
+```bash
+pct exec 100 -- systemctl stop uptime-kuma                    # arrêt propre : la base est consolidée
+pct exec 100 -- cp -a /opt/uptime-kuma/data/kuma.db* /root/kuma-avant-hyperv/    # sauvegarde (retour arrière : la recopier)
+pct exec 100 -- python3 /root/kuma_add.py                     # 5 lignes ajoutées à la table monitor, contrôle d'intégrité : ok
+pct exec 100 -- chown -R kuma:kuma /opt/uptime-kuma/data      # propriétaire de service
+pct exec 100 -- systemctl start uptime-kuma                   # relance : Kuma ne relit la base qu'au démarrage (coupure d'environ 10 s)
+```
+| id | Sonde | Cible | État |
+|---|---|---|---|
+| 16 | HyperV-1 | `192.168.40.10:5985` (WinRM) | UP |
+| 17 | HyperV-2 | `192.168.40.11:5985` | UP |
+| 18 | HyperV-3 | `192.168.40.12:5985` | **en pause** |
+| 19 | HyperV-DC (contrôleur de domaine) | `192.168.40.21:53` (DNS) | UP |
+| 20 | Cluster HVCLU | `192.168.40.20:5985` | UP |
+
+Pourquoi le port 5985 et pas le ping ou le SSH : Windows bloque le ping par défaut, et le SSH des VM n'est ouvert que depuis host1. HyperV-3 n'a encore aucun port ouvert vers le VLAN 10 (pas dans le domaine) : sa sonde est créée **en pause** ; à reprendre dans Kuma une fois la VM dans le domaine. Les 15 sondes d'origine continuent de répondre.
+
+**Notification Discord (préparée le 15 décembre, à terminer dans Kuma).** Sauvegarde préalable à chaud : `/root/kuma-avant-discord.db` (conteneur 100). Dans la base de Kuma : une notification « Discord (salle 202) » (id 1, type `discord`, activée par défaut pour les nouvelles sondes) et ses 20 liens avec les 20 sondes (table `monitor_notification`). Le lien du webhook n'est **volontairement pas saisi** : c'est un secret (quiconque l'a peut écrire dans le salon), il se colle dans Kuma, jamais dans ce compte rendu. Tant qu'il est vide, Kuma note une erreur d'envoi à chaque changement d'état et rien n'arrive sur Discord. Pour terminer, dans Discord : *Paramètres du salon → Intégrations → Webhooks → Nouveau webhook → Copier l'URL du webhook*, puis dans Kuma : *Paramètres → Notifications → Discord (salle 202) → Modifier → coller l'URL → Tester → Enregistrer*.
+
+### 4.14 Tests P03, P08 et P12 (16 décembre 2026)
+
+Fiche détaillée avec toutes les sorties : [docs/annexes/proxmox-tests-P03-P08-P12.md](docs/annexes/proxmox-tests-P03-P08-P12.md). Machines de test 390 à 395 créées puis supprimées (aucune trace dans le cluster). Résumé :
+
+- **P03 (VLAN, trunk, isolation)** : trunk prouvé (`tcpdump -nn -e -i bond0 'vlan 20 and icmp'` montre des trames 802.1Q VLAN 20 entre un CT de host1 et un CT de host2, 0,29 ms) ; VLAN 20, 30 et 10 isolés entre eux, le VLAN 10 voit tout ; migration d'un CT entre hôtes en 9 s. **Réserve** : les VLAN 20 à 50 atteignent tout `10.202.0.0/16` par le NAT du routeur (interface Proxmox `:8006`, SSH, PBS `:8007` ouverts depuis le VLAN 20). Rien modifié.
+- **P08 (sauvegarde, restauration)** : **PBS était plein** (`g8-pbs` à 100 %, « Disk quota exceeded » ; la VM 400 n'avait pas pu être sauvegardée la nuit du 16/12). Remise en état, avec accord : purge unique `--keep-last 3` (37 anciennes sauvegardes supprimées), quota de `vmpool/pbs` relevé de 125 à 128 Go le temps du nettoyage (`garbage-collection start`, 38 min, 26 Go supprimés) puis remis à 125 Go : `g8-pbs` à 80,5 %. Ensuite test réussi vers PBS : CT remis en service 52 s après la perte totale, VM restaurée en 47 s, empreintes SHA-256 identiques ; vers le stockage local : 19 s et 6 s. **Risque restant** : la sauvegarde de 02:00 ajoute environ 50 Gio (VM Hyper-V) pour 24 Gio libres.
+- **P12 (import OVF)** : `qm importovf` testé avec un OVF synthétique (2,0 s pour 1 Gio) ; la carte réseau n'est pas importée ; import direct depuis ESXi (`pvesm add esxi`) disponible mais non testé.
+- **P02** non fait : les 5 tâches chronométrées ne sont pas définies.
+
 ## 5. Routeur NAT, serveur web et Uptime Kuma (VLAN 10)
 
 **Pourquoi un routeur :** le routeur amont `10.202.255.254` ne connaît pas `192.168.x.x` et n'est pas à nous, et le HPE ne fait pas de NAT. Un LXC fait donc le NAT. Sa patte WAN est dans le VLAN 1 (seule sortie possible), sa patte LAN dans le VLAN 10. **Aucune commande n'a été tapée sur le HPE ni sur le Cisco pour ça** (les VLANs et trunks existaient déjà).
@@ -599,7 +648,7 @@ systemctl daemon-reload ; systemctl restart uptime-kuma
 ```
 Donne uniquement `CAP_NET_RAW` au service (envoi de ping), sans le passer en root.
 
-Sondes créées dans l'interface (compte administrateur créé par l'utilisateur) :
+Sondes créées dans l'interface (compte administrateur créé à la première connexion) :
 
 | Sonde | Type | Cible |
 |---|---|---|
@@ -701,7 +750,7 @@ Accès : `http://10.202.96.8:3000/`. Vérification : les 18 panneaux du tableau 
 - Cluster : 3e voix (QDevice) dès que la machine arrive ; 2e lien corosync sur le VLAN 10.
 - Mises à jour des 233 paquets : après le 3e vote (un redémarrage de nœud coupe le quorum à 2 nœuds).
 - Les Proxmox dans le VLAN 10 : bascule de l'IP de management à faire après le QDevice.
-- Notifications des alertes (mail, etc.) : à brancher quand tu auras choisi un canal.
+- Notifications des alertes (mail, etc.) : à brancher quand un canal aura été choisi.
 - Mot de passe `enable` et accès SSH du Cisco : à configurer.
 - Hyper-V : ajouter **HyperV-3** (script d'accès, `sysprep`, domaine, disques S2D, cluster) et refaire les tests à 3 nœuds ; tests avec une VM ayant un système ; séparer les nœuds sur plusieurs serveurs physiques (voir 4.12 et le journal).
 - Hyper-V, nettoyage : instantanés `avant-hyperv` et `avant-sysprep` (VM 104 et 105), `vm-test` et `Vol2`, route temporaire de host1, redirecteur DNS du contrôleur de domaine vers `10.202.96.3`.
@@ -719,17 +768,16 @@ Accès : `http://10.202.96.8:3000/`. Vérification : les 18 panneaux du tableau 
 | SR-IOV | Disponible sur host2 seulement (BIOS de host1 : non exposé). Aucune VF créée. `nic2` porte l'administration, `nic3` est sans câble. | Pas utilisable en l'état pour la VM XCP-ng sur host1. |
 | Disponibilité du routeur | Le routeur NAT (CT 101) est sur host2, sans haute disponibilité. | Si host2 tombe, les VLANs perdent Internet jusqu'à son retour. |
 
----
 
-## Captures (preuves)
+## 8. Captures (preuves)
 
-Relevées le 15/12/2026. Les images des dossiers « sorties de commandes » sont le texte réel de chaque commande mis en forme ; aucune ne contient de mot de passe.
+Relevées le 15/12/2026. Aucune ne contient de mot de passe.
 
 ### Cluster, haute disponibilité et réplication
 ![Cluster Proxmox](images/infra/proxmox-routeur-dns/01-cluster-proxmox.png)
 ![Haute disponibilité](images/infra/proxmox-routeur-dns/02-haute-disponibilite.png)
 ![Réplication ZFS](images/infra/proxmox-routeur-dns/03-replication-zfs.png)
-![Ressources des nœuds](images/infra/proxmox-routeur-dns/14-ressources-noeuds-proxmox.png)
+![Ressources des noeuds](images/infra/proxmox-routeur-dns/14-ressources-noeuds-proxmox.png)
 
 ### Réseau du socle (agrégats LACP, ponts VLAN)
 ![Bond LACP host1](images/infra/proxmox-routeur-dns/04-bond-lacp-host1.png)
