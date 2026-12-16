@@ -46,3 +46,9 @@ date,technicien,solution,contexte,test_id,mesure,valeur,unite,essai,preuve,comme
 2026-12-16,Florent,proxmox,nested,P03,migration_froid_ct,9.2,s,1,docs/annexes/proxmox-tests-P03-P08-P12.md,pct migrate --restart host1->host2
 2026-12-16,Florent,proxmox,nested,P03,isolation_vlan20_vers_30,100,%perte,1,docs/annexes/proxmox-tests-P03-P08-P12.md,isolation OK (bloque)
 2026-12-16,Florent,proxmox,nested,P03,latence_trunk_passerelle,0.34,ms,1,docs/annexes/proxmox-tests-P03-P08-P12.md,802.1Q vlan20 de bout en bout
+2026-12-16,Florent,proxmox,nested,P08,sauvegarde_ct_pbs,36.0,s,1,docs/annexes/proxmox-tests-P03-P08-P12.md,724 Mio lus
+2026-12-16,Florent,proxmox,nested,P08,restauration_ct_pbs,46.9,s,1,docs/annexes/proxmox-tests-P03-P08-P12.md,empreinte SHA-256 OK
+2026-12-16,Florent,proxmox,nested,P08,remise_service_ct_pbs,52,s,1,docs/annexes/proxmox-tests-P03-P08-P12.md,perte totale -> service
+2026-12-16,Florent,proxmox,nested,P08,remise_service_ct_local,19,s,1,docs/annexes/proxmox-tests-P03-P08-P12.md,archive zstd locale
+2026-12-16,Florent,proxmox,nested,P08,sauvegarde_vm_pbs,51.7,s,1,docs/annexes/proxmox-tests-P03-P08-P12.md,disque 4 Gio
+2026-12-16,Florent,proxmox,nested,P08,restauration_vm_pbs,47.4,s,1,docs/annexes/proxmox-tests-P03-P08-P12.md,91 Mo/s lecture
