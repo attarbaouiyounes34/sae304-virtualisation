@@ -68,3 +68,51 @@
 | 2026-12-14 vers 09:12 | HyperV-1 et HyperV-2 renommées, rôle **Hyper-V installé** (`Install-WindowsFeature`, redémarrage) | SSH |
 | 2026-12-14 vers 09:15 | Test T17.3 : une VM imbriquée démarre sur HyperV-1 et sur HyperV-2 | SSH |
 
+## 3. KAN-17 : installation d'Hyper-V en imbriqué
+
+**Objectif :** disposer de 3 hôtes Hyper-V fonctionnels, chacun étant une VM Proxmox.
+
+**Prérequis Proxmox (constatés, tous remplis) :**
+
+| Prérequis | Valeur | Commande de vérification | État |
+|---|---|---|---|
+| Virtualisation imbriquée AMD | `1` sur host1 et host2 | `cat /sys/module/kvm_amd/parameters/nested` | OK |
+| Type de processeur de la VM | `host` sur 104, 105 et 107 | `qm config <id> \| grep cpu` | OK |
+| Firmware UEFI + `q35` + TPM 2.0 | présent | `qm config <id>` | OK |
+| Mémoire disponible sur le nœud | 35 Go libres sur host1 | `free -g` | OK, mais tendu (voir section 9) |
+
+**Procédure dans Windows (à exécuter, PowerShell administrateur) :**
+```powershell
+# 1. Vérifier que Windows voit la virtualisation
+systeminfo | Select-String "Hyper-V"
+Get-CimInstance Win32_Processor | Select Name, VirtualizationFirmwareEnabled
+
+# 2. Installer le rôle Hyper-V et redémarrer
+Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart
+
+# 3. Après redémarrage
+Get-WindowsFeature Hyper-V
+Get-VMHost | Select Name, LogicalProcessorCount, MemoryCapacity
+```
+
+**Tests :**
+
+| # | Test | Attendu | Résultat |
+|---|---|---|---|
+| T17.1 | `systeminfo` après installation | « Un hyperviseur a été détecté » | **OK** sur HyperV-1 et HyperV-2 (message obtenu : « Un hyperviseur a été détecté. Les fonctionnalités nécessaires à Hyper-V ne seront pas affichées. ») ; HyperV-3 : à faire |
+| T17.2 | `Get-WindowsFeature Hyper-V` | `Installed` sur les 3 VM | **OK** sur HyperV-1 et HyperV-2 (`Installed`, service `vmms` en cours d'exécution, `Get-VMHost` : 32 processeurs logiques, 23,9 Go) ; HyperV-3 : à faire |
+| T17.3 | Création d'une VM de test génération 2 (1 Go, sans disque) et démarrage | état `Running` | **OK** sur HyperV-1 et HyperV-2 : état `Running` après 20 s, 1 processeur, 1 024 Mo, puis VM supprimée ; HyperV-3 : à faire |
+
+```powershell
+New-VM -Name test-nested -Generation 2 -MemoryStartupBytes 1GB -NoVHD
+Set-VMFirmware -VMName test-nested -EnableSecureBoot Off
+Start-VM test-nested ; Start-Sleep 10 ; Get-VM test-nested | Select Name, State
+Stop-VM test-nested -TurnOff ; Remove-VM test-nested -Force
+```
+
+**Constats de l'installation (14/12) :**
+- **Un redémarrage suffit** : renommage et rôle Hyper-V installés en une seule fois (`Rename-Computer` puis `Install-WindowsFeature Hyper-V -IncludeManagementTools -Restart`), machines revenues en SSH en moins de 30 secondes d'attente de ma part (le redémarrage lui-même a duré davantage).
+- **La sécurité basée sur la virtualisation (VBS) apparaît « en cours d'exécution »** dans `systeminfo` sur les deux VM. Elle ajoute un niveau de virtualisation de plus et peut ralentir les VM imbriquées : à mesurer au KAN-19 (débit) avant de décider de la désactiver.
+- **Points de retour :** instantanés Proxmox `avant-hyperv` sur les VM 104 et 105 (à supprimer une fois les tests validés : `qm delsnapshot <id> avant-hyperv`, car ils retiennent de l'espace ZFS tant qu'ils existent). Sauvegardes PBS de la nuit en plus.
+- Performances réduites attendues (deux niveaux de virtualisation) ; l'avertissement « Les fonctionnalités nécessaires à Hyper-V ne seront pas affichées » de `systeminfo` est normal quand l'hyperviseur est déjà actif.
+
