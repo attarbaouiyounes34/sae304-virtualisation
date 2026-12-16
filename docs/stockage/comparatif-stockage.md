@@ -1,5 +1,7 @@
 # Comparatif stockage : ZFS, Ceph, NFS/iSCSI (KAN-51)
 
+> **Réalisé par :** Florent
+
 > Technicien : Florent YOUSSEF. Date : 2026-12-10. Temps passé : X h.
 > Contexte : cluster Proxmox de 2 nœuds Dell + QDevice (**état du QDevice à vérifier**). Ceph demande au moins 3 nœuds.
 > **Aucune mesure à ce stade** : cette grille vient de la documentation. Les mesures iront dans la dernière colonne du tableau de suivi.

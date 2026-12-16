@@ -1,5 +1,7 @@
 # Ajustements à faire à la main sur le dépôt et le Jira
 
+> **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
+
 > Relevé du 2026-12-09 (lecture du dépôt, des branches `main`, `younes/xcpng`, `maxime/hyperv`, `florent/esxi-stockage` et du Jira KAN). Ces corrections portent sur des fichiers **existants** : elles ne sont volontairement pas dans les zips, pour que chacun relise avant de commiter.
 
 ## README.md (racine)

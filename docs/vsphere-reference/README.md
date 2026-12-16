@@ -1,5 +1,7 @@
 # Rôle de Florent : vSphere en référence documentaire (non testé)
 
+> **Réalisé par :** Florent
+
 **Branche** : `florent/esxi-stockage`
 **Tickets Jira** : KAN-47 (validation enseignant), KAN-51 (comparatif stockage), KAN-22 à KAN-25 (comparatif)
 

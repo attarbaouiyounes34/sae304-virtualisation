@@ -1,5 +1,7 @@
 # Journal de tests : Proxmox VE (nested)
 
+> **Réalisé par :** Florent
+
 > Un bloc par test (`docs/methodologie/03-protocole-test.md`). Technicien : **Florent** (florentyoussef-crypto). Branche : `florent/esxi-stockage`. Ticket parapluie : KAN-50.
 > **Sélection v0.4 (2026-12-13)** : seuls les 9 tests M sont à faire (P01, P02, P03, P04, P05, P06, P08, P10, P12). Les autres fiches restent « retiré (optionnel) ».
 > Mesures chiffrées aussi dans `data/resultats-tests.csv`. **Pas de secret** dans les sorties collées. Test non fait = « non réalisé » (critère en ND), jamais une valeur inventée.
@@ -101,7 +103,7 @@ time qm clone 300 301 --name vm-p02-clone --full                                
 |---|---|---|---|
 | (a) créer une VM et la démarrer | `qm create` + `qm start` | 2,6 s | 0 |
 | (b) ajouter un disque de 10 Go | `qm set --scsi1` | 1,0 s | 0 |
-| (c) changer le VLAN (30 → 200), à chaud | `qm set --net0 …tag=200` | 0,9 s | 0 |
+| (c) changer le VLAN (30 → 200), à chaud | `qm set --net0 ...tag=200` | 0,9 s | 0 |
 | (d) redémarrer | `qm reset` | 0,8 s | 0 |
 | (e) cloner (clone complet 20 + 10 Go) | `qm clone --full` | 4,2 s | 0 |
 
@@ -323,10 +325,10 @@ qm migrate 100 pve2 --online --with-local-disks
 ### P07 : Snapshots
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | — / non réalisé (optionnel) |
+| Technicien / date / durée | - / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | T5 |
-| Version / environnement | — (optionnel, non réalisé) |
+| Version / environnement | - (optionnel, non réalisé) |
 | Priorité | S ; Nested : ✓ |
 
 **Préparation :**
@@ -340,7 +342,7 @@ Test optionnel non réalisé (voir sélection v0.4).
 **Preuves :** `docs/images/proxmox-nested/P07-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** -
 
 ### P08 : Sauvegarde et restauration complète
 | Champ | Valeur |
@@ -351,7 +353,7 @@ Test optionnel non réalisé (voir sélection v0.4).
 | Version / environnement | Proxmox VE 9.3 nested, `vzdump` vers `nfs-commun`, compression zstd |
 | Priorité | M ; Nested : ✓ fonctions / ✗ débits |
 
-**Préparation :** fichiers témoins créés dans VM-L, avec leur empreinte SHA-256 relevée avant la sauvegarde (`temoin.txt` : `bd6acf12…c725c3`, `temoin.bin` : `1fecfb4e…3ec4cc3`).
+**Préparation :** fichiers témoins créés dans VM-L, avec leur empreinte SHA-256 relevée avant la sauvegarde (`temoin.txt` : `bd6acf12...c725c3`, `temoin.bin` : `1fecfb4e...3ec4cc3`).
 **Action / commande (avec le pourquoi) :**
 ```
 # Sauvegarde à chaud ; l'agent invité gèle le système de fichiers (fs-freeze/thaw)
@@ -391,10 +393,10 @@ sha256sum temoin.txt temoin.bin
 ### P09 : Réplication asynchrone et RPO réel
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | — / non réalisé (optionnel) |
+| Technicien / date / durée | - / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | T4 |
-| Version / environnement | — (optionnel, non réalisé) |
+| Version / environnement | - (optionnel, non réalisé) |
 | Priorité | S ; Nested : ✓ |
 
 **Préparation :**
@@ -408,7 +410,7 @@ Test optionnel non réalisé (voir sélection v0.4).
 **Preuves :** `docs/images/proxmox-nested/P09-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** -
 
 ### P10 : Panne simulée d'un hôte + HA
 | Champ | Valeur |
@@ -430,7 +432,7 @@ ha-manager add vm:100 --state started
 ha-manager status; journalctl -u pve-ha-crm --since '-15 min' | grep -iE 'fence|recover|vm:100'
 ```
 **Résultat attendu :** VM-L redémarrée automatiquement sur le nœud survivant.
-**Résultat obtenu :** sur les 3 essais, VM-L est relancée automatiquement sur l'autre nœud, **sans aucune intervention manuelle**. Le journal montre à chaque fois : nœud `unknown` → `fence` → `recover service 'vm:100' from fenced node … to node …` → `started`. Le quorum est conservé grâce au QDevice.
+**Résultat obtenu :** sur les 3 essais, VM-L est relancée automatiquement sur l'autre nœud, **sans aucune intervention manuelle**. Le journal montre à chaque fois : nœud `unknown` → `fence` → `recover service 'vm:100' from fenced node ... to node ...` → `started`. Le quorum est conservé grâce au QDevice.
 
 | Essai | Nœud coupé | Rôle du nœud coupé | VM-L relancée sur | RTO |
 |---|---|---|---|---|
@@ -470,10 +472,10 @@ ha-manager status; journalctl -u pve-ha-crm --since '-15 min' | grep -iE 'fence|
 ### P11 : PRA : reprise sur « site de repli » simulé
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | — / non réalisé (optionnel) |
+| Technicien / date / durée | - / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | T4 |
-| Version / environnement | — (optionnel, non réalisé) |
+| Version / environnement | - (optionnel, non réalisé) |
 | Priorité | S ; Nested : ⚠ |
 
 **Préparation :**
@@ -487,12 +489,12 @@ Test optionnel non réalisé (voir sélection v0.4).
 **Preuves :** `docs/images/proxmox-nested/P11-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** -
 
 ### P12 : Import d'une VM depuis vSphere/OVF
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | Florent / 2026-12-14 / — |
+| Technicien / date / durée | Florent / 2026-12-14 / - |
 | Tâche Jira | KAN-69 (lié : KAN-47) |
 | Critère alimenté | T7, F2 |
 | Version / environnement | Proxmox VE 9.3.1 nested |
@@ -509,15 +511,15 @@ non réalisé
 **Preuves :** aucune (ND)
 **Écart avec le protocole / réserves (nested) :** test reporté. Si l'ESXi témoin est autorisé, deux outils officiels Proxmox seront testés : l'assistant d'import ESXi (stockage de type `esxi`, connexion directe à l'hôte) et `qm importovf` pour un export OVF.
 **Problèmes et résolution :** test non réalisé (optionnel).
-**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** -
 
 ### P13 : Export et import croisé vers une autre solution
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | — / non réalisé (optionnel) |
+| Technicien / date / durée | - / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | G1 |
-| Version / environnement | — (optionnel, non réalisé) |
+| Version / environnement | - (optionnel, non réalisé) |
 | Priorité | S ; Nested : ✓ |
 
 **Préparation :**
@@ -531,15 +533,15 @@ Test optionnel non réalisé (voir sélection v0.4).
 **Preuves :** `docs/images/proxmox-nested/P13-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** -
 
 ### P14 : Sécurité : 2FA, RBAC, audit, chiffrement, ports exposés
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | — / non réalisé (optionnel) |
+| Technicien / date / durée | - / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | S1 à S3 |
-| Version / environnement | — (optionnel, non réalisé) |
+| Version / environnement | - (optionnel, non réalisé) |
 | Priorité | S ; Nested : ✓ |
 
 **Préparation :**
@@ -553,15 +555,15 @@ Test optionnel non réalisé (voir sélection v0.4).
 **Preuves :** `docs/images/proxmox-nested/P14-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** -
 
 ### P15 : Supervision et alertes
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | — / non réalisé (optionnel) |
+| Technicien / date / durée | - / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | E3 |
-| Version / environnement | — (optionnel, non réalisé) |
+| Version / environnement | - (optionnel, non réalisé) |
 | Priorité | C ; Nested : ✓ |
 
 **Préparation :**
@@ -575,15 +577,15 @@ Test optionnel non réalisé (voir sélection v0.4).
 **Preuves :** `docs/images/proxmox-nested/P15-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** -
 
 ### P16 : API / automatisation
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | — / non réalisé (optionnel) |
+| Technicien / date / durée | - / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | E4 |
-| Version / environnement | — (optionnel, non réalisé) |
+| Version / environnement | - (optionnel, non réalisé) |
 | Priorité | C ; Nested : ✓ |
 
 **Préparation :**
@@ -597,15 +599,15 @@ Test optionnel non réalisé (voir sélection v0.4).
 **Preuves :** `docs/images/proxmox-nested/P16-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** -
 
 ### P17 : Mise à jour d'un hôte sans arrêt des VM
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | — / non réalisé (optionnel) |
+| Technicien / date / durée | - / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | E5 |
-| Version / environnement | — (optionnel, non réalisé) |
+| Version / environnement | - (optionnel, non réalisé) |
 | Priorité | S ; Nested : ✓ |
 
 **Préparation :**
@@ -619,15 +621,15 @@ Test optionnel non réalisé (voir sélection v0.4).
 **Preuves :** `docs/images/proxmox-nested/P17-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** -
 
 ### P18 : Indicateurs de performance (non classant)
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | — / non réalisé (optionnel) |
+| Technicien / date / durée | - / non réalisé (optionnel) |
 | Tâche Jira | à créer |
 | Critère alimenté | aucun |
-| Version / environnement | — (optionnel, non réalisé) |
+| Version / environnement | - (optionnel, non réalisé) |
 | Priorité | C ; Nested : ✗ en valeur absolue |
 
 **Préparation :**
@@ -641,4 +643,4 @@ Test optionnel non réalisé (voir sélection v0.4).
 **Preuves :** `docs/images/proxmox-nested/P18-01-description.png`
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
-**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** —
+**Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** -

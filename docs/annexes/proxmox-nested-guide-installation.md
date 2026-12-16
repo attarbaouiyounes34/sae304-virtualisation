@@ -1,5 +1,7 @@
 # Annexe : installation de Proxmox VE (nested)
 
+> **Réalisé par :** Florent
+
 | Champ | Valeur |
 |---|---|
 | Technicien | Florent (florentyoussef-crypto) |
@@ -20,9 +22,9 @@ Installer deux hyperviseurs Proxmox VE à l'intérieur de VM du socle Proxmox (`
 
 | Nom | Rôle | vCPU | RAM | Disque | VLAN | ID |
 |---|---|---|---|---|---|---|
-| pve1 | hôte Proxmox imbriqué (nœud 1) | host | — | ZFS local | 30 / 100 / 200 | 201 |
-| pve2 | hôte Proxmox imbriqué (nœud 2) | host | — | ZFS local | 30 / 100 / 200 | 202 |
-| nas-obs | NFS commun + arbitre QDevice | — | — | — | 30 | 400 |
+| pve1 | hôte Proxmox imbriqué (nœud 1) | host | - | ZFS local | 30 / 100 / 200 | 201 |
+| pve2 | hôte Proxmox imbriqué (nœud 2) | host | - | ZFS local | 30 / 100 / 200 | 202 |
+| nas-obs | NFS commun + arbitre QDevice | - | - | - | 30 | 400 |
 
 ## Prérequis
 
@@ -117,7 +119,7 @@ Travailler en SSH dès le départ (la console noVNC a faussé le mot de passe ro
 
 ## Jugement
 
-Facilité d'installation (critère E1) : **4/5** — installation rapide et classique, deux pièges mineurs (console noVNC, ordre de démarrage). Note validée par (relecteur, date) :
+Facilité d'installation (critère E1) : **4/5** - installation rapide et classique, deux pièges mineurs (console noVNC, ordre de démarrage). Note validée par (relecteur, date) :
 
 ## Signature
 

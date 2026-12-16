@@ -1,5 +1,7 @@
 # 05. Cadre financier : méthode de TCO pour le Profil A
 
+> **Réalisé par :** Younes et Florent
+
 > Brouillon v0.2, 2026-12-09. **Ce document fixe la méthode et les hypothèses à écrire. Les chiffres de la section 6 sont une illustration partielle (licences seulement) construite sur des sources à vérifier ; ils ne sont pas un résultat.** Les prix changent : chaque valeur citée dans le rapport doit avoir sa source et sa date de consultation.
 
 > Ticket Jira concerné : KAN-23 (analyse financière). Le ticket prévoit 3 ans ; ce cadre calcule **3 et 5 ans**.
@@ -37,7 +39,7 @@ Le TCO est présenté en euros en page 1 et **décomposé par ligne** pour que l
 - Mais Hyper-V demande Windows Server (+ CAL pour les accès aux invités) et des outils de gestion équivalents à vCenter à identifier et chiffrer.
 - Proxmox et XCP-ng peuvent baisser la licence mais augmenter le coût de compétence ou de support.
 
-**Modèle :** `surcoût_X = S × f × écart_X` avec `S` = coût annuel complet d'un admin (valeur sourcée), `f` = fraction de temps dédiée à la virtualisation (hypothèse, à écrire), `écart_X` = écart de coût du profil requis par rapport à la référence (scénarios : **0 %**, **+10 %**, **−10 %**). Le rapport donne le résultat sous les trois scénarios, pas une valeur unique.
+**Modèle :** `surcoût_X = S × f × écart_X` avec `S` = coût annuel complet d'un admin (valeur sourcée), `f` = fraction de temps dédiée à la virtualisation (hypothèse, à écrire), `écart_X` = écart de coût du profil requis par rapport à la référence (scénarios : **0 %**, **+10 %**, **-10 %**). Le rapport donne le résultat sous les trois scénarios, pas une valeur unique.
 
 **Comment vérifier :**
 1. Offres d'emploi (mots-clés VMware, Hyper-V, Proxmox, XCP-ng) : compter les offres et relever les fourchettes salariales quand elles existent (elles sont souvent absentes ; les offres Proxmox/XCP-ng seront peu nombreuses : **pas de statistique**).
@@ -48,7 +50,7 @@ Le TCO est présenté en euros en page 1 et **décomposé par ligne** pour que l
 - **vSphere (référence).** Abonnement par cœur, minimum 16 cœurs par CPU. Pour le Profil A : 3 × 1 × 16 = **48 cœurs**. **Un minimum de 72 cœurs par commande a été annoncé en avril 2025 ; les sources se contredisent** sur son maintien (voir sources S3 à S5) : il faut un **devis revendeur** ou une source Broadcom datée avant de conclure. Si le plancher de 72 s'applique, on facture 72 cœurs au lieu de 48 (+50 %). Broadcom ne publie pas de grille tarifaire : les prix par cœur ci-dessous viennent de tiers.
 - **Proxmox VE.** Abonnement par socket et par an ; toutes les fonctions sont incluses dans toutes les formules (HA, migration à chaud, clustering). Les niveaux diffèrent par le support (tickets, délai de réponse). Support assuré aux jours ouvrés autrichiens (fuseau CET/CEST) d'après le site : à comparer au besoin d'une usine.
 - **XCP-ng / Vates VMS.** Le logiciel est libre ; le coût est le support. Formule Essential à tarif fixe jusqu'à 3 hôtes (couvre exactement le Profil A) ; formules supérieures facturées par hôte. Les calculateurs « Vates vs VMware » de l'éditeur sont des documents commerciaux : à citer comme tels, pas comme neutres.
-- **Hyper-V.** L'hyperviseur est une fonction de Windows Server : le coût est la **licence de l'hôte** (édition Standard ou Datacenter, par tranche de 16 cœurs) et la gestion (outils à identifier). **Piège de comptage :** les licences des VM Windows invitées (AD, SQL, fichiers…) sont dues **quelle que soit la solution** : ne pas les imputer à Hyper-V. Les différentiels à examiner sont l'édition de l'hôte, ce que Standard vs Datacenter change (nombre de VM couvertes, stockage hyperconvergé), les CAL réellement supplémentaires et les outils de gestion. **À vérifier avec la documentation de licences Microsoft et le responsable (qui fournit les licences pour la SAÉ).**
+- **Hyper-V.** L'hyperviseur est une fonction de Windows Server : le coût est la **licence de l'hôte** (édition Standard ou Datacenter, par tranche de 16 cœurs) et la gestion (outils à identifier). **Piège de comptage :** les licences des VM Windows invitées (AD, SQL, fichiers...) sont dues **quelle que soit la solution** : ne pas les imputer à Hyper-V. Les différentiels à examiner sont l'édition de l'hôte, ce que Standard vs Datacenter change (nombre de VM couvertes, stockage hyperconvergé), les CAL réellement supplémentaires et les outils de gestion. **À vérifier avec la documentation de licences Microsoft et le responsable (qui fournit les licences pour la SAÉ).**
 
 ## 6. Illustration partielle (licences et support seulement, à refaire avec sources vérifiées)
 
@@ -72,7 +74,7 @@ Calculs : somme de lignes constantes, sans hausse, sans remise, sans conversion 
 - H4 : 40 VM migrées, taux horaire complet (valeur sourcée), extrapolation des durées de P12 avec une marge d'incertitude.
 - H5 : stockage : scénario A (SAN remplacé, mêmes coûts pour toutes) et scénario B (stockage local répliqué : disques et réseau supplémentaires) ; coûts matériels à sourcer.
 - H6 : sauvegarde : outil natif suffisant ? sinon ajouter la licence d'un outil tiers pour **toutes** les solutions.
-- H7 : coût de compétence : scénarios 0 % / +10 % / −10 % (section 4).
+- H7 : coût de compétence : scénarios 0 % / +10 % / -10 % (section 4).
 
 ## 8. Sources (à compléter ; chaque ligne : titre, URL, date de consultation, nature)
 

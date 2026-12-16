@@ -1,5 +1,7 @@
 # Captures de l'infrastructure (salle 202)
 
+> **Réalisé par :** Florent
+
 Relevées le 15/12/2026. Deux sortes d'images : de vraies captures d'écran, et des sorties de commandes mises en forme en image (mention en bas de chaque image). **Aucun mot de passe ni secret n'y apparaît.**
 
 | Dossier | Contenu |

@@ -1,11 +1,13 @@
 ---
 title: "Étude d'alternatives à VMware vSphere"
-subtitle: "SAÉ 3.04 — BUT Réseaux & Télécoms"
+subtitle: "SAÉ 3.04 - BUT Réseaux & Télécoms"
 author: ["Younes", "Maxime", "Florent"]
 date: "2026"
 ---
 
 # Synthèse pour le CTO
+
+> **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
 
 | Critère | vSphere Enterprise | Solution 1 | Solution 2 |
 |---|---|---|---|

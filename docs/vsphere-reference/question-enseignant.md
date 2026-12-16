@@ -1,5 +1,7 @@
 # Question à l'enseignant (KAN-47)
 
+> **Réalisé par :** Younes et Florent
+
 > Statut : **à envoyer**. Réponse : *(à compléter avec la date)*.
 
 Bonjour,

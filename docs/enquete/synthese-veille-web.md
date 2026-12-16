@@ -1,5 +1,7 @@
 # Mini-enquête : synthèse de la veille web (KAN-25)
 
+> **Réalisé par :** Younes
+
 > Technicien : Florent YOUSSEF. Date : 2026-12-13. Temps passé : X h.
 > Sources : `veille-web-sources.md` (références W01 à W17).
 > **Rappel : ceci est une veille documentaire, pas des réponses de contacts.** Aucun comptage n'est un pourcentage de notre propre échantillon.
@@ -62,5 +64,5 @@ Dans les sources, on cite comme destination :
 ## À faire pour finir KAN-25
 
 1. Envoyer le message d'invitation de `methode-mini-enquete.md` à 5 à 10 vrais contacts.
-2. Reporter leurs réponses dans `data/enquete.csv` (codes `E01`, `E02`…).
+2. Reporter leurs réponses dans `data/enquete.csv` (codes `E01`, `E02`...).
 3. Mettre en regard avec ce document et mettre à jour la page « Mini-enquête » du rapport.

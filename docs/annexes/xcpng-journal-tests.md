@@ -1,5 +1,7 @@
 # Journal de tests : XCP-ng
 
+> **Réalisé par :** Younes
+
 > Un bloc par test (`docs/methodologie/03-protocole-test.md`). Technicien : **Younes** (attarbaouiyounes34). Branche : `younes/xcpng`. Ticket parapluie : KAN-46.
 > **Sélection v0.3 (2026-12-13)** : seuls les 9 tests M sont à faire (P01, P02, P03, P04, P05, P06, P08, P10, P12). Les autres fiches sont optionnelles : ne les remplir que si le temps le permet, sinon laisser « retiré » (le critère passe en preuve DOC).
 > Mesures chiffrées aussi dans `data/resultats-tests.csv`. **Pas de secret** dans les sorties collées. Test non fait = « non réalisé » (le critère passe en ND), jamais une valeur inventée.

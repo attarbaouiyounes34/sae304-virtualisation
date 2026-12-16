@@ -1,5 +1,7 @@
 # 04. Modèle d'annexe (guide d'installation) et de fiche de test
 
+> **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
+
 > Brouillon v0.2, 2026-12-09. Le modèle de **guide** est `docs/annexes/_TEMPLATE.md` (mis à jour : il **garde les titres d'origine** « Objectif », « Architecture / schéma », « Manipulations », « Résultat et preuves », « Problèmes rencontrés et solutions » et en ajoute quelques-uns). Un fichier par solution dans `docs/annexes/`, **même structure pour tous**, pour que les trois guides soient comparables.
 
 ## Règles
@@ -22,23 +24,23 @@
 ### Pxx : <titre du test>
 | Champ | Valeur |
 |---|---|
-| Technicien / date / durée | <…> |
+| Technicien / date / durée | <...> |
 | Tâche Jira | <KAN-xx> |
 | Critère alimenté | <ex. T2> |
-| Version / environnement | <…> |
+| Version / environnement | <...> |
 | Priorité | <M/S/C> ; Nested : <✓/⚠/✗> |
 
-**Préparation :** <…>
+**Préparation :** <...>
 **Action / commande (avec le pourquoi) :**
 ```
-<…>
+<...>
 ```
-**Résultat attendu :** <…>
-**Résultat obtenu :** <…>
+**Résultat attendu :** <...>
+**Résultat obtenu :** <...>
 **Mesures :** <durée, paquets perdus, RTO/RPO réel, essais 1/2/3, médiane>
 **Preuves :** <chemins des captures, sorties>
 **Écart avec le protocole / réserves :** <ce qui diffère, limites du nested>
-**Problèmes et résolution :** <…>
+**Problèmes et résolution :** <...>
 **Note proposée (critère) :** <1 à 5 ou ND> ; **relecteur :** <nom>
 ````
 

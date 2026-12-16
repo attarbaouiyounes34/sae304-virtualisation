@@ -1,4 +1,6 @@
-# Annexe X — Titre
+# Annexe X - Titre
+
+> **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
 
 | Champ | Valeur |
 |---|---|

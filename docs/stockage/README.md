@@ -1,5 +1,7 @@
 # Stockage
 
+> **Réalisé par :** Florent
+
 Dossier du référent stockage (Florent) : comparaison des options pour remplacer une baie SAN VMware par du stockage réparti ou local.
 
 | Fichier | Contenu |

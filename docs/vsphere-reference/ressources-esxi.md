@@ -1,5 +1,7 @@
 # Ressources : vSphere / ESXi (et stockage)
 
+> **Réalisé par :** Florent
+
 > Technicien : Florent YOUSSEF.
 > Une ligne = un lien lu + ce que j'en ai retenu. Pas de lien sans commentaire.
 > Pour un prix ou une licence : préférer la source officielle (Broadcom). Quand elle ne publie rien, le tiers est nommé comme tel.

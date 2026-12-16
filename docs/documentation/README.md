@@ -1,5 +1,7 @@
 # Fiches de documentation par solution
 
+> **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
+
 Fiches de preuve **DOC** : rédigées à partir de la documentation officielle, relues et reformulées par le titulaire, avec notation croisée. Trois solutions comparées, trois fiches chacune.
 
 | Solution | Dossier | Fiches |
