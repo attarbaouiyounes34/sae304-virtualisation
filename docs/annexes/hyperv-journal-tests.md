@@ -197,3 +197,34 @@ New-Volume -FriendlyName Vol1 -FileSystem CSVFS_ReFS -StoragePoolFriendlyName 'S
 - Le volume est en mode **« redirection du système de fichiers » (`FileSystemReFs`)** sur les deux nœuds : c'est le comportement normal d'un volume ReFS sur S2D, les accès d'un nœud non propriétaire passent par le réseau (SMB) jusqu'au propriétaire. Les cartes réseau (Intel PRO/1000 virtuelles, 1 Gbit/s) sont le facteur limitant.
 - Pas de RDMA ni de réseau de stockage séparé : une seule carte réseau pour tout (client, cluster, stockage). C'est ce qui produit l'avertissement de `Test-Cluster` (KAN-18).
 
+## 6. KAN-20 : migration
+
+**Objectif :** déplacer une VM imbriquée d'un hôte Hyper-V à un autre.
+
+**Types à tester :**
+
+| Type | Condition | Interruption attendue |
+|---|---|---|
+| **Migration à chaud (live)** | domaine AD (délégation Kerberos ou CredSSP), stockage partagé | aucune ou quelques paquets perdus |
+| **Migration rapide (quick)** | cluster, stockage partagé | VM suspendue quelques secondes |
+| **Migration de stockage** | un seul hôte suffit | aucune |
+
+**Procédure (à exécuter) :**
+```powershell
+New-VM -Name vm-test -Generation 2 -MemoryStartupBytes 1GB -NewVHDPath C:\ClusterStorage\Volume1\vm-test.vhdx -NewVHDSize 10GB
+Add-ClusterVirtualMachineRole -VMName vm-test
+# pendant ce temps, depuis un poste du VLAN 40 : ping -t <ip de vm-test>
+Move-ClusterVirtualMachineRole -Name vm-test -Node HyperV-2 -MigrationType Live
+```
+
+**Tests :**
+
+| # | Test | Attendu | Résultat |
+|---|---|---|---|
+| T20.1 | Migration live de `vm-test` de HyperV-1 vers HyperV-2 | succès ; paquets perdus pendant le ping : 0 à 2 | **OK** (14/12, 2 nœuds) : `Move-ClusterVirtualMachineRole -MigrationType Live`, **4,7 s au total**, VM `Running` sur HyperV-2. **Indisponibilité mesurée par Hyper-V : 1,0 s** (événement 20415 du journal `Hyper-V-VMMS-Admin` : « migration dynamique correctement effectuée avec une durée d'indisponibilité de 1.0 s »). Pas de test par ping : la VM de test n'a pas de système d'exploitation (elle n'a pas de réseau actif). |
+| T20.2 | Migration rapide | succès ; durée de la suspension à relever | **OK** : `-MigrationType Quick`, **1,9 s au total**, de HyperV-2 vers HyperV-1. Les événements confirment le mécanisme : sauvegarde de l'état (id 18510) sur la source, puis restauration (id 18596) sur la destination. |
+| T20.3 | Migration de stockage du disque de `vm-test` | succès, VM toujours démarrée | **OK** : `Move-VMStorage` de `C:\ClusterStorage\Vol1` vers `Vol2`, VM restée `Running`, **19,5 s** pour un disque de 10 Go (dynamique, quasi vide) ; événement 20927 « migration du stockage correctement terminée » |
+| T20.4 | Temps total de chaque migration | à relever (`Measure-Command`) | **Relevé** : live 4,7 s (indisponibilité 1,0 s), rapide 1,9 s, stockage 19,5 s. |
+
+**À savoir sur la mesure (14/12) :** le compteur `Uptime` de `Get-VM` repart à zéro après chaque migration (il suit le processus de la VM sur l'hôte), il ne prouve donc pas qu'une VM a redémarré ; la preuve d'une migration à chaud est l'événement 20415 et sa durée d'indisponibilité. La VM de test n'a pas de système (`id 18603` : « n'a pas pu démarrer le système d'exploitation ») : le test d'une vraie charge (ping continu, service qui répond) nécessiterait une VM avec un système installé. Les migrations ont été faites avec un seul réseau pour tout (client, cluster, migration), sur des cartes virtuelles de 1 Gbit/s.
+
