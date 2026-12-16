@@ -109,3 +109,32 @@ Les trois sauvegardes de test ont ensuite été supprimées du stockage PBS (le 
 
 ---
 
+## P12 : import depuis vSphere / OVF
+
+**Constat : aucune source OVF disponible** (pas d'export vSphere sur le cluster, pas de fichier fourni). Pour ne pas rester sur du documentaire seul, j'ai testé la chaîne d'import avec un **OVF synthétique** (descripteur écrit à la main, disque VMDK de 1 Gio créé avec `qemu-img`). **Ce n'est pas un export vSphere** : il prouve que l'outil et le stockage fonctionnent, pas la compatibilité d'un invité VMware réel.
+
+```bash
+qemu-img create -f vmdk p12-disk.vmdk 1G
+qm importovf 395 /var/lib/vz/import/p12/test.ovf local-zfs --dryrun 1   # analyse sans rien créer
+qm importovf 395 /var/lib/vz/import/p12/test.ovf local-zfs               # import : 2,0 s
+```
+
+L'analyse lit bien 1 processeur, 512 Mo, un contrôleur SCSI, le disque de 1 Gio (`scsi0`), le système (`l26`) et la carte réseau `vmxnet3`. **Mais la VM créée n'a pas de carte réseau** : `qm importovf` ignore les cartes réseau, il faut les ajouter à la main (`qm set <id> --net0 virtio,bridge=vmbr1,tag=<vlan>`). Les 3 lignes de configuration obtenues : `cores: 1`, `memory: 512`, `scsi0: local-zfs:vm-395-disk-0`.
+
+**Procédure documentaire pour un vrai export vSphere**
+1. Exporter la VM en OVF (client vSphere : *Exporter le modèle OVF*), ou en OVA puis `tar -xf fichier.ova` pour séparer le `.ovf` et les `.vmdk`.
+2. Copier les fichiers dans un stockage de type « import » (ici `/var/lib/vz/import/`, le stockage `local` accepte ce contenu).
+3. `qm importovf <id> <fichier.ovf> local-zfs`, puis ajouter la carte réseau, choisir `virtio` (ou garder `vmxnet3`/`e1000` le temps de la migration).
+4. Windows : installer les pilotes VirtIO avant de passer le disque en VirtIO ; Linux : généralement sans action. Désinstaller les VMware Tools après démarrage.
+5. Alternative sans export : le type de stockage `esxi` de Proxmox (`pvesm add esxi ...`) permet d'importer directement depuis un hôte ESXi ou un vCenter. Il est disponible sur ce cluster (Proxmox VE 9.2.2) ; **non testé** faute de serveur ESXi.
+
+À voir avec Florent : l'origine d'un vrai OVF (sinon cette fiche reste documentaire + le test synthétique ci-dessus).
+
+---
+
+## Reste à faire
+
+- **P02 (VM-L, VM-W et 5 tâches chronométrées)** : j'ai besoin de la liste des 5 tâches, du dimensionnement de VM-L et VM-W et du système Linux à utiliser. Disponible sur le cluster : le modèle Windows `106` (ostype win11), l'ISO Windows Server 2025 d'évaluation, les modèles de conteneur Debian 13 et Alpine. **Aucun disque ou ISO Linux de VM** : en télécharger un demande ton accord (fichier, source, taille).
+- **PBS : capacité insuffisante pour la nuit prochaine** (24 Go libres pour environ 50 Go ajoutés) : décision à prendre (exclure ou espacer les sauvegardes des VM Hyper-V, ou agrandir le stockage de g8).
+- **Isolation des VLAN 20 à 50 vers `10.202.0.0/16`** : décision à prendre (voir P03).
+- **Captures d'écran des vraies interfaces** (Proxmox, Kuma, Grafana) : en attente de ta connexion dans Chrome.

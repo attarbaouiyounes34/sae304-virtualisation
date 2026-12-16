@@ -52,3 +52,4 @@ date,technicien,solution,contexte,test_id,mesure,valeur,unite,essai,preuve,comme
 2026-12-16,Florent,proxmox,nested,P08,remise_service_ct_local,19,s,1,docs/annexes/proxmox-tests-P03-P08-P12.md,archive zstd locale
 2026-12-16,Florent,proxmox,nested,P08,sauvegarde_vm_pbs,51.7,s,1,docs/annexes/proxmox-tests-P03-P08-P12.md,disque 4 Gio
 2026-12-16,Florent,proxmox,nested,P08,restauration_vm_pbs,47.4,s,1,docs/annexes/proxmox-tests-P03-P08-P12.md,91 Mo/s lecture
+2026-12-16,Florent,proxmox,nested,P12,import_ovf,2.0,s,1,docs/annexes/proxmox-tests-P03-P08-P12.md,OVF synthetique disque 1 Gio (carte reseau non importee)
