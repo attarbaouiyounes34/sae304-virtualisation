@@ -72,3 +72,21 @@
 
 **Enseignement :** l'ajout à chaud d'un disque ou d'une carte réseau repose sur l'agent invité, donc **les outils sont obligatoires** pour exploiter une VM allumée. Non fait : le second technicien (critère E2).
 
+### P03 : réseau et isolation par VLAN (17/12, 09:13 à 09:34)
+
+Deux VM sur le VLAN 20 : **vm-l** et **vm-l2**, obtenue par `xe vm-clone` (1,3 s). Le clone garde l'IP de la source : on modifie `/etc/network/interfaces`, `/etc/hosts` et le nom d'hôte (`hostnamectl`) pour éviter un doublon d'adresse. Le script `p03.sh` enchaîne : ping entre VM du même VLAN, bascule de vm-l2 sur un réseau VLAN 200 (créé avec `xe pool-vlan-create`), ping vm-l et depuis xcpng1, puis retour au réseau d'origine.
+
+- **Même VLAN** : 3/3 réponses, 0 % de perte (0,6 à 1,7 ms).
+- **Changement de VLAN de vm-l2** : **1,1 s**, entièrement en ligne de commande. Ensuite **100 % de perte** depuis vm-l et depuis xcpng1 : l'isolation fonctionne. Retour au réseau d'origine : ping rétabli.
+- **Réserve nested** : le VLAN 200 n'est pas transporté par le socle (pas de trunk autorisé sur le bridge Proxmox, carte e1000 en `tag=20`). On prouve l'isolation au niveau de XAPI, pas un trunk 802.1Q de bout en bout.
+
+### P04 : pool de 2 hôtes (17/12, 10:00 à 10:56)
+
+**Montage de xcpng2.** Une seule commande `qm create` sur host2 (VM 210, mêmes types de matériel que xcpng1), puis installation depuis la console Proxmox (adresse 192.168.20.22).
+
+**Prérequis relevés avant la jonction :** même version (8.3.0, build « cloud »), aucune VM sur le membre à intégrer, même réseau de gestion (192.168.20.0/24), horloges proches (~15 s d'écart). **Jonction :** `xe pool-join master-address=192.168.20.21 master-username=root master-password=...` tapée sur xcpng2 : la commande dure **6,5 s**, l'agent redémarre, et les deux hôtes sont visibles environ 3 minutes plus tard ; xcpng1 est maître.
+
+**Incident : clavier de la console.** Le mot de passe tapé dans la console noVNC de Proxmox est refusé (*Authentication failed*) : la console envoie les touches en disposition QWERTY alors que le mot de passe a été choisi en AZERTY. Solution : ouvrir une session SSH sur xcpng2 depuis le poste, et saisir le mot de passe avec `read -s`. À retenir pour tout test qui demande un secret : éviter la console Proxmox.
+
+**Test A : arrêt brutal d'un membre, sans HA.** xcpng2 est coupé avec `qm stop 210` à 10:44:07. Le ping vers xcpng2 échoue (*Destination Host Unreachable*) mais le maître continue d'afficher `host-metrics-live = true` jusqu'à 10:52:07 : **le passage à `false` a lieu à 10:52:22, soit 8 min 00 s à 8 min 15 s après la coupure.** Ce n'est pas une erreur de configuration : sans HA, le maître ne considère un membre comme mort qu'après l'expiration d'un délai de heartbeat (la documentation Citrix/XenServer, reprise par XCP-ng, parle de 600 s ; un échange sur la liste xen-api de 2010 décrit le heartbeat de l'esclave vers le maître toutes les 30 s). Notre mesure est un peu plus courte que les 600 s documentés ; l'écart n'est pas expliqué et on ne l'interprète pas. Redémarrage (`qm start 210` à 10:53:14) : `live = true` de nouveau à 10:55:53, soit **2 min 39 s**. Sans HA, XAPI ne relance pas les VM du membre tombé. Non fait : le test B (panne du maître), que la documentation traite par `pool-emergency-transition-to-master` puis `pool-recover-slaves`.
+
