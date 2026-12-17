@@ -63,3 +63,9 @@ date,technicien,solution,contexte,test_id,mesure,valeur,unite,essai,preuve,comme
 2026-12-17,Younes,xcpng,nested,P04,jonction_pool,6.5,s,1,docs/annexes/xcpng-journal-tests.md,deux hotes visibles ~3 min apres
 2026-12-17,Younes,xcpng,nested,P04,detection_panne_sans_ha,485,s,1,docs/annexes/xcpng-journal-tests.md,test A ; 8 min 00 a 8 min 15
 2026-12-17,Younes,xcpng,nested,P04,retour_live,159,s,1,docs/annexes/xcpng-journal-tests.md,2 min 39 apres qm start
+2026-12-17,Younes,xcpng,nested,P05,creation_sr_nfs,1.5,s,1,docs/annexes/xcpng-journal-tests.md,SR NFS partage
+2026-12-17,Younes,xcpng,nested,P05,deplacement_disque_20gio,92.4,s,1,docs/annexes/xcpng-journal-tests.md,a chaud ~30 Mo/s
+2026-12-17,Younes,xcpng,nested,P06,migration_stockage_partage,18.8,s,3,docs/annexes/xcpng-journal-tests.md,serie 2 mediane
+2026-12-17,Younes,xcpng,nested,P06,coupure_stockage_partage,3.88,s,3,docs/annexes/xcpng-journal-tests.md,mediane
+2026-12-17,Younes,xcpng,nested,P06,migration_sans_stockage_partage,110.2,s,1,docs/annexes/xcpng-journal-tests.md,disques ramenes en local
+2026-12-17,Younes,xcpng,nested,P06,coupure_sans_stockage_partage,5.10,s,1,docs/annexes/xcpng-journal-tests.md,

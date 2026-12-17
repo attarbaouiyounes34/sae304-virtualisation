@@ -90,3 +90,25 @@ Deux VM sur le VLAN 20 : **vm-l** et **vm-l2**, obtenue par `xe vm-clone` (1,3 s
 
 **Test A : arrêt brutal d'un membre, sans HA.** xcpng2 est coupé avec `qm stop 210` à 10:44:07. Le ping vers xcpng2 échoue (*Destination Host Unreachable*) mais le maître continue d'afficher `host-metrics-live = true` jusqu'à 10:52:07 : **le passage à `false` a lieu à 10:52:22, soit 8 min 00 s à 8 min 15 s après la coupure.** Ce n'est pas une erreur de configuration : sans HA, le maître ne considère un membre comme mort qu'après l'expiration d'un délai de heartbeat (la documentation Citrix/XenServer, reprise par XCP-ng, parle de 600 s ; un échange sur la liste xen-api de 2010 décrit le heartbeat de l'esclave vers le maître toutes les 30 s). Notre mesure est un peu plus courte que les 600 s documentés ; l'écart n'est pas expliqué et on ne l'interprète pas. Redémarrage (`qm start 210` à 10:53:14) : `live = true` de nouveau à 10:55:53, soit **2 min 39 s**. Sans HA, XAPI ne relance pas les VM du membre tombé. Non fait : le test B (panne du maître), que la documentation traite par `pool-emergency-transition-to-master` puis `pool-recover-slaves`.
 
+### P05 : stockage partagé NFS (17/12, 11:00 à 12:40)
+
+**Cible.** nas-obs (VM 400, Debian 13, 192.168.30.30, VLAN 30) exporte `/srv/nfs/xcpng` avec `rw, sync, no_subtree_check, no_root_squash` (KAN-58, Florent). **Problème :** les hôtes sont sur le VLAN 20 et n'atteignent pas le VLAN 30. **Choix :** une 2ᵉ carte virtuelle par hôte (`qm set 210 --net1 e1000,bridge=vmbr1,firewall=0,tag=30`, idem VM 200), adresses 192.168.30.41 et .42 (la plage .40 à .49 est réservée à XCP-ng par Florent).
+
+**Incident : une carte ajoutée à chaud ne se « branche » pas.** XAPI enregistre la nouvelle carte sous un nom `side-6857-eth1` et `xe pif-plug` répond « unknown error ». Cause probable : le pont OVS créé à partir de ce nom (`brside-6857-eth1`, 16 caractères) dépasse la limite de 15 caractères d'un nom d'interface Linux (hypothèse déduite des noms, non confirmée dans les journaux). Correction : renommer l'interface du noyau (`ip link set dev side-7912-eth1 name eth1`), faire oublier la PIF (`xe pif-forget`), la redécouvrir (`xe pif-scan`) sous le nom `eth1`, puis `pif-reconfigure-ip mode=static` et `pif-plug` : nas-obs répond. Ajouter la carte VM éteinte devrait éviter le problème (hypothèse non testée).
+
+**SR NFS et déplacement du disque.** `xe sr-create type=nfs shared=true ... device-config:server=192.168.30.30 device-config:serverpath=/srv/nfs/xcpng` : **1,5 s** ; les deux hôtes ont leur PBD attaché (SR de 210 Go, dont 72,8 déjà occupés par d'autres équipes). Le disque de vm-l (20 Gio, 2,7 Go réellement écrits) passe sur ce SR **à chaud** avec `xe vdi-pool-migrate` en **1 min 32 s** (~30 Mo/s effectifs) ; la VM reste allumée. Une écriture de 1 Gio dans la VM affiche 1,4 Go/s : valeur écartée, irréaliste pour le NFS imbriqué (cache ou `/tmp` en mémoire), cohérent avec « pas de performances en nested ».
+
+**Option répliquée / hyperconvergée : non testée.** XOSTOR, le stockage répliqué de XCP-ng (équivalent de vSAN), exige au moins 3 hôtes, un réseau dédié et davantage de mémoire pour le dom0 (documentation officielle) ; nous avons 2 hôtes. À documenter comme limite (preuve DOC). Point de comparaison : Florent a pu réaliser une réplication ZFS à 2 nœuds sous Proxmox, ce qui est un avantage de Proxmox dans notre contexte. Une solution tierce à 2 nœuds existe côté XCP-ng (StarWind VSAN) : à citer comme alternative, sans l'avoir testée.
+
+### P06 : migration à chaud (17/12, 12:51 à 13:52)
+
+**Protocole.** L'observateur est un `ping -i 0.2 -D` lancé depuis xcpng1 vers vm-l (jamais depuis la VM qui migre). La coupure est le plus grand écart entre deux réponses, extrait du journal. Les migrations vont et viennent entre xcpng1 et xcpng2 avec `xe vm-migrate live=true`.
+
+| Cas | Durée | Coupure max | Essais |
+|---|---|---|---|
+| Disques sur NFS, série 1 (sans journal de ping) | 20,5 / 18,9 / 19,7 s | - | 3 |
+| Disques sur NFS, série 2 (avec journal) | 18,8 / 19,7 / 18,8 s | 3,90 / 3,46 / 3,88 s (~17 à 20 paquets perdus) | 3, médiane 18,8 s et 3,88 s |
+| Sans stockage partagé (disques sur SR locaux) | 1 min 50 s (110,2 s) | 5,10 s | 1 |
+
+**Sans stockage partagé**, les deux disques sont d'abord ramenés sur les SR locaux, puis `xe vm-migrate ... remote-master=192.168.20.21 remote-username=root remote-password=... vdi:<disque>=<SR cible>` déplace mémoire et disques d'un coup. Particularités relevées : même **à l'intérieur d'un pool**, cette migration exige les identifiants du maître et **refuse le mappage de carte réseau** (« VIF mapping is not allowed for intra-pool migration ») ; une première tentative a échoué sur un mot de passe mal collé, refaite avec `read -s`. Valeurs gonflées par le nested (réserve du protocole) : on retient l'ordre de grandeur, une coupure de quelques secondes dans les deux cas, et le coût de la copie des disques sans stockage partagé.
+
