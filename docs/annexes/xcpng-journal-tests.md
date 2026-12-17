@@ -72,6 +72,14 @@
 
 **Enseignement :** l'ajout à chaud d'un disque ou d'une carte réseau repose sur l'agent invité, donc **les outils sont obligatoires** pour exploiter une VM allumée. Non fait : le second technicien (critère E2).
 
+
+**Captures :**
+
+![VM-L : XAPI voit les pilotes PV, le systeme et l'IP](../images/xcpng/P02-01-pv-detected.png)
+![VM-W creee en ligne de commande](../images/xcpng/P02-02-vmw-cli.png)
+![Outils invites : Found incompatible devices](../images/xcpng/P02-03-tools-error.png)
+![Taches (b) et (c) refaites sur VM-L (p02b.sh)](../images/xcpng/P02-04-script-b.png)
+![Script p02.sh : erreurs (b) et (c) sur VM sans outils](../images/xcpng/P02-05-script.png)
 ### P03 : réseau et isolation par VLAN (17/12, 09:13 à 09:34)
 
 Deux VM sur le VLAN 20 : **vm-l** et **vm-l2**, obtenue par `xe vm-clone` (1,3 s). Le clone garde l'IP de la source : on modifie `/etc/network/interfaces`, `/etc/hosts` et le nom d'hôte (`hostnamectl`) pour éviter un doublon d'adresse. Le script `p03.sh` enchaîne : ping entre VM du même VLAN, bascule de vm-l2 sur un réseau VLAN 200 (créé avec `xe pool-vlan-create`), ping vm-l et depuis xcpng1, puis retour au réseau d'origine.
@@ -80,6 +88,10 @@ Deux VM sur le VLAN 20 : **vm-l** et **vm-l2**, obtenue par `xe vm-clone` (1,3 s
 - **Changement de VLAN de vm-l2** : **1,1 s**, entièrement en ligne de commande. Ensuite **100 % de perte** depuis vm-l et depuis xcpng1 : l'isolation fonctionne. Retour au réseau d'origine : ping rétabli.
 - **Réserve nested** : le VLAN 200 n'est pas transporté par le socle (pas de trunk autorisé sur le bridge Proxmox, carte e1000 en `tag=20`). On prouve l'isolation au niveau de XAPI, pas un trunk 802.1Q de bout en bout.
 
+
+**Captures :**
+
+![Sortie de p03.sh : meme VLAN / VLAN differents](../images/xcpng/P03-01-script.png)
 ### P04 : pool de 2 hôtes (17/12, 10:00 à 10:56)
 
 **Montage de xcpng2.** Une seule commande `qm create` sur host2 (VM 210, mêmes types de matériel que xcpng1), puis installation depuis la console Proxmox (adresse 192.168.20.22).
@@ -90,6 +102,14 @@ Deux VM sur le VLAN 20 : **vm-l** et **vm-l2**, obtenue par `xe vm-clone` (1,3 s
 
 **Test A : arrêt brutal d'un membre, sans HA.** xcpng2 est coupé avec `qm stop 210` à 10:44:07. Le ping vers xcpng2 échoue (*Destination Host Unreachable*) mais le maître continue d'afficher `host-metrics-live = true` jusqu'à 10:52:07 : **le passage à `false` a lieu à 10:52:22, soit 8 min 00 s à 8 min 15 s après la coupure.** Ce n'est pas une erreur de configuration : sans HA, le maître ne considère un membre comme mort qu'après l'expiration d'un délai de heartbeat (la documentation Citrix/XenServer, reprise par XCP-ng, parle de 600 s ; un échange sur la liste xen-api de 2010 décrit le heartbeat de l'esclave vers le maître toutes les 30 s). Notre mesure est un peu plus courte que les 600 s documentés ; l'écart n'est pas expliqué et on ne l'interprète pas. Redémarrage (`qm start 210` à 10:53:14) : `live = true` de nouveau à 10:55:53, soit **2 min 39 s**. Sans HA, XAPI ne relance pas les VM du membre tombé. Non fait : le test B (panne du maître), que la documentation traite par `pool-emergency-transition-to-master` puis `pool-recover-slaves`.
 
+
+**Captures :**
+
+![Creation de xcpng2 (VM 210)](../images/xcpng/P04-01-qm-create.png)
+![Jonction au pool (6,5 s)](../images/xcpng/P04-02-join.png)
+![Ping xcpng2 en echec, live=true encore affiche](../images/xcpng/P04-03-unreachable.png)
+![Pool : xcpng1 maitre, deux hotes](../images/xcpng/P04-04-hosts.png)
+![Passage a live=false a 10:52](../images/xcpng/P04-05-live-false.png)
 ### P05 : stockage partagé NFS (17/12, 11:00 à 12:40)
 
 **Cible.** nas-obs (VM 400, Debian 13, 192.168.30.30, VLAN 30) exporte `/srv/nfs/xcpng` avec `rw, sync, no_subtree_check, no_root_squash` (KAN-58, Florent). **Problème :** les hôtes sont sur le VLAN 20 et n'atteignent pas le VLAN 30. **Choix :** une 2ᵉ carte virtuelle par hôte (`qm set 210 --net1 e1000,bridge=vmbr1,firewall=0,tag=30`, idem VM 200), adresses 192.168.30.41 et .42 (la plage .40 à .49 est réservée à XCP-ng par Florent).
@@ -100,6 +120,13 @@ Deux VM sur le VLAN 20 : **vm-l** et **vm-l2**, obtenue par `xe vm-clone` (1,3 s
 
 **Option répliquée / hyperconvergée : non testée.** XOSTOR, le stockage répliqué de XCP-ng (équivalent de vSAN), exige au moins 3 hôtes, un réseau dédié et davantage de mémoire pour le dom0 (documentation officielle) ; nous avons 2 hôtes. À documenter comme limite (preuve DOC). Point de comparaison : Florent a pu réaliser une réplication ZFS à 2 nœuds sous Proxmox, ce qui est un avantage de Proxmox dans notre contexte. Une solution tierce à 2 nœuds existe côté XCP-ng (StarWind VSAN) : à citer comme alternative, sans l'avoir testée.
 
+
+**Captures :**
+
+![PIF creee a chaud : side-6857-eth1](../images/xcpng/P05-01-pif-side.png)
+![Correction : rename, forget/scan, IP statique, plug](../images/xcpng/P05-02-fix.png)
+![Creation du SR NFS partage (1,5 s)](../images/xcpng/P05-03-sr-create.png)
+![Deplacement du disque vers NFS (1 min 32 s)](../images/xcpng/P05-04-migrate.png)
 ### P06 : migration à chaud (17/12, 12:51 à 13:52)
 
 **Protocole.** L'observateur est un `ping -i 0.2 -D` lancé depuis xcpng1 vers vm-l (jamais depuis la VM qui migre). La coupure est le plus grand écart entre deux réponses, extrait du journal. Les migrations vont et viennent entre xcpng1 et xcpng2 avec `xe vm-migrate live=true`.
@@ -112,6 +139,12 @@ Deux VM sur le VLAN 20 : **vm-l** et **vm-l2**, obtenue par `xe vm-clone` (1,3 s
 
 **Sans stockage partagé**, les deux disques sont d'abord ramenés sur les SR locaux, puis `xe vm-migrate ... remote-master=192.168.20.21 remote-username=root remote-password=... vdi:<disque>=<SR cible>` déplace mémoire et disques d'un coup. Particularités relevées : même **à l'intérieur d'un pool**, cette migration exige les identifiants du maître et **refuse le mappage de carte réseau** (« VIF mapping is not allowed for intra-pool migration ») ; une première tentative a échoué sur un mot de passe mal collé, refaite avec `read -s`. Valeurs gonflées par le nested (réserve du protocole) : on retient l'ordre de grandeur, une coupure de quelques secondes dans les deux cas, et le coût de la copie des disques sans stockage partagé.
 
+
+**Captures :**
+
+![Serie 1 (script p06.sh)](../images/xcpng/P06-01-run1.png)
+![Coupures de la serie 2](../images/xcpng/P06-02-gaps.png)
+![Migration avec disques : 1 min 50 s](../images/xcpng/P06-03-storage-migration.png)
 ### P08 : sauvegarde et restauration complète (17/12, 14:03 à 14:58)
 
 **Principe.** Un fichier témoin de 100 Mo aléatoire est créé dans vm-l, son SHA-256 est noté, la VM est sauvegardée avec l'outil natif, puis restaurée sur **l'autre hôte**, et l'empreinte est comparée.
@@ -132,6 +165,14 @@ Deux VM sur le VLAN 20 : **vm-l** et **vm-l2**, obtenue par `xe vm-clone` (1,3 s
 - **Où l'export est écrit.** Par défaut sur le disque du dom0 (18 Go, 61 % utilisés après cet export de 2,6 Go) : à ne pas faire en production, il faudrait un NFS dédié ou Xen Orchestra.
 - **Non fait :** la partie VM-W (fichier témoin sous Windows), faute d'outils invités.
 
+
+**Captures :**
+
+![Fichier temoin et empreinte avant sauvegarde](../images/xcpng/P08-01-witness.png)
+![Export de l'instantane : 31 s, 2,6 Go](../images/xcpng/P08-02-export.png)
+![Import de l'archive : 23,3 s (un modele est cree)](../images/xcpng/P08-03-import.png)
+![Empreintes identiques avant et apres restauration](../images/xcpng/P08-04-hash.png)
+![Contenu de l'archive : ova.xml, aucun chiffrement](../images/xcpng/P08-05-tar.png)
 ### P10 : panne brutale d'un hôte avec HA (17/12, 14:59 à 15:22)
 
 **Prérequis de HA relevés.** Toutes les VM protégées doivent avoir leurs disques sur un SR partagé : les deux disques de vm-l-restauree sont déplacés à chaud sur NFS (**13,5 s** pour 10 Go, **1 min 23 s** pour 20 Go). La VM fait 2 Gio ; xcpng2 a 4,5 Gio libres, donc on ne protège que cette VM. Le SR NFS commun sert de disque de heartbeat.
@@ -142,6 +183,13 @@ Deux VM sur le VLAN 20 : **vm-l** et **vm-l2**, obtenue par `xe vm-clone` (1,3 s
 
 **Réserve : 1 essai sur 3 seulement.** Pas de watchdog matériel en nested : l'activation de HA n'a pas échoué, mais l'auto-redémarrage d'un hôte qui perd le heartbeat (fencing) n'a pas été éprouvé. Le disque de heartbeat est sur un NFS partagé avec d'autres équipes (les premiers pings vers nas-obs ont pris de 0,4 à 1,4 s) : risque de fausse alerte à noter. Avant la bascule, vm-l-restauree s'était éteinte sans qu'on en connaisse la cause (non reproduit). HA reste activé sur le pool et doit être désactivé (`xe pool-ha-disable`) en fin de session.
 
+
+**Captures :**
+
+![Disques de la VM deplaces vers NFS](../images/xcpng/P10-01-disks.png)
+![Activation de HA (33,9 s)](../images/xcpng/P10-02-ha-enable.png)
+![Priorite restart, plan HA existant](../images/xcpng/P10-03-ha-plan.png)
+![Journal de ping : coupure de 127 s](../images/xcpng/P10-04-rto.png)
 ### P12 : import depuis vSphere (17/12, en cours)
 
 **Choix de l'outil.** L'import d'OVA ou de VMDK, et l'outil V2V depuis vSphere, passent par **Xen Orchestra** (le protocole le cite pour XCP-ng). Le gratuit se compile depuis les sources : l'appliance XOA est l'offre commerciale, et la documentation de XO précise que l'installation par les sources n'a ni support ni assurance qualité ; le bandeau de l'interface le répète. On l'installe sur vm-l2 (Debian 13, 4 Gio, utilisateur non root, port 8080).
@@ -159,6 +207,14 @@ Résultat : l'interface v5 est compilée (36 tâches réussies sur 37, le type-c
 
 **Reste pour P12 :** ajouter le pool (xcpng1 en maître, certificat auto-signé accepté), obtenir la **source**, importer en chronométrant (durée active et totale, étapes manuelles, pilotes, retour arrière), vérifier que la VM démarre, puis captures. Aucun export VMware réel n'est disponible (note de Florent du 14/12). Plan de repli : un VMDK produit avec `qemu-img` à partir d'une image Debian officielle, à présenter comme **pas un export vSphere** : il testerait le chemin d'import VMDK vers XCP-ng, pas la compatibilité d'une VM issue de vSphere (pilotes VMware Tools, contrôleur disque, carte réseau).
 
+
+**Captures :**
+
+![Node 20 refuse par vitest](../images/xcpng/P12-01-vitest.png)
+![Build web v6 : JavaScript heap out of memory](../images/xcpng/P12-02-oom.png)
+![Demarrage refuse : libfuse.so.2 manquante](../images/xcpng/P12-03-fuse.png)
+![XO 5.217.0 ecoute sur le port 8080](../images/xcpng/P12-04-start.png)
+![Xen Orchestra operationnel (v5, aucun pool ajoute)](../images/xcpng/P12-05-xo-home.png)
 ## Limites à écrire dans le rapport
 
 - **Nested** : disques et cartes émulés, hôte partagé avec les autres équipes ; durées gonflées, aucune valeur de performance n'est exploitable.
