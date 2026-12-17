@@ -53,3 +53,9 @@ date,technicien,solution,contexte,test_id,mesure,valeur,unite,essai,preuve,comme
 2026-12-16,Florent,proxmox,nested,P08,sauvegarde_vm_pbs,51.7,s,1,docs/annexes/proxmox-tests-P03-P08-P12.md,disque 4 Gio
 2026-12-16,Florent,proxmox,nested,P08,restauration_vm_pbs,47.4,s,1,docs/annexes/proxmox-tests-P03-P08-P12.md,91 Mo/s lecture
 2026-12-16,Florent,proxmox,nested,P12,import_ovf,2.0,s,1,docs/annexes/proxmox-tests-P03-P08-P12.md,OVF synthetique disque 1 Gio (carte reseau non importee)
+2026-12-14,Younes,xcpng,nested,P01,duree_installation,0.9,h,1,docs/annexes/xcpng-journal-tests.md,deux hotes installes
+2026-12-17,Younes,xcpng,nested,P02,creation_vm,2.6,s,1,docs/annexes/xcpng-journal-tests.md,modele sans OS
+2026-12-17,Younes,xcpng,nested,P02,ajout_disque_10go,1.2,s,1,docs/annexes/xcpng-journal-tests.md,VM-L ; refuse sans outils invites
+2026-12-17,Younes,xcpng,nested,P02,changement_vlan,1.1,s,1,docs/annexes/xcpng-journal-tests.md,VM-L ; refuse sans outils
+2026-12-17,Younes,xcpng,nested,P02,redemarrage,3.0,s,1,docs/annexes/xcpng-journal-tests.md,force
+2026-12-17,Younes,xcpng,nested,P02,clone_complet,6.3,s,1,docs/annexes/xcpng-journal-tests.md,vm-copy ; clone rapide 1.3s

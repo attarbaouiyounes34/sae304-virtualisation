@@ -1,428 +1,74 @@
-# Journal de tests : XCP-ng
+# Journal de tests : XCP-ng 8.3 (nested)
 
 > **Réalisé par :** Younes
-
-> Un bloc par test (`docs/methodologie/03-protocole-test.md`). Technicien : **Younes** (attarbaouiyounes34). Branche : `younes/xcpng`. Ticket parapluie : KAN-46.
-> **Sélection v0.3 (2026-12-13)** : seuls les 9 tests M sont à faire (P01, P02, P03, P04, P05, P06, P08, P10, P12). Les autres fiches sont optionnelles : ne les remplir que si le temps le permet, sinon laisser « retiré » (le critère passe en preuve DOC).
-> Mesures chiffrées aussi dans `data/resultats-tests.csv`. **Pas de secret** dans les sorties collées. Test non fait = « non réalisé » (le critère passe en ND), jamais une valeur inventée.
+> Un bloc par test (voir `docs/methodologie/03-protocole-test.md`). Technicien : Younes ATTARBAOUI. Solution : **XCP-ng 8.3.0** (nested dans Proxmox). Tickets : KAN-31 (épic XCP-ng), KAN-46. État au 17/12/2026.
+> Mesures chiffrées aussi dans `data/resultats-tests.csv`. **Aucun secret** dans ce document (mots de passe saisis avec `read -s`, absents de l'historique et des captures).
+> **Réserve (nested) :** toutes les durées sont mesurées en imbriqué (disques et cartes émulés, hôte partagé avec les autres équipes) : elles comparent des ordres de grandeur et des fonctions, pas des performances. Plusieurs mesures n'ont qu'un essai (le protocole en demande trois) ; c'est indiqué à chaque fois.
 
 ## Suivi
 
-| Test | Intitulé | Critère | Prio | Nested | Jira | Statut | Date | Durée (h) |
-|---|---|---|---|---|---|---|---|---|
-| P01 | Installation de l'hyperviseur | E1 | M | ✓ | KAN-39 | **fait** | 2026-12-14 | 0,9 |
-| P02 | Création de VM-L et VM-W + 5 tâches courantes chronométrées | E2 | M | ✓ | à créer | à faire | | |
-| P03 | Réseau : VLAN, trunk, isolation | T6 | M | ⚠ | à créer | à faire | | |
-| P04 | Cluster/pool de 2 hôtes | T3, T1 | M | ✓ | KAN-40 | à faire | | |
-| P05 | Stockage partagé + option répliquée/hyperconvergée | T3 | M | ✓ fonctions / ✗ performances | KAN-41 | à faire | | |
-| P06 | Migration à chaud (avec et sans stockage partagé) | T2 | M | ⚠ | KAN-44 | à faire | | |
-| P07 | Snapshots | T5 | S | ✓ | à créer | retiré (optionnel) | | |
-| P08 | Sauvegarde et restauration complète | T5 | M | ✓ fonctions / ✗ débits | à créer | à faire | | |
-| P09 | Réplication asynchrone et RPO réel | T4 | S | ✓ | KAN-43 | retiré (optionnel) | | |
-| P10 | Panne simulée d'un hôte + HA | T1 | M | ⚠ | KAN-44 | à faire | | |
-| P11 | PRA : reprise sur « site de repli » simulé | T4 | S | ⚠ | à créer | retiré (optionnel) | | |
-| P12 | Import d'une VM depuis vSphere/OVF | T7, F2 | M | ✓ | à créer | à faire | | |
-| P13 | Export et import croisé vers une autre solution | G1 | S | ✓ | à créer | retiré (optionnel) | | |
-| P14 | Sécurité : 2FA, RBAC, audit, chiffrement, ports exposés | S1 à S3 | S | ✓ | à créer | retiré (optionnel) | | |
-| P15 | Supervision et alertes | E3 | C | ✓ | à créer | retiré (optionnel) | | |
-| P16 | API / automatisation | E4 | C | ✓ | à créer | retiré (optionnel) | | |
-| P17 | Mise à jour d'un hôte sans arrêt des VM | E5 | S | ✓ | à créer | retiré (optionnel) | | |
-| P18 | Indicateurs de performance (non classant) | aucun | C | ✗ en valeur absolue | à créer | retiré (optionnel) | | |
+| Test | Intitulé | Statut | Résultat principal |
+|---|---|---|---|
+| P01 | Installation | **fait** (14/12) | 0,9 h ; deux hôtes XCP-ng 8.3.0 installés en nested (guide dans `docs/annexes/`) |
+| P02 | VM-L, VM-W, 5 tâches | **partiel** (16-17/12) | tâches (a) à (e) : 2,6 / 1,2 / 1,1 / 3,0 / 6,3 s. **Outils invités impossibles à installer sur VM-W** (incident, ~4 h). Second technicien (critère E2) à faire |
+| P03 | Réseau, VLAN | **fait** | même VLAN : 0 % de perte ; VLAN différents : 100 % de perte ; changement de VLAN en 1,1 s (CLI) |
+| P04 | Pool de 2 hôtes | **fait** (test A) | jonction au pool en quelques minutes. Sans HA, un hôte coupé n'est déclaré mort qu'après ~**8 min**. Panne du maître non testée |
+| P05 | Stockage partagé | **partiel** | SR NFS créé en 1,5 s ; disque de 20 Go déplacé à chaud en 1 min 32 s. **Option répliquée (XOSTOR) non testable** : 3 hôtes minimum |
+| P06 | Migration à chaud | **fait** | stockage partagé : ~19 s, coupure **3,9 s** (3 essais). Sans stockage partagé : 1 min 50 s, coupure 5,1 s (1 essai) |
+| P08 | Sauvegarde / restauration | **partiel** (VM-L) | export 31 s, 2,6 Go ; restauration ~67 s + démarrage ; empreinte SHA-256 identique. Export non chiffré. VM-W non faite |
+| P10 | Panne d'hôte + HA | **partiel** (1 essai sur 3) | **RTO = 127 s** (2 min 07 s) avec HA, contre ~8 min de simple détection sans HA |
+| P12 | Import vSphere | **en cours** | Xen Orchestra compilé et démarré sur vm-l2 (4 incidents résolus). Pool à ajouter, source VMware à obtenir, import à chronométrer |
+
+## À retenir pour la comparaison avec vSphere
+
+- **Les fonctions du protocole sont toutes disponibles** sous XCP-ng en nested : pool, stockage NFS partagé, migration à chaud (avec et sans stockage partagé), HA avec disque de heartbeat, sauvegarde et restauration complètes.
+- **La CLI `xe` couvre tout** et se prête aux scripts chronométrés. Les besoins « de confort » (import OVA/VMDK, V2V depuis vSphere, sauvegardes planifiées) passent par **Xen Orchestra**, à installer à part : l'appliance officielle (XOA) est une offre commerciale ; l'installation depuis les sources, gratuite, n'a ni support ni assurance qualité d'après la documentation de XO. C'est un poste à compter dans le TCO.
+- **HA** : une fois activée, la VM est relancée sur l'autre hôte en **127 s** (un seul essai). Sans HA, le pool met environ 8 min à constater la panne et ne relance rien.
+- **Stockage réparti à 2 nœuds** : XOSTOR, la réponse XCP-ng à vSAN, demande au moins 3 hôtes. À 2 nœuds, Proxmox a pu faire une réplication ZFS (Florent) ; c'est un avantage de Proxmox dans notre contexte.
+- **Sauvegarde native `xe`** : archive `.xva` non chiffrée, écrite par défaut sur le disque du dom0 (18 Go) ; la restauration passe par un modèle à convertir en VM. Fiable (empreinte identique) mais pas industrialisée sans Xen Orchestra.
+- **Windows sous XCP-ng** : l'installation du système se passe bien, pas celle des outils invités (voir P02). Sans outils, pas d'opérations à chaud sur la VM.
+
+## Environnement et choix de départ
+
+**Socle.** `host2` : Proxmox VE 9.2.2 (AMD EPYC 7302P, 125 Gio de RAM). Les deux hôtes XCP-ng sont des VM Proxmox de host2.
+
+| | xcpng1 (VM 200) | xcpng2 (VM 210) | nas-obs (VM 400) |
+|---|---|---|---|
+| Rôle | maître du pool | membre du pool | cible NFS partagée (équipe) |
+| Ressources | 8 vCPU, 32 Gio, 100 Go | 4 vCPU, 8 Gio, 50 Go | Debian 13, 2 Gio |
+| eth0 (VLAN 20, gestion+VM) | 192.168.20.21 | 192.168.20.22 | - |
+| eth1 (VLAN 30, stockage NFS) | 192.168.30.41 | 192.168.30.42 | 192.168.30.30 |
+
+- **Pourquoi XCP-ng.** Plan C retenu par le groupe (Maxime : Hyper-V ; Florent : Proxmox et référent stockage ; Younes : XCP-ng avec pool, stockage partagé et Xen Orchestra). Il est libre et son modèle (pool, SR partagé, migration, HA) est le plus proche de celui de vSphere.
+- **Dimensionnement.** xcpng1 : 8 vCPU, 32 Gio, 100 Go. xcpng2 : seulement 4 vCPU, 8 Gio, 50 Go, car host2 n'avait plus qu'une trentaine de Gio libres sur 125 (les VM du projet en occupaient déjà 95). La VM de test HA (2 Gio) est la seule qu'xcpng2 puisse reprendre.
+- **Matériel virtuel.** CPU `host` (expose la virtualisation à l'hôte imbriqué), RAM fixe sans ballooning, disque `lsi` et carte `e1000` (matériel émulé qu'XCP-ng reconnaît), pare-feu Proxmox désactivé.
+- **Réseau.** Le routeur de la salle (conteneur 101, NAT) n'achemine pas le VLAN 20 vers le VLAN 30. Plutôt que de toucher à un équipement partagé (interdit par le protocole), on a ajouté une **seconde carte virtuelle sur le VLAN 30** à chaque hôte XCP-ng (une carte par VLAN sur la VM ; pas de SR-IOV).
+- **Méthode.** Commandes `xe` et scripts `/root/p0X.sh` qui écrivent leurs résultats ; chronométrage par `time` ; l'observateur de ping tourne sur un hôte autre que la VM mesurée (protocole) ; mots de passe saisis avec `read -s` pour qu'ils ne figurent ni dans l'historique ni dans les captures.
 
 ---
 
-### P01 : Installation de l'hyperviseur
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / 2026-12-14 / 0,9 h (voir `xcpng-guide-installation.md`) |
-| Tâche Jira | KAN-39 |
-| Critère alimenté | E1 |
-| Version / environnement | à compléter |
-| Priorité | M ; Nested : ✓ |
+### P01 : Installation de l'hyperviseur (KAN-39)
 
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P01-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
+**Fait le 14/12 (0,9 h).** XCP-ng 8.3.0 installé depuis l'ISO officielle sur les deux VM nested (pas à pas dans `docs/annexes/xcpng-guide-installation.md`, 19 captures). Deux hôtes opérationnels, prêts pour le pool.
 
-### P02 : Création de VM-L et VM-W + 5 tâches courantes chronométrées
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
-| Tâche Jira | à créer |
-| Critère alimenté | E2 |
-| Version / environnement | à compléter |
-| Priorité | M ; Nested : ✓ |
+### P02 : VM-L, VM-W et 5 tâches courantes
 
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P02-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
+**Préparation (16/12).** Debian 13.8 (netinst, 758 Mio, 25 s) et Windows Server 2022 en évaluation (4,7 Go, 2 min 35 s) téléchargées dans un dépôt ISO local de xcpng1 (`/iso`). L'outil `sha256sum` du dom0 refuse l'option `--ignore-missing` (version ancienne) : l'empreinte se compare à la main.
 
-### P03 : Réseau : VLAN, trunk, isolation
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
-| Tâche Jira | à créer |
-| Critère alimenté | T6 |
-| Version / environnement | à compléter |
-| Priorité | M ; Nested : ⚠ |
+- **VM-L** (Debian 13, 2 vCPU, 2 Gio, 20 Go) créée depuis XO Lite puis installée en **31 min 29 s**, incidents compris. Les outils invités viennent du CD `guest-tools.iso` puis de son script `install.sh` : XAPI voit ensuite la version des pilotes (v7.30.0), le système (Debian 13) et l'adresse IP : les outils invités sont actifs.
+- **VM-W** (Windows Server 2022, 64-bit) créée en CLI : 4 vCPU, 4 Gio, disque agrandi à 40 Go (`vdi-resize`), ISO en lecteur CD, installation par la console XO Lite (~19 min).
 
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P03-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
+**Incident technique : les outils invités refusent de s'installer sur VM-W.** L'installateur s'arrête sur `Found incompatible devices : PCI\VEN_5853&DEV_C000...` (5853 = identifiant constructeur de Xen) et demande de désactiver la gestion des pilotes PV par Windows Update, puis de désinstaller les pilotes existants (outil XenClean). Le paramètre `has-vendor-device` de la VM a été remis à `false` (relevé : `false`) sans effet ; l'étape XenClean n'a pas été menée à bout. Environ **4 h** y ont été passées. **Décision :** arrêter, documenter l'incident, et mesurer les tâches P02 sur VM-L. Conséquences : VM-W tourne sans outils invités, pas d'opérations à chaud dessus, et la partie VM-W de P08 n'est pas faite.
 
-### P04 : Cluster/pool de 2 hôtes
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
-| Tâche Jira | KAN-40 |
-| Critère alimenté | T3, T1 |
-| Version / environnement | à compléter |
-| Priorité | M ; Nested : ✓ |
+**Les 5 tâches courantes (17/12)** - mesurées sur VM-L :
 
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P04-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
+| Tâche | Durée | Remarque |
+|---|---|---|
+| (a) créer une VM depuis un modèle | 2,6 s | création de l'objet VM (sans installer l'OS) |
+| (b) ajouter un disque de 10 Go à chaud | 1,2 s | sur VM-L. **Refusé sur une VM sans outils** : « requires PV drivers to be installed but the drivers were not detected » |
+| (c) changer le VLAN d'une VM | 1,1 s | sur VM-L (carte rebranchée sur un autre réseau). Refusé sans outils : « currently attached to a running VM » |
+| (d) redémarrer | 3,0 s | redémarrage forcé |
+| (e) cloner | 6,3 s | clone complet (`vm-copy`). Le clone rapide (`vm-clone`) prend 1,3 s : utilisé en P03 |
 
-### P05 : Stockage partagé + option répliquée/hyperconvergée
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
-| Tâche Jira | KAN-41 |
-| Critère alimenté | T3 |
-| Version / environnement | à compléter |
-| Priorité | M ; Nested : ✓ fonctions / ✗ performances |
+**Enseignement :** l'ajout à chaud d'un disque ou d'une carte réseau repose sur l'agent invité, donc **les outils sont obligatoires** pour exploiter une VM allumée. Non fait : le second technicien (critère E2).
 
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P05-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
-
-### P06 : Migration à chaud (avec et sans stockage partagé)
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
-| Tâche Jira | KAN-44 |
-| Critère alimenté | T2 |
-| Version / environnement | à compléter |
-| Priorité | M ; Nested : ⚠ |
-
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P06-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
-
-### P07 : Snapshots
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
-| Tâche Jira | à créer |
-| Critère alimenté | T5 |
-| Version / environnement | à compléter |
-| Priorité | S ; Nested : ✓ |
-
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P07-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
-
-### P08 : Sauvegarde et restauration complète
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
-| Tâche Jira | à créer |
-| Critère alimenté | T5 |
-| Version / environnement | à compléter |
-| Priorité | M ; Nested : ✓ fonctions / ✗ débits |
-
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P08-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
-
-### P09 : Réplication asynchrone et RPO réel
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
-| Tâche Jira | KAN-43 |
-| Critère alimenté | T4 |
-| Version / environnement | à compléter |
-| Priorité | S ; Nested : ✓ |
-
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P09-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
-
-### P10 : Panne simulée d'un hôte + HA
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
-| Tâche Jira | KAN-44 |
-| Critère alimenté | T1 |
-| Version / environnement | à compléter |
-| Priorité | M ; Nested : ⚠ |
-
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P10-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
-
-### P11 : PRA : reprise sur « site de repli » simulé
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
-| Tâche Jira | à créer |
-| Critère alimenté | T4 |
-| Version / environnement | à compléter |
-| Priorité | S ; Nested : ⚠ |
-
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P11-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
-
-### P12 : Import d'une VM depuis vSphere/OVF
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
-| Tâche Jira | à créer |
-| Critère alimenté | T7, F2 |
-| Version / environnement | à compléter |
-| Priorité | M ; Nested : ✓ |
-
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P12-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
-
-### P13 : Export et import croisé vers une autre solution
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
-| Tâche Jira | à créer |
-| Critère alimenté | G1 |
-| Version / environnement | à compléter |
-| Priorité | S ; Nested : ✓ |
-
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P13-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
-
-### P14 : Sécurité : 2FA, RBAC, audit, chiffrement, ports exposés
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
-| Tâche Jira | à créer |
-| Critère alimenté | S1 à S3 |
-| Version / environnement | à compléter |
-| Priorité | S ; Nested : ✓ |
-
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P14-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
-
-### P15 : Supervision et alertes
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
-| Tâche Jira | à créer |
-| Critère alimenté | E3 |
-| Version / environnement | à compléter |
-| Priorité | C ; Nested : ✓ |
-
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P15-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
-
-### P16 : API / automatisation
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
-| Tâche Jira | à créer |
-| Critère alimenté | E4 |
-| Version / environnement | à compléter |
-| Priorité | C ; Nested : ✓ |
-
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P16-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
-
-### P17 : Mise à jour d'un hôte sans arrêt des VM
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
-| Tâche Jira | à créer |
-| Critère alimenté | E5 |
-| Version / environnement | à compléter |
-| Priorité | S ; Nested : ✓ |
-
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P17-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
-
-### P18 : Indicateurs de performance (non classant)
-| Champ | Valeur |
-|---|---|
-| Technicien / date / durée | Younes / AAAA-MM-JJ / à compléter |
-| Tâche Jira | à créer |
-| Critère alimenté | aucun |
-| Version / environnement | à compléter |
-| Priorité | C ; Nested : ✗ en valeur absolue |
-
-**Préparation :**
-**Action / commande (avec le pourquoi) :**
-```
-à compléter
-```
-**Résultat attendu :** voir le protocole.
-**Résultat obtenu :**
-**Mesures :** essai 1 / essai 2 / essai 3 ; médiane
-**Preuves :** `docs/images/xcpng/P18-01-description.png`
-**Écart avec le protocole / réserves (nested) :**
-**Problèmes et résolution :**
-**Note proposée (critère) :** à compléter (ou ND) ; **relecteur :** nom
