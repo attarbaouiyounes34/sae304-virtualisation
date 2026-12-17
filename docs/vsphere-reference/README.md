@@ -36,3 +36,11 @@ docs(stockage): comparatif ZFS / Ceph / NFS-iSCSI [KAN-51]
 ```
 
 Vérifie la clé exacte du ticket sur Jira avant chaque commit.
+
+## Documentation officielle (éditeur)
+
+Pour vérification :
+
+- VMware vSphere, documentation officielle : https://docs.vmware.com/en/VMware-vSphere
+- VMware vSphere, migration à chaud vMotion : https://docs.vmware.com/en/VMware-vSphere/8.0/vsphere-vm-administration/GUID-FE2B516E-7366-4978-B75C-64BF0AC676EB.html
+- VMware vSphere, SR-IOV (réseau, limites vMotion) : https://docs.vmware.com/en/VMware-vSphere/8.0/vsphere-networking/GUID-E8E8D7B2-FE67-4B4F-921F-C3D6D7223869.html

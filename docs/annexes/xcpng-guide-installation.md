@@ -307,3 +307,11 @@ Mettre aussi l'hôte à jour et s'assurer que tous les hôtes du futur pool ont 
 ## Conclusion
 
 L'hôte `xcpng1` est installé, joignable en SSH et par XO Lite, et capable d'exécuter des machines virtuelles. La suite consiste à déployer Xen Orchestra pour l'administrer, à créer des VM de test, puis à ajouter un second hôte pour former un pool.
+
+## Documentation officielle (éditeur)
+
+Pour vérification :
+
+- XCP-ng, documentation générale : https://docs.xcp-ng.org/
+- XCP-ng, prérequis et installation : https://docs.xcp-ng.org/installation/install-xcp-ng/
+- XCP-ng, réseau (VLAN, Open vSwitch, bonds) : https://docs.xcp-ng.org/networking/

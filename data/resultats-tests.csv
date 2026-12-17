@@ -74,5 +74,7 @@ date,technicien,solution,contexte,test_id,mesure,valeur,unite,essai,preuve,comme
 2026-12-17,Younes,xcpng,nested,P08,creation_vm_restauree,43.5,s,1,docs/annexes/xcpng-journal-tests.md,vm-install ; empreinte SHA-256 identique
 2026-12-17,Younes,xcpng,nested,P10,activation_ha,33.9,s,1,docs/annexes/xcpng-journal-tests.md,SR NFS en heartbeat
 2026-12-17,Younes,xcpng,nested,P10,rto_reel,127.1,s,1,docs/annexes/xcpng-journal-tests.md,1 essai sur 3
-2026-12-17,Younes,xcpng,nested,P12,installation_xo_yarn,141,s,1,docs/annexes/xcpng-journal-tests.md,Node 24 ; v5 OK
-2026-12-17,Younes,xcpng,nested,P12,installation_xo_build,393,s,1,docs/annexes/xcpng-journal-tests.md,36/37 taches ; build v6 echec V8
+2026-12-17,Younes,xcpng,nested,P12,installation_xo_yarn,141,s,1,docs/images/xcpng/P12-A1-incident-node20-vitest.png,apres passage a Node 24
+2026-12-17,Younes,xcpng,nested,P12,installation_xo_build,393,s,1,docs/images/xcpng/P12-A2-incident-heap-v8-build.png,36/37 taches ; build v6 echec (limite V8) ; v5 OK
+2026-12-17,Younes,xcpng,nested,P12,duree_import_ova,1390,s,1,docs/images/xcpng/P12-07-import-fin-tasks.png,OVA Ubuntu 22.04 de 653 Mio vers SR NFS-commun ; pas un export vSphere
+2026-12-17,Younes,xcpng,nested,P12,demarrage_vm_importee,login 23:34:23,-,1,docs/images/xcpng/P12-10-login-atteint.png,duree non chronometree (heure du Start non relevee)

@@ -114,3 +114,10 @@ Facilité d'installation (critère E1) : **4/5** - rôle installé en un redéma
 ## Signature
 
 Maxime, 2026-12-14, temps dans `data/temps.csv`.
+
+## Documentation officielle (éditeur)
+
+Pour vérification :
+
+- Hyper-V sur Windows Server, vue d'ensemble (rôle, prérequis) : https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/overview
+- Hyper-V, migration à chaud (live migration) : https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview

@@ -190,31 +190,21 @@ Deux VM sur le VLAN 20 : **vm-l** et **vm-l2**, obtenue par `xe vm-clone` (1,3 s
 ![Activation de HA (33,9 s)](../images/xcpng/P10-02-ha-enable.png)
 ![Priorite restart, plan HA existant](../images/xcpng/P10-03-ha-plan.png)
 ![Journal de ping : coupure de 127 s](../images/xcpng/P10-04-rto.png)
-### P12 : import depuis vSphere (17/12, en cours)
+### P12 : import depuis vSphere / OVA (17/12, fait)
 
-**Choix de l'outil.** L'import d'OVA ou de VMDK, et l'outil V2V depuis vSphere, passent par **Xen Orchestra** (le protocole le cite pour XCP-ng). Le gratuit se compile depuis les sources : l'appliance XOA est l'offre commerciale, et la documentation de XO précise que l'installation par les sources n'a ni support ni assurance qualité ; le bandeau de l'interface le répète. On l'installe sur vm-l2 (Debian 13, 4 Gio, utilisateur non root, port 8080).
+**Fait**, mais avec une **OVA publiee pour VMware** (Ubuntu 22.04 de Canonical), **pas un export de notre vSphere** (pas d'ESXi disponible cote equipe) : c'est un test valable du **chemin d'import OVA vers XCP-ng**, pas de la compatibilite d'une VM issue de vSphere. Fiche detaillee : [`xcpng-p12-import-vsphere.md`](xcpng-p12-import-vsphere.md).
 
-**4 incidents résolus pendant la compilation :**
-
-| Incident | Cause | Résolution |
-|---|---|---|
-| `yarn` échoue après 3 min 45 s | Node 20.19.2 (celui de Debian 13) refusé par `vitest@5.1.2` : il exige Node ≥ 22.12, 24 ou ≥ 26 | Node 24 installé dans `~/node` depuis l'archive officielle, SHA-256 vérifié |
-| `yarn build` : « JavaScript heap out of memory » | L'étape `type-check` de la nouvelle interface (`@xen-orchestra/web`, v6) atteint ~1,9 Go de tas : limite par défaut de V8, pas la RAM de la VM (4 Gio) | Non corrigé : l'interface v5 (complète) suffit. Piste : `NODE_OPTIONS=--max-old-space-size` |
-| `yarn start` : `libfuse.so.2` introuvable | Le module `fuse-native` (montage des sauvegardes) a besoin de la bibliothèque FUSE | Paquet `libfuse2t64` (nom sous Debian 13) |
-| Interface web introuvable | Les chemins relatifs du fichier de configuration (`v5 → ../xo-web/dist`) sont résolus depuis `~/.config/xo-server/`, vers un dossier inexistant | Chemins absolus ; port 8080 (non root) ; dossier `/var/lib/xo-server` créé |
-
-Résultat : l'interface v5 est compilée (36 tâches réussies sur 37, le type-check de la v6 s'arrête sur la limite de tas V8), XO 5.217.0 écoute sur `http://192.168.20.32:8080/v5` (bandeau : version sans support ni mises à jour). Aucun pool n'est encore ajouté.
-
-**Reste pour P12 :** ajouter le pool (xcpng1 en maître, certificat auto-signé accepté), obtenir la **source**, importer en chronométrant (durée active et totale, étapes manuelles, pilotes, retour arrière), vérifier que la VM démarre, puis captures. Aucun export VMware réel n'est disponible (note de Florent du 14/12). Plan de repli : un VMDK produit avec `qemu-img` à partir d'une image Debian officielle, à présenter comme **pas un export vSphere** : il testerait le chemin d'import VMDK vers XCP-ng, pas la compatibilité d'une VM issue de vSphere (pilotes VMware Tools, contrôleur disque, carte réseau).
-
+- **Outil** : Xen Orchestra 5.217 compile depuis les sources (sans support : poste a compter dans le TCO).
+- **Import** de l'OVA (653 Mio, disque 10 Gio) vers le SR `NFS-commun` : **23 min 10 s (1 390 s)**, 1 essai (nested + NFS partage : ordre de grandeur).
+- La VM importee demarre : BIOS -> disque -> invite `ubuntu login:` a **23:34:23**. Pas de guest tools XCP-ng (XAPI n'affiche ni IP ni OS) ; image cloud-init sans mot de passe, aucune connexion tentee.
+- **4 incidents a l'installation de XO** resolus (Node 24, limite de tas V8, libfuse, chemins) : detail dans la fiche.
 
 **Captures :**
 
-![Node 20 refuse par vitest](../images/xcpng/P12-01-vitest.png)
-![Build web v6 : JavaScript heap out of memory](../images/xcpng/P12-02-oom.png)
-![Demarrage refuse : libfuse.so.2 manquante](../images/xcpng/P12-03-fuse.png)
-![XO 5.217.0 ecoute sur le port 8080](../images/xcpng/P12-04-start.png)
-![Xen Orchestra operationnel (v5, aucun pool ajoute)](../images/xcpng/P12-05-xo-home.png)
+![Fin de l'import (23 min 10 s)](../images/xcpng/P12-07-import-fin-tasks.png)
+![Invite ubuntu login atteinte](../images/xcpng/P12-10-login-atteint.png)
+![XO operationnel](../images/xcpng/P12-A5-xo-accueil.png)
+
 ## Limites à écrire dans le rapport
 
 - **Nested** : disques et cartes émulés, hôte partagé avec les autres équipes ; durées gonflées, aucune valeur de performance n'est exploitable.
@@ -252,3 +242,12 @@ Résultat : l'interface v5 est compilée (36 tâches réussies sur 37, le type-c
 - Documentation XCP-ng : haute disponibilité (heartbeat SR), XOSTOR (prérequis), installation et migration.
 - Documentation Xen Orchestra : installation depuis les sources (Node.js, Yarn, Redis, 4 Go de RAM pour compiler, pas de support) ; dépôt `vatesfr/xen-orchestra`.
 - Protocole commun du dépôt : `docs/methodologie/03-protocole-test.md` (v0.4) et plan C : `docs/plan-C.md`.
+
+## Retour d'experience : administration en ligne de commande (`xe`)
+
+L'essentiel de l'administration de XCP-ng a ete fait en SSH avec la CLI `xe`, et non depuis l'interface graphique Xen Orchestra. Deux raisons concretes :
+
+- **Rapidite et reproductibilite.** Les operations de test (creation de VM, pool, SR, migration, sauvegarde) se scriptent et se chronometrent directement en `xe` ; chaque commande est tracee et rejouable, ce qui colle au protocole (chrono + preuve).
+- **Independance vis-a-vis de XO.** Le deploiement de Xen Orchestra depuis les sources s'est revele fragile en nested : incident sur Node 20 (`vitest`) puis echec du build `yarn` sur la limite memoire du moteur V8 (voir P12, captures P12-A1 et P12-A2). La CLI `xe`, integree a l'hote, ne depend d'aucune de ces briques et reste disponible meme quand XO ne se lance pas.
+
+En production, Xen Orchestra garde tout son interet (vue d'ensemble, sauvegardes planifiees, delegation). Mais pour des tests chronometres et reproductibles, la CLI `xe` s'est averee plus agreable et plus fiable.

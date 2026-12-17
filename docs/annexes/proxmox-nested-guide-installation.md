@@ -124,3 +124,11 @@ Facilité d'installation (critère E1) : **4/5** - installation rapide et classi
 ## Signature
 
 Florent, 2026-12-09, temps dans `data/temps.csv`.
+
+## Documentation officielle (éditeur)
+
+Pour vérification :
+
+- Proxmox VE, guide d'administration : https://pve.proxmox.com/pve-docs/pve-admin-guide.html
+- Proxmox VE, gestionnaire de cluster (pvecm, quorum) : https://pve.proxmox.com/wiki/Cluster_Manager
+- Proxmox VE, PCI(e) passthrough et SR-IOV : https://pve.proxmox.com/wiki/PCI(e)_Passthrough

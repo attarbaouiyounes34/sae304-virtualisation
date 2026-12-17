@@ -11,6 +11,6 @@ Les captures d'installation **P01** sont dans le guide (`P01-01` a `P01-19`). Ca
 - **P06** : P06-01-run1.png, P06-02-gaps.png, P06-03-storage-migration.png
 - **P08** : P08-01-witness.png, P08-02-export.png, P08-03-import.png, P08-04-hash.png, P08-05-tar.png
 - **P10** : P10-01-disks.png, P10-02-ha-enable.png, P10-03-ha-plan.png, P10-04-rto.png
-- **P12** : P12-01-vitest.png, P12-02-oom.png, P12-03-fuse.png, P12-04-start.png, P12-05-xo-home.png
+- **P12** : P12-01 a P12-10 (import OVA) + P12-A1 a P12-A5 (installation de XO)
 
 Detail et mesures : [`../../annexes/xcpng-journal-tests.md`](../../annexes/xcpng-journal-tests.md).
