@@ -89,3 +89,12 @@ VM `ubuntu-jammy-22.04-cloudimg-20261216` (sur `NFS-commun`), VM `vm-l2` (XO), p
 ![Incident libfuse](../images/xcpng/P12-A3-incident-libfuse.png)
 ![XO sur le port 8080](../images/xcpng/P12-A4-xo-demarre-port-8080.png)
 ![Accueil XO](../images/xcpng/P12-A5-xo-accueil.png)
+
+## Documentation officielle (éditeur)
+
+Pour vérification :
+
+- XCP-ng, migrer depuis VMware / KVM : https://docs.xcp-ng.org/installation/migrate-to-xcp-ng
+- XCP-ng, import / export de VM (OVA, `xe`) : https://docs.xcp-ng.org/vms/import-export/
+- Xen Orchestra, guide de migration V2V (VMware vers XCP-ng) : https://docs.xen-orchestra.com/guides/v2v-migration-guide
+- VMware vSphere, documentation (côté source de la VM exportée) : https://docs.vmware.com/en/VMware-vSphere
