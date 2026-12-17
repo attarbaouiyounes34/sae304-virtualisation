@@ -242,3 +242,12 @@ Deux VM sur le VLAN 20 : **vm-l** et **vm-l2**, obtenue par `xe vm-clone` (1,3 s
 - Documentation XCP-ng : haute disponibilité (heartbeat SR), XOSTOR (prérequis), installation et migration.
 - Documentation Xen Orchestra : installation depuis les sources (Node.js, Yarn, Redis, 4 Go de RAM pour compiler, pas de support) ; dépôt `vatesfr/xen-orchestra`.
 - Protocole commun du dépôt : `docs/methodologie/03-protocole-test.md` (v0.4) et plan C : `docs/plan-C.md`.
+
+## Retour d'experience : administration en ligne de commande (`xe`)
+
+L'essentiel de l'administration de XCP-ng a ete fait en SSH avec la CLI `xe`, et non depuis l'interface graphique Xen Orchestra. Deux raisons concretes :
+
+- **Rapidite et reproductibilite.** Les operations de test (creation de VM, pool, SR, migration, sauvegarde) se scriptent et se chronometrent directement en `xe` ; chaque commande est tracee et rejouable, ce qui colle au protocole (chrono + preuve).
+- **Independance vis-a-vis de XO.** Le deploiement de Xen Orchestra depuis les sources s'est revele fragile en nested : incident sur Node 20 (`vitest`) puis echec du build `yarn` sur la limite memoire du moteur V8 (voir P12, captures P12-A1 et P12-A2). La CLI `xe`, integree a l'hote, ne depend d'aucune de ces briques et reste disponible meme quand XO ne se lance pas.
+
+En production, Xen Orchestra garde tout son interet (vue d'ensemble, sauvegardes planifiees, delegation). Mais pour des tests chronometres et reproductibles, la CLI `xe` s'est averee plus agreable et plus fiable.
