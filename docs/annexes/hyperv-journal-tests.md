@@ -312,3 +312,11 @@ Les VM Windows n'ont pas d'agent invité : pour y exécuter les commandes depuis
 | 2026-12-14 11:45 | KAN-21 | Réglage de la résilience | `(Get-Cluster).ResiliencyDefaultPeriod = 30` (240 s auparavant) | appliqué | réglage de laboratoire |
 | 2026-12-14 11:47 | KAN-21 | T21.2 Panne brutale, période 30 s | `qm stop 105` pendant que `vm-test` tourne sur HyperV-2 | **VM `Online` sur HyperV-1 après environ 41 s** | |
 | 2026-12-14 11:48 | KAN-21 | T21.4 Propriétaire préféré et retour automatique | `Set-ClusterOwnerNode -Owners HyperV-2,HyperV-1`, `Priority = 3000`, `AutoFailbackType = 1`, puis `qm start 105` | nœud `Up` à 11:49:11, VM de retour sur HyperV-2 à 11:49:38 | |
+
+## Documentation officielle (éditeur)
+
+Pour vérification :
+
+- Hyper-V sur Windows Server, vue d'ensemble : https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/overview
+- Hyper-V, migration à chaud et cluster de basculement (failover clustering) : https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview
+- Hyper-V, SR-IOV (vSwitch `-EnableIov`) : https://learn.microsoft.com/windows-hardware/drivers/network/overview-of-single-root-i-o-virtualization--sr-iov-
