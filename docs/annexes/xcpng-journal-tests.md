@@ -112,3 +112,33 @@ Deux VM sur le VLAN 20 : **vm-l** et **vm-l2**, obtenue par `xe vm-clone` (1,3 s
 
 **Sans stockage partagé**, les deux disques sont d'abord ramenés sur les SR locaux, puis `xe vm-migrate ... remote-master=192.168.20.21 remote-username=root remote-password=... vdi:<disque>=<SR cible>` déplace mémoire et disques d'un coup. Particularités relevées : même **à l'intérieur d'un pool**, cette migration exige les identifiants du maître et **refuse le mappage de carte réseau** (« VIF mapping is not allowed for intra-pool migration ») ; une première tentative a échoué sur un mot de passe mal collé, refaite avec `read -s`. Valeurs gonflées par le nested (réserve du protocole) : on retient l'ordre de grandeur, une coupure de quelques secondes dans les deux cas, et le coût de la copie des disques sans stockage partagé.
 
+### P08 : sauvegarde et restauration complète (17/12, 14:03 à 14:58)
+
+**Principe.** Un fichier témoin de 100 Mo aléatoire est créé dans vm-l, son SHA-256 est noté, la VM est sauvegardée avec l'outil natif, puis restaurée sur **l'autre hôte**, et l'empreinte est comparée.
+
+| Étape | Commande (extrait) | Durée |
+|---|---|---|
+| Instantané de vm-l allumée | `xe vm-snapshot` | 3,5 s |
+| Export en archive | `xe snapshot-export-to-template` → `.xva` de **2,6 Go** | 31,0 s (~85 Mo/s) |
+| Import sur xcpng1 | `xe vm-import ... sr-uuid=<SR local xcpng1>` → un modèle | 23,3 s |
+| Création de la VM | `xe vm-install template-uuid=...` (copie des disques) | 43,5 s |
+| Démarrage sur xcpng1 | `xe vm-start on=<hôte>`, SSH joignable | < 40 s |
+| Vérification | `sha256sum` du témoin avant / après | **identiques** |
+
+- **Pourquoi un instantané d'abord.** `xe vm-export` ne sélectionne que des VM : sur un instantané il répond « No matching VMs found ». On exporte donc l'instantané avec `snapshot-export-to-template`, ce qui sauvegarde la VM sans l'arrêter.
+- **Étape manuelle propre à l'outil.** L'archive importée devient un **modèle** : il faut en créer une VM. Autre piège : `xe vm-start` prend `on=`, pas `host=`. La VM restaurée garde la même IP, donc vm-l d'origine a été éteinte pour éviter un conflit.
+- **RTO.** La chaîne mesurée (import + création) fait ~67 s, plus le démarrage. Pas de bout en bout automatisé : à la main, de l'import (14:25) à la VM joignable (14:33), il s'est écoulé 8 minutes, dont une erreur de commande. Le RTO réel dépend donc de l'automatisation.
+- **Chiffrement : non, avec l'outil natif.** `tar tf` montre `ova.xml` et des blocs `Ref:...` avec leur `.xxhash` (contrôle d'intégrité, pas de chiffrement). Les sauvegardes de Xen Orchestra peuvent être chiffrées : à vérifier dans leur documentation avant de l'écrire.
+- **Où l'export est écrit.** Par défaut sur le disque du dom0 (18 Go, 61 % utilisés après cet export de 2,6 Go) : à ne pas faire en production, il faudrait un NFS dédié ou Xen Orchestra.
+- **Non fait :** la partie VM-W (fichier témoin sous Windows), faute d'outils invités.
+
+### P10 : panne brutale d'un hôte avec HA (17/12, 14:59 à 15:22)
+
+**Prérequis de HA relevés.** Toutes les VM protégées doivent avoir leurs disques sur un SR partagé : les deux disques de vm-l-restauree sont déplacés à chaud sur NFS (**13,5 s** pour 10 Go, **1 min 23 s** pour 20 Go). La VM fait 2 Gio ; xcpng2 a 4,5 Gio libres, donc on ne protège que cette VM. Le SR NFS commun sert de disque de heartbeat.
+
+`xe pool-ha-enable heartbeat-sr-uuids=<SR NFS>` réussit en **33,9 s** : l'activation n'est pas bloquée par le nested. Juste après, `ha-host-failures-to-tolerate` et `ha-plan-exists-for` valent 0 : **aucune VM n'est encore protégée**, HA n'a rien à garantir. On marque la VM avec `xe vm-param-set ha-restart-priority=restart order=1`, et on fixe la tolérance à 1 panne (le calcul théorique de XAPI donne 2) : le plan existe alors (`ha-plan-exists-for = 1`).
+
+**Panne brutale et RTO.** La VM tourne sur xcpng2. Un ping horodaté tourne en tâche de fond sur xcpng1 (qui reste allumé). À **15:14:49**, `qm stop 210` coupe xcpng2 brutalement. La VM réapparaît sur xcpng1 (`sur = 75f55112...`) ; le journal de ping donne une coupure de **127,093 s**, reprise à 15:16:57. La coupure commence 15:14:50, en accord avec l'heure de la panne : les horloges de host2 et xcpng1 sont cohérentes. Le démarrage de la VM elle-même pèse peu (quelques secondes mesurées lors d'un démarrage direct) : l'essentiel du **RTO de 2 min 07 s** est le temps de détection et de décision de HA. Comparaison : sans HA, 8 minutes pour seulement constater la panne (P04). La seconde coupure de 3,5 s du journal (15:20:37) est la migration de retour vers xcpng2 : sans rapport avec la panne.
+
+**Réserve : 1 essai sur 3 seulement.** Pas de watchdog matériel en nested : l'activation de HA n'a pas échoué, mais l'auto-redémarrage d'un hôte qui perd le heartbeat (fencing) n'a pas été éprouvé. Le disque de heartbeat est sur un NFS partagé avec d'autres équipes (les premiers pings vers nas-obs ont pris de 0,4 à 1,4 s) : risque de fausse alerte à noter. Avant la bascule, vm-l-restauree s'était éteinte sans qu'on en connaisse la cause (non reproduit). HA reste activé sur le pool et doit être désactivé (`xe pool-ha-disable`) en fin de session.
+
