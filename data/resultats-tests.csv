@@ -74,3 +74,5 @@ date,technicien,solution,contexte,test_id,mesure,valeur,unite,essai,preuve,comme
 2026-12-17,Younes,xcpng,nested,P08,creation_vm_restauree,43.5,s,1,docs/annexes/xcpng-journal-tests.md,vm-install ; empreinte SHA-256 identique
 2026-12-17,Younes,xcpng,nested,P10,activation_ha,33.9,s,1,docs/annexes/xcpng-journal-tests.md,SR NFS en heartbeat
 2026-12-17,Younes,xcpng,nested,P10,rto_reel,127.1,s,1,docs/annexes/xcpng-journal-tests.md,1 essai sur 3
+2026-12-17,Younes,xcpng,nested,P12,installation_xo_yarn,141,s,1,docs/annexes/xcpng-journal-tests.md,Node 24 ; v5 OK
+2026-12-17,Younes,xcpng,nested,P12,installation_xo_build,393,s,1,docs/annexes/xcpng-journal-tests.md,36/37 taches ; build v6 echec V8

@@ -142,3 +142,57 @@ Deux VM sur le VLAN 20 : **vm-l** et **vm-l2**, obtenue par `xe vm-clone` (1,3 s
 
 **Réserve : 1 essai sur 3 seulement.** Pas de watchdog matériel en nested : l'activation de HA n'a pas échoué, mais l'auto-redémarrage d'un hôte qui perd le heartbeat (fencing) n'a pas été éprouvé. Le disque de heartbeat est sur un NFS partagé avec d'autres équipes (les premiers pings vers nas-obs ont pris de 0,4 à 1,4 s) : risque de fausse alerte à noter. Avant la bascule, vm-l-restauree s'était éteinte sans qu'on en connaisse la cause (non reproduit). HA reste activé sur le pool et doit être désactivé (`xe pool-ha-disable`) en fin de session.
 
+### P12 : import depuis vSphere (17/12, en cours)
+
+**Choix de l'outil.** L'import d'OVA ou de VMDK, et l'outil V2V depuis vSphere, passent par **Xen Orchestra** (le protocole le cite pour XCP-ng). Le gratuit se compile depuis les sources : l'appliance XOA est l'offre commerciale, et la documentation de XO précise que l'installation par les sources n'a ni support ni assurance qualité ; le bandeau de l'interface le répète. On l'installe sur vm-l2 (Debian 13, 4 Gio, utilisateur non root, port 8080).
+
+**4 incidents résolus pendant la compilation :**
+
+| Incident | Cause | Résolution |
+|---|---|---|
+| `yarn` échoue après 3 min 45 s | Node 20.19.2 (celui de Debian 13) refusé par `vitest@5.1.2` : il exige Node ≥ 22.12, 24 ou ≥ 26 | Node 24 installé dans `~/node` depuis l'archive officielle, SHA-256 vérifié |
+| `yarn build` : « JavaScript heap out of memory » | L'étape `type-check` de la nouvelle interface (`@xen-orchestra/web`, v6) atteint ~1,9 Go de tas : limite par défaut de V8, pas la RAM de la VM (4 Gio) | Non corrigé : l'interface v5 (complète) suffit. Piste : `NODE_OPTIONS=--max-old-space-size` |
+| `yarn start` : `libfuse.so.2` introuvable | Le module `fuse-native` (montage des sauvegardes) a besoin de la bibliothèque FUSE | Paquet `libfuse2t64` (nom sous Debian 13) |
+| Interface web introuvable | Les chemins relatifs du fichier de configuration (`v5 → ../xo-web/dist`) sont résolus depuis `~/.config/xo-server/`, vers un dossier inexistant | Chemins absolus ; port 8080 (non root) ; dossier `/var/lib/xo-server` créé |
+
+Résultat : l'interface v5 est compilée (36 tâches réussies sur 37, le type-check de la v6 s'arrête sur la limite de tas V8), XO 5.217.0 écoute sur `http://192.168.20.32:8080/v5` (bandeau : version sans support ni mises à jour). Aucun pool n'est encore ajouté.
+
+**Reste pour P12 :** ajouter le pool (xcpng1 en maître, certificat auto-signé accepté), obtenir la **source**, importer en chronométrant (durée active et totale, étapes manuelles, pilotes, retour arrière), vérifier que la VM démarre, puis captures. Aucun export VMware réel n'est disponible (note de Florent du 14/12). Plan de repli : un VMDK produit avec `qemu-img` à partir d'une image Debian officielle, à présenter comme **pas un export vSphere** : il testerait le chemin d'import VMDK vers XCP-ng, pas la compatibilité d'une VM issue de vSphere (pilotes VMware Tools, contrôleur disque, carte réseau).
+
+## Limites à écrire dans le rapport
+
+- **Nested** : disques et cartes émulés, hôte partagé avec les autres équipes ; durées gonflées, aucune valeur de performance n'est exploitable.
+- **Pas de trunk VLAN** de bout en bout (P03) ; **pas de watchdog ni de vrai fencing** (P10) ; heartbeat sur un NFS partagé.
+- **Essais uniques** : P06 sans stockage partagé (1 sur 3), P10 (1 sur 3), P04 test B non fait.
+- **VM-W** sans outils invités : pas d'opérations à chaud, pas de test P08 sous Windows ; second technicien de P02 (critère E2) non fait.
+- **Stockage répliqué** (XOSTOR) non testé : 3 hôtes minimum ; documenté sur la documentation officielle.
+- **Source VMware** absente pour P12 : le résultat, s'il est obtenu avec un VMDK converti, ne vaut pas migration vSphere réelle.
+- **Xen Orchestra depuis les sources** : pas de support ; à comparer à l'offre XOA dans le TCO.
+
+## Reste à faire (ordre proposé)
+
+- **P12** : ajouter le pool dans XO, produire ou obtenir la source, importer et chronométrer, captures.
+- **Compléments rapides** si le temps le permet : P10 essais 2 et 3 ; P06 sans stockage partagé, essais 2 et 3 ; P04 test B.
+- **P02** : second technicien (E2) ; reprise éventuelle de VM-W (XenClean) seulement si le temps le permet.
+- **Données** à reporter : `data/resultats-tests.csv` (annexe A), `data/temps.csv` (durées réelles par tâche, à renseigner), images `docs/images/xcpng/Pxx-NN-description.png`.
+- **Avant la remise à blanc** : rapatrier les fichiers de résultats des hôtes (annexe B), désactiver HA, supprimer VM de test, instantanés, modèle importé, archive `.xva`, VM vm-l2 (XO), retirer la clé SSH `id_p03` de vm-l.
+
+## Annexe B : identifiants et état à la fin de la journée
+
+| Élément | Valeur |
+|---|---|
+| Hôtes | xcpng1 192.168.20.21 (maître ; VLAN 30 : 192.168.30.41) ; xcpng2 192.168.20.22 (VLAN 30 : 192.168.30.42) |
+| Réseau | passerelle 192.168.20.253 (routeur NAT, conteneur 101) ; DNS 10.255.255.200 ; nas-obs 192.168.30.30, export `/srv/nfs/xcpng` |
+| SR | NFS-commun (210 Go) ; stockage local xcpng1 ; stockage local xcpng2 |
+| VM | **vm-l-restauree** (HA, disques sur NFS, en marche) ; **vm-w** (sans outils) ; **vm-l2** (192.168.20.32, héberge Xen Orchestra, 4 Gio) ; vm-l d'origine éteinte ; vm-p02 et vm-p02-clone éteintes |
+| Pool | HA **activé** (heartbeat sur NFS-commun, tolérance 1) : à désactiver ; réseau VLAN200 créé pour P03 |
+
+> Aucun mot de passe, jeton ni clé privée ne figure dans ce document.
+
+## Sources documentaires
+
+- Citrix / XenServer : documentation sur les pannes de machine et le heartbeat d'un pool (détection d'un membre sans HA, délai de 600 s).
+- Liste de diffusion xen-api (2010) : heartbeat des esclaves vers le maître, champ `live`.
+- Documentation XCP-ng : haute disponibilité (heartbeat SR), XOSTOR (prérequis), installation et migration.
+- Documentation Xen Orchestra : installation depuis les sources (Node.js, Yarn, Redis, 4 Go de RAM pour compiler, pas de support) ; dépôt `vatesfr/xen-orchestra`.
+- Protocole commun du dépôt : `docs/methodologie/03-protocole-test.md` (v0.4) et plan C : `docs/plan-C.md`.
