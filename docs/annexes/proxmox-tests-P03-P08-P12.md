@@ -138,3 +138,12 @@ L'analyse lit bien 1 processeur, 512 Mo, un contrôleur SCSI, le disque de 1 Gio
 - **PBS : capacité insuffisante pour la nuit prochaine** (24 Go libres pour environ 50 Go ajoutés) : décision à prendre (exclure ou espacer les sauvegardes des VM Hyper-V, ou agrandir le stockage de g8).
 - **Isolation des VLAN 20 à 50 vers `10.202.0.0/16`** : décision à prendre (voir P03).
 - **Captures d'écran des vraies interfaces** (Proxmox, Kuma, Grafana) : en attente de ta connexion dans Chrome.
+
+## Documentation officielle (éditeur)
+
+Pour vérification :
+
+- Proxmox VE, guide d'administration (réseau, sauvegarde / restauration) : https://pve.proxmox.com/pve-docs/pve-admin-guide.html
+- Proxmox VE, migrer depuis un autre hyperviseur : https://pve.proxmox.com/wiki/Migrate_to_Proxmox_VE
+- Proxmox VE, import OVF / OVA (`qm importovf`) : https://pve.proxmox.com/wiki/Advanced_Migration_Techniques_to_Proxmox_VE
+- VMware vSphere, documentation (côté source de l'export OVF) : https://docs.vmware.com/en/VMware-vSphere

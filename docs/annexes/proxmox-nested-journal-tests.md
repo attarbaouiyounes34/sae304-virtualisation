@@ -644,3 +644,11 @@ Test optionnel non réalisé (voir sélection v0.4).
 **Écart avec le protocole / réserves (nested) :**
 **Problèmes et résolution :**
 **Note proposée (critère) :** ND (test non réalisé) ; **relecteur :** -
+
+## Documentation officielle (éditeur)
+
+Pour vérification :
+
+- Proxmox VE, gestionnaire de cluster (pvecm, quorum, QDevice) : https://pve.proxmox.com/wiki/Cluster_Manager
+- Proxmox VE, haute disponibilité (ha-manager) : https://pve.proxmox.com/wiki/High_Availability
+- Proxmox VE, guide d'administration (stockage, migration, sauvegarde) : https://pve.proxmox.com/pve-docs/pve-admin-guide.html
