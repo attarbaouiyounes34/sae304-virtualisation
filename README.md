@@ -41,6 +41,17 @@ Parcours conseillé, du cadrage aux résultats :
 
 Index complet et détaillé de la documentation : [docs/README.md](docs/README.md).
 
+### Annexes thématiques (transverses)
+
+| Annexe | Sujet | Par |
+|---|---|---|
+| [Import depuis vSphere - P12 XCP-ng](docs/annexes/xcpng-p12-import-vsphere.md) | Import d'une VM au format VMware (OVA) dans XCP-ng | Younes |
+| [Identifiants de VM en double](docs/annexes/identifiants-vm-doublons.md) | UUID, MAC et machine-id : risques après clone/import et corrections (recherche documentaire) | Younes |
+| [SR-IOV - critère réseau T6](docs/annexes/sr-iov-documentation.md) | Ce qu'est SR-IOV, pourquoi non testable en nested, déploiement par solution (DOC) | Équipe |
+| [Utilisation de l'IA](docs/annexes/utilisation-ia.md) | Déclaration de l'usage de l'IA (aide à la compréhension, la recherche et la rédaction ; aucun test ni mesure) | Équipe |
+
+Les guides, journaux et fiches de test des annexes renvoient désormais vers la **documentation officielle** de chaque éditeur (XCP-ng, Proxmox, Microsoft, VMware) pour vérification.
+
 ## Organisation du dépôt
 
 ```
