@@ -11,6 +11,10 @@ Depuis le rachat de VMware par Broadcom, les licences vSphere coûtent beaucoup 
 
 Trois techniciens, trois serveurs Dell, le tout monté en virtualisation imbriquée (chaque hyperviseur tourne dans une VM) sur un socle Proxmox commun. vSphere sert de référence : vCenter est documenté (pas de licence au département) et un ESXi « témoin » limité sert de point de comparaison.
 
+![Virtualisation imbriquée du banc de test](docs/images/schemas/schema-nested.png)
+
+Schémas réseau détaillés (topologie physique, plan VLAN) : [compte rendu réseau](docs/infra-reseau-cr.md#schémas-densemble).
+
 BUT Réseaux & Télécoms - IUT de Béziers.
 
 ## Contexte choisi (Profil A)

@@ -5,6 +5,16 @@
 > Aucun mot de passe ni clé n'est écrit ici.
 > **Règle de la session : le HPE 5710 gère toute la salle (autres utilisateurs). Il n'est modifié qu'en ajout, uniquement pour ce qui nous concerne. Rien n'a été modifié sur le HPE pendant cette session.**
 
+## Schémas d'ensemble
+
+Trois vues pour lire la suite plus facilement : la topologie physique et les agrégats, le plan d'adressage VLAN, et la virtualisation imbriquée du banc de test.
+
+![Topologie physique et agrégats LACP](images/schemas/schema-physique.png)
+
+![Plan VLAN, adressage et routeur NAT](images/schemas/schema-vlan.png)
+
+![Virtualisation imbriquée du banc de test](images/schemas/schema-nested.png)
+
 ## 0. Topologie et rôles
 
 | Équipement | Rôle | Accès utilisé |
