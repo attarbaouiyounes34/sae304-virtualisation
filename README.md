@@ -8,9 +8,17 @@ Trois techniciens, trois serveurs Dell, le tout monté en virtualisation imbriqu
 
 BUT Réseaux & Télécoms - IUT de Béziers.
 
-## Résultat (synthèse)
+## Contexte choisi (Profil A)
 
-Pour le contexte étudié (Profil A : PME / usine, 3 hôtes, environ 40 VM, « arrêt informatique = arrêt de l'usine »), **Proxmox VE est l'alternative recommandée** (note pondérée **4,1/5**), devant Hyper-V et XCP-ng (environ 3,6 et 3,5, au coude à coude selon les hypothèses de coût). vSphere, non testé, sert de référence documentaire.
+Le scénario retenu est une **PME / usine** : 3 hôtes (1 socket de 16 cœurs chacun, soit 48 cœurs), environ **40 VM** (ERP et base SQL, deux Active Directory, fichiers, bureau d'études, supervision, VM Linux), **RTO 4 h / RPO 15 min**, budget informatique d'environ 350 k€/an dont ~60 k€ d'infrastructure. La règle du scénario est **« arrêt informatique = arrêt de l'usine »** (d'où le poids fort sur la haute disponibilité, la réplication et la sauvegarde). Le déclencheur est la **baie SAN en fin de contrat** : il faut de toute façon décider du stockage, et le rachat de VMware par Broadcom renchérit par-dessus les licences vSphere.
+
+## Conclusion
+
+Les trois solutions peuvent remplacer vSphere pour échapper aux licences Broadcom, mais pas de la même façon. **Proxmox VE est le choix recommandé** pour ce profil : meilleure note pondérée (**4,1/5**), simple et complet, fonctionne dès 2 à 3 nœuds, coût le plus bas sur 5 ans (environ 8 k€ contre 30 à 45 k€ pour vSphere) et éditeur européen. **XCP-ng** convient si l'on veut une console centrale proche de vCenter (Xen Orchestra) ; **Hyper-V** n'a d'intérêt que si l'entreprise est déjà sous Windows Server, sinon on change surtout de verrou. Hyper-V, XCP-ng et vSphere restent toutefois proches (environ 3,5 à 3,6) et leur ordre dépend d'hypothèses de coût non chiffrées.
+
+À nuancer honnêtement : tout est mesuré en **virtualisation imbriquée** (on compare des fonctions, pas des performances brutes), vSphere n'est évalué qu'en **documentaire** (pas de licence), la migration est **longue** (Gartner : 2 à 4 ans selon la taille) et **le vrai coût est humain** (les compétences), pas seulement les licences.
+
+Pour le détail :
 
 - Synthèse pour le CTO : [docs/rapport.md](docs/rapport.md)
 - Comparatif, avis par solution et réponse à la problématique : [docs/conclusion.md](docs/conclusion.md)
