@@ -14,7 +14,7 @@ Le scénario retenu est une **PME / usine** : 3 hôtes (1 socket de 16 cœurs ch
 
 ## Conclusion
 
-Les trois solutions peuvent remplacer vSphere pour échapper aux licences Broadcom, mais pas de la même façon. **Proxmox VE est le choix recommandé** pour ce profil : meilleure note pondérée (**4,1/5**), simple et complet, fonctionne dès 2 à 3 nœuds, coût le plus bas sur 5 ans (environ 8 k€ contre 30 à 45 k€ pour vSphere) et éditeur européen. **XCP-ng** convient si l'on veut une console centrale proche de vCenter (Xen Orchestra) ; **Hyper-V** n'a d'intérêt que si l'entreprise est déjà sous Windows Server, sinon on change surtout de verrou. Hyper-V, XCP-ng et vSphere restent toutefois proches (environ 3,5 à 3,6) et leur ordre dépend d'hypothèses de coût non chiffrées.
+Les trois solutions peuvent remplacer vSphere pour échapper aux licences Broadcom, mais pas de la même façon. **Proxmox VE est le choix recommandé** pour ce profil : meilleure note pondérée (**4,0/5**), simple et complet, fonctionne dès 2 à 3 nœuds, coût le plus bas sur 5 ans (environ 8 k€ contre 30 à 45 k€ pour vSphere) et éditeur européen. **XCP-ng** convient si l'on veut une console centrale proche de vCenter (Xen Orchestra) ; **Hyper-V** n'a d'intérêt que si l'entreprise est déjà sous Windows Server, sinon on change surtout de verrou. Hyper-V, XCP-ng et vSphere restent toutefois proches (environ 3,4 à 3,6) et leur ordre dépend du coût de migration (F2, désormais chiffré) et de la disponibilité des compétences (F3).
 
 À nuancer honnêtement : tout est mesuré en **virtualisation imbriquée** (on compare des fonctions, pas des performances brutes), vSphere n'est évalué qu'en **documentaire** (pas de licence), la migration est **longue** (Gartner : 2 à 4 ans selon la taille) et **le vrai coût est humain** (les compétences), pas seulement les licences.
 
@@ -68,6 +68,8 @@ Index complet et détaillé de la documentation : [docs/README.md](docs/README.m
 | [SR-IOV - critère réseau T6](docs/annexes/sr-iov-documentation.md) | Ce qu'est SR-IOV, pourquoi non testable en nested, déploiement par solution (DOC) | Équipe |
 | [Utilisation de l'IA](docs/annexes/utilisation-ia.md) | Déclaration de l'usage de l'IA (aide à la compréhension, la recherche et la rédaction ; aucun test ni mesure) | Équipe |
 | [Automatisation Ansible / Packer](docs/annexes/automatisation-ansible-packer.md) | Concept et intérêt pour une migration (bonus non réalisé, critère E4 en DOC) | Équipe |
+| [Sécurité et bonnes pratiques](docs/annexes/securite-bonnes-pratiques.md) | Mots de passe, gestion des secrets, cloisonnement réseau (ANSSI / CNIL) | Équipe |
+| [Pistes d'amélioration](docs/pistes-amelioration.md) | Ce qu'on améliorerait avec plus de temps ou de matériel | Équipe |
 
 Les guides, journaux et fiches de test des annexes renvoient désormais vers la **documentation officielle** de chaque éditeur (XCP-ng, Proxmox, Microsoft, VMware) pour vérification.
 

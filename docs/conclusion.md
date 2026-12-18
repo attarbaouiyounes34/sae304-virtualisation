@@ -34,14 +34,14 @@ Notes /5 pondérées par les critères du Profil A (détail et justification dan
 
 | Solution | Note pondérée /5 |
 |---|---|
-| **Proxmox VE** | **4,1** |
+| **Proxmox VE** | **4,0** |
 | Hyper-V | 3,6 |
 | vSphere (réf., 5 ND) | 3,6 |
-| XCP-ng | 3,5 |
+| XCP-ng | 3,4 |
 
 Voir le **radar par axe** : `docs/images/radar-solutions.svg`.
 
-> **Sensibilité (à dire dans le rapport).** L'**avance de Proxmox est robuste**. En revanche XCP-ng, Hyper-V et vSphere sont **très proches** et leur ordre dépend d'**hypothèses non sourcées** (F2 coût de migration, F3 coût de compétence) : Hyper-V passe devant XCP-ng surtout parce qu'on suppose les compétences Windows plus répandues. Si on neutralise F2 et F3, XCP-ng et Hyper-V reviennent au coude à coude. La note de vSphere porte sur une **base réduite** (critères mesurés en ND, car non testé) : elle **n'est pas comparable** aux autres.
+> **Sensibilité (à dire dans le rapport).** L'**avance de Proxmox est robuste**. En revanche XCP-ng, Hyper-V et vSphere sont **très proches** (3,4 à 3,6) et leur ordre dépend du poste **F2** (coût de migration, désormais chiffré dans le TCO) et du poste **F3** (disponibilité des compétences, encore une hypothèse) : Hyper-V passe devant XCP-ng surtout parce qu'on suppose les profils Windows plus répandus. La note de vSphere porte sur une **base réduite** (critères mesurés en ND, car non testé) : elle **n'est pas comparable** aux autres.
 
 ## La conclusion de chaque technicien
 
@@ -56,7 +56,9 @@ Oui, **les trois peuvent remplacer vSphere** pour échapper aux licences Broadco
 - **XCP-ng** : le plus proche de l'expérience VMware grâce à Xen Orchestra, si une console centrale de type vCenter est un critère fort.
 - **Hyper-V** : pertinent seulement si l'entreprise est déjà Windows Server, sinon on change surtout de verrou.
 
-Et honnêtement : **rester sur vSphere peut rester défendable** sur certains critères, la migration est **longue** (Gartner : 2 à 4 ans) et **le vrai coût est humain** (compétences), pas seulement les licences. Comme le montre notre veille, les entreprises sortent **charge de travail par charge de travail**, pas d'un coup.
+Et honnêtement : **rester sur vSphere peut rester défendable** sur certains critères, la migration est **longue** et **le vrai coût est humain** (compétences), pas seulement les licences. D'après Gartner, remplacer VMware prend **2 à 4 ans** (au moins 2 ans pour une entreprise moyenne, 18 à 48 mois pour une grande), car on démêle des années de dépendances (stockage, réseau, PRA, sauvegarde, automatisation), pas seulement des VM. Les entreprises sortent donc **charge de travail par charge de travail**, plateformes en parallèle, pas d'un bloc.
+
+Deux points techniques reviennent systématiquement dans les retours de migration : sur les VM Windows, les **pilotes VirtIO** doivent être installés **avant** la bascule, et la **solution de sauvegarde doit être requalifiée** pour le nouvel hyperviseur, la fenêtre de fonctionnement en parallèle (où la couverture de sauvegarde est la plus faible) étant la phase la plus risquée. *(Sources : Gartner via un article Medium ; guide de migration Veeam ; voir `docs/enquete/veille-web-sources.md`.)*
 
 ## Ce que nos tests ne permettent pas d'affirmer
 - Qu'une solution est « plus rapide » : tout est mesuré en **nested**.
