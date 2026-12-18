@@ -22,11 +22,13 @@ date: "2026"
 | Migration depuis vSphere | - | import OVF (essai synthétique) | import OVA + V2V (XO) | chaîne tierce, faible |
 | Souveraineté (UE) | non | oui (Autriche) | oui (France) | non |
 | Pérennité | mature, mais rachat Broadcom | stable, communauté large | éditeur plus petit | Microsoft |
-| **Note pondérée /5** | 3,4 (base réduite) | **4,3** | 3,7 | 3,6 |
+| **Note pondérée /5** | 3,6 (base réduite) | **4,1** | 3,5 | 3,6 |
+
+*Radar par axe : `docs/images/radar-solutions.svg`. **Sensibilité :** l'avance de Proxmox est robuste ; XCP-ng, Hyper-V et vSphere sont très proches et leur ordre dépend d'hypothèses non sourcées (coût de migration F2, de compétence F3). La note de vSphere porte sur une base réduite (non testé) et n'est pas comparable.*
 
 **Recommandation.** Démarrer la sortie de vSphere par **Proxmox VE**, charge de travail par charge de travail (comme le font les entreprises observées en veille). Garder **XCP-ng** comme option si une console unique de type vCenter est un critère fort. Réserver **Hyper-V** aux parcs déjà Windows Server. La bascule est longue (Gartner : 2 à 4 ans selon la taille) et le vrai coût est **humain** (compétences), pas seulement les licences.
 
-**À lire pour le détail :** comparatif et avis par solution dans `docs/conclusion.md` ; notes et justifications dans `docs/notation-justification.md` et `data/scores-solutions-detail.csv`.
+**À lire pour le détail :** comparatif et avis par solution dans `docs/conclusion.md` ; notes et justifications dans `docs/notation-justification.md` et `data/scores-solutions-detail.csv` ; radar `docs/images/radar-solutions.svg` ; coûts dans `docs/methodologie/tco-profil-A.md`.
 
 > **Précautions (honnêteté).** Tout est mesuré en **nested** (durées et débits gonflés, pas de vraie panne matérielle). **vSphere n'a pas été testé** (pas de licence) : ses critères mesurés sont ND, sa note pondérée porte sur une base réduite et **n'est pas comparable** aux trois autres. Les notes sont une **proposition à valider en relecture croisée**. Les coûts ponctuels (F2), le coût de compétence (F3) et le TCO restent **à chiffrer**.
 
