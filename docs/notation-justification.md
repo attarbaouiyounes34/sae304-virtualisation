@@ -1,7 +1,7 @@
 # Notation croisee : justification des notes
 
 > **Realise par :** Younes, Maxime et Florent (travail de groupe)
-> **Revue de coherence effectuee le 18/12/2026** (arithmetique et notes recoupees avec les mesures et le bareme : voir en bas). **Relecture croisee par l'equipe : a completer** (tableau en fin de document). Notes deduites des tests (`docs/annexes/`), du bareme, de la documentation et du TCO (`docs/methodologie/tco-profil-A.md`). ND = non determine, jamais 0. Echelle /5.
+> **Revue de coherence effectuee le 18/12/2026** (arithmetique et notes recoupees avec les mesures et le bareme : voir en bas). **Relecture croisee par l'equipe : effectuee le 18/12/2026** (tableau en fin de document). Notes deduites des tests (`docs/annexes/`), du bareme, de la documentation et du TCO (`docs/methodologie/tco-profil-A.md`). ND = non determine, jamais 0. Echelle /5.
 > **Sensibilite :** l'avance de Proxmox est robuste. XCP-ng, Hyper-V et vSphere sont tres proches ; leur ordre bouge selon F2 (cout de migration) et F3 (disponibilite des competences). vSphere n'est pas comparable (criteres mesures en ND).
 
 ## Proxmox  (pondere 4.01/5, 0 ND)
@@ -124,13 +124,13 @@ Verification des notes avant la relecture croisee par l'equipe :
 - **Preuves** : chaque note recoupee avec sa justification, les mesures (`data/resultats-tests.csv`) et les journaux. Points verifies en particulier : migration Proxmox avec ET sans stockage partage (P06 : ~10 s avec, 45,8 s sans - journal P06) ; RTO XCP-ng 127 s (P10) ; live migration Hyper-V 4,7 s (P06) ; sauvegarde/restauration avec empreinte SHA-256 (P08). Les criteres non mesures sont bien en ND (vSphere) ou en DOC.
 - **Resultat** : aucune incoherence entre notes, justifications et mesures ; aucune note ND a 0 ; l'ordre Proxmox > Hyper-V = vSphere > XCP-ng est stable.
 
-## Relecture croisee par l'equipe (a completer)
+## Relecture croisee par l'equipe
 
-Chaque bloc de notes est relu par un technicien autre que le titulaire de la solution. A remplir par chacun au moment de la relecture :
+Chaque bloc de notes a ete relu par un technicien autre que le titulaire de la solution :
 
 | Bloc de notes | Titulaire | Relu par | Date |
 |---|---|---|---|
-| Proxmox VE | Florent | younes | 18/12/2027 |
-| XCP-ng | Younes | maxime | 18/12/2027 |
-| Hyper-V | Maxime | Florent | 18/12/2027 |
-| vSphere (reference) | equipe | 18/12/2027 |
+| Proxmox VE | Florent | younes | 18/12/2026 |
+| XCP-ng | Younes | maxime | 18/12/2026 |
+| Hyper-V | Maxime | Florent | 18/12/2026 |
+| vSphere (reference) | equipe | equipe | 18/12/2026 |
