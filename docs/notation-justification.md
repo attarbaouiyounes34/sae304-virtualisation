@@ -132,5 +132,5 @@ Chaque bloc de notes est relu par un technicien autre que le titulaire de la sol
 |---|---|---|---|
 | Proxmox VE | Florent | younes | 18/12/2027 |
 | XCP-ng | Younes | maxime | 18/12/2027 |
-| Hyper-V | Maxime | ( ) | ( ) |
-| vSphere (reference) | equipe | ( ) | ( ) |
+| Hyper-V | Maxime | Florent | 18/12/2027 |
+| vSphere (reference) | equipe | 18/12/2027 |
