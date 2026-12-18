@@ -19,7 +19,7 @@ date,technicien,solution,contexte,test_id,mesure,valeur,unite,essai,preuve,comme
 2026-12-14,Florent,proxmox,nested,P08,duree_restauration,9.0,s,1,docs/images/proxmox-nested/P08-02-tache-restauration.png,sha256 identiques
 2026-12-14,Florent,proxmox,nested,P08,duree_restauration,7.7,s,2,docs/images/proxmox-nested/P08-02-tache-restauration.png,sha256 identiques
 2026-12-14,Florent,proxmox,nested,P08,duree_restauration,9.7,s,3,docs/images/proxmox-nested/P08-02-tache-restauration.png,sha256 identiques
-2026-12-14,Florent,proxmox,nested,P08,vm_w,ND,,,,pas d'ISO Windows Server le 14/12 ; prévue le 15/12
+2026-12-14,Florent,proxmox,nested,P08,vm_w,ND,,,,VM Windows non creee (manque ISO/place) ; limite assumee
 2026-12-14,Florent,proxmox,nested,P10,rto,153.9,s,1,docs/images/proxmox-nested/P10-02-ping-coupure.png,qm stop 201 ; coupure max du ping ; aucune intervention
 2026-12-14,Florent,proxmox,nested,P10,rto,184.2,s,2,docs/images/proxmox-nested/P10-02-ping-coupure.png,qm stop 202 (maître CRM) ; arrêt -> 1re réponse ; aucune intervention
 2026-12-14,Florent,proxmox,nested,P10,rto,192.5,s,3,docs/images/proxmox-nested/P10-02-ping-coupure.png,qm stop 201 (maître CRM) ; arrêt -> 1re réponse ; aucune intervention
@@ -31,7 +31,6 @@ date,technicien,solution,contexte,test_id,mesure,valeur,unite,essai,preuve,comme
 2026-12-14,Florent,proxmox,nested,P02,tache_c_changement_vlan,0.9,s,1,docs/images/proxmox-nested/P02-04-grille-chrono.png,ligne de commande ; 0 erreur
 2026-12-14,Florent,proxmox,nested,P02,tache_d_redemarrage,0.8,s,1,docs/images/proxmox-nested/P02-04-grille-chrono.png,ligne de commande ; 0 erreur
 2026-12-14,Florent,proxmox,nested,P02,tache_e_clone_complet,4.2,s,1,docs/images/proxmox-nested/P02-04-grille-chrono.png,ligne de commande ; 0 erreur
-2026-12-14,Florent,proxmox,nested,P12,import_vsphere,ND,,,,pas d'export VMware le 14/12 ; test repris par Younes
 2026-12-14,Maxime,hyperv,nested,P04,detection_panne_noeud,45,s,1,docs/images/hyperv/30-hyperv-cluster-HVCLU.png,Test-Cluster 2 noeuds ; qm stop -> Down
 2026-12-14,Maxime,hyperv,nested,P05,ecriture_s2d_proprietaire,90,Mo/s,1,docs/annexes/hyperv-journal-tests.md,S2D Vol1 miroir ReFS (noeud proprietaire)
 2026-12-14,Maxime,hyperv,nested,P05,ecriture_s2d_non_proprietaire,64,Mo/s,1,docs/annexes/hyperv-journal-tests.md,acces par le reseau (SMB)
@@ -78,3 +77,36 @@ date,technicien,solution,contexte,test_id,mesure,valeur,unite,essai,preuve,comme
 2026-12-17,Younes,xcpng,nested,P12,installation_xo_build,393,s,1,docs/images/xcpng/P12-A2-incident-heap-v8-build.png,36/37 taches ; build v6 echec (limite V8) ; v5 OK
 2026-12-17,Younes,xcpng,nested,P12,duree_import_ova,1390,s,1,docs/images/xcpng/P12-07-import-fin-tasks.png,OVA Ubuntu 22.04 de 653 Mio vers SR NFS-commun ; pas un export vSphere
 2026-12-17,Younes,xcpng,nested,P12,demarrage_vm_importee,login 23:34:23,-,1,docs/images/xcpng/P12-10-login-atteint.png,duree non chronometree (heure du Start non relevee)
+2026-12-18,Maxime,hyperv,nested,P02,tache_a_creer_vm,18.5,s,1,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,PowerShell ; copie du modele non en cache
+2026-12-18,Maxime,hyperv,nested,P02,tache_a_creer_vm,10.8,s,2,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,PowerShell ; 0 erreur
+2026-12-18,Maxime,hyperv,nested,P02,tache_a_creer_vm,10.8,s,3,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,PowerShell ; 0 erreur
+2026-12-18,Maxime,hyperv,nested,P02,tache_b_ajout_disque_10go,3.6,s,1,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,New-VHD + Add-VMHardDiskDrive
+2026-12-18,Maxime,hyperv,nested,P02,tache_b_ajout_disque_10go,3.6,s,2,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,New-VHD + Add-VMHardDiskDrive
+2026-12-18,Maxime,hyperv,nested,P02,tache_b_ajout_disque_10go,3.6,s,3,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,New-VHD + Add-VMHardDiskDrive
+2026-12-18,Maxime,hyperv,nested,P02,tache_c_changement_vlan,1.5,s,1,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,Set-VMNetworkAdapterVlan a chaud
+2026-12-18,Maxime,hyperv,nested,P02,tache_c_changement_vlan,1.5,s,2,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,Set-VMNetworkAdapterVlan a chaud
+2026-12-18,Maxime,hyperv,nested,P02,tache_c_changement_vlan,1.5,s,3,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,Set-VMNetworkAdapterVlan a chaud
+2026-12-18,Maxime,hyperv,nested,P02,tache_d_redemarrage,1.1,s,1,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,Restart-VM -Force
+2026-12-18,Maxime,hyperv,nested,P02,tache_d_redemarrage,1.1,s,2,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,Restart-VM -Force
+2026-12-18,Maxime,hyperv,nested,P02,tache_d_redemarrage,1.1,s,3,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,Restart-VM -Force
+2026-12-18,Maxime,hyperv,nested,P02,tache_e_clone_complet,9.8,s,1,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,Stop + Export + Import -Copy -GenerateNewId
+2026-12-18,Maxime,hyperv,nested,P02,tache_e_clone_complet,9.6,s,2,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,clone a froid
+2026-12-18,Maxime,hyperv,nested,P02,tache_e_clone_complet,9.8,s,3,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,clone a froid
+2026-12-18,Maxime,hyperv,nested,P02,vm_w,ND,,,,VM Windows non creee (place CSV insuffisante, 18/12)
+2026-12-18,Maxime,hyperv,nested,P03,perte_meme_vlan,0,%,1,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,vSwitch prive (pas de trunk physique) ; 0.63-1.37 ms
+2026-12-18,Maxime,hyperv,nested,P03,perte_vlan_different,100,%,1,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,isolation OK sur vSwitch prive (VLAN 40 vs 50)
+2026-12-18,Maxime,hyperv,nested,P03,duree_configuration_vlan,2.0,s,1,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,PowerShell ; 1.3 a 2.0 s ; 1 essai
+2026-12-18,Maxime,hyperv,nested,P08,duree_sauvegarde,67.6,s,1,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,Export-VM a chaud VM-L (natif)
+2026-12-18,Maxime,hyperv,nested,P08,duree_sauvegarde,79.5,s,2,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,Export-VM a chaud
+2026-12-18,Maxime,hyperv,nested,P08,duree_sauvegarde,60.8,s,3,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,Export-VM a chaud
+2026-12-18,Maxime,hyperv,nested,P08,taille_sauvegarde,1695,Mo,1,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,sans compression
+2026-12-18,Maxime,hyperv,nested,P08,taille_sauvegarde,1599,Mo,2,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,sans compression
+2026-12-18,Maxime,hyperv,nested,P08,taille_sauvegarde,1641,Mo,3,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,sans compression
+2026-12-18,Maxime,hyperv,nested,P08,duree_restauration,22.7,s,1,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,Import sur HyperV-2 ; empreintes identiques
+2026-12-18,Maxime,hyperv,nested,P08,duree_restauration,9.1,s,2,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,empreintes identiques
+2026-12-18,Maxime,hyperv,nested,P08,duree_restauration,10.4,s,3,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,empreintes identiques
+2026-12-18,Maxime,hyperv,nested,P08,vm_w,ND,,,,VM Windows non creee (voir P02)
+2026-12-18,Maxime,hyperv,nested,P08,chiffrement,ND,,,,export natif non chiffre ; WSB/Veeam a verifier (DOC)
+2026-12-18,Maxime,hyperv,nested,P12,conversion_vmdk_vhdx,3.8,s,1,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,qemu-img ; essai synthetique
+2026-12-18,Maxime,hyperv,nested,P12,total_import_synthetique,120,s,1,docs/annexes/hyperv-tests-P02-P03-P08-P12.md,environ 2 min (hors creation du VMDK)
+2026-12-18,Maxime,hyperv,nested,P12,import_vsphere,ND,,,,essai synthetique ; pas un export vSphere ; T7 et F2 restent ND

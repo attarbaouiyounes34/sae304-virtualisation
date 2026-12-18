@@ -52,7 +52,7 @@ Le lecteur visé est un décideur technique (N+1, CTO). Ce document est un **rap
 
 **Objectifs.** Cadrer un contexte d'entreprise réaliste et en déduire des critères pondérés ; monter un banc de test commun et passer le même protocole sur les trois solutions ; noter de façon croisée pour limiter le biais ; chiffrer le coût d'une sortie de vSphere.
 
-**Plan.** La partie 2 pose le contexte et les hypothèses, la partie 3 la méthode, la partie 4 le banc de test. Les parties 5 à 8 traitent chaque solution, la 9 la notation croisée, la 10 le volet économique, la 11 la sécurité, la 12 l'enquête. Les parties 13 à 16 portent la valeur ajoutée, les limites et la conclusion.
+**Plan.** La partie 3 pose le contexte et les hypothèses, la partie 4 la méthode, la partie 5 le banc de test. Les parties 6 à 9 traitent chaque solution (vSphere en référence), la 10 la notation croisée, la 11 le volet économique, la 12 la sécurité, la 13 l'enquête. Les parties 14 à 16 portent la valeur ajoutée, les limites et la conclusion.
 
 # Synthèse exécutive
 
@@ -100,7 +100,7 @@ Les quatre solutions ont été notées sur **23 critères** pondérés selon le 
 | vSphere (réf.) | 3,6 | Base réduite (non testé), non comparable |
 | XCP-ng | 3,4 | Proche de vCenter via Xen Orchestra, prise en main |
 
-L'avance de Proxmox est robuste. XCP-ng, Hyper-V et vSphere sont très proches (3,4 à 3,6) et leur ordre dépend du coût de migration et de la disponibilité des compétences. Le détail par critère (carte de chaleur et radar) est en partie 9.
+L'avance de Proxmox est robuste. XCP-ng, Hyper-V et vSphere sont très proches (3,4 à 3,6) et leur ordre dépend du coût de migration et de la disponibilité des compétences. Le détail par critère (carte de chaleur et radar) est en partie 10.
 
 ## Réponse et recommandation
 
@@ -135,7 +135,7 @@ La règle « arrêt = arrêt de l'usine » justifie le **poids fort** sur la hau
 
 ## L'enjeu VMware / Broadcom
 
-Le passage de la licence perpétuelle à l'abonnement par cœur augmente la facture et la rend difficile à prévoir à long terme. Combiné à la fin de contrat de la baie SAN, c'est le bon moment pour réévaluer l'hyperviseur. Les chiffres sont en partie 10.
+Le passage de la licence perpétuelle à l'abonnement par cœur augmente la facture et la rend difficile à prévoir à long terme. Combiné à la fin de contrat de la baie SAN, c'est le bon moment pour réévaluer l'hyperviseur. Les chiffres sont en partie 11.
 
 ## Pourquoi ces trois solutions
 
@@ -194,7 +194,7 @@ Chaque technicien installe ensuite **deux hôtes nested** de sa solution sur son
 
 Proxmox a été confié à Florent, comme candidat généraliste open source. *(Journal de tests et mesures : [`proxmox-nested-journal-tests.md`](https://github.com/attarbaouiyounes34/sae304-virtualisation/blob/main/docs/annexes/proxmox-nested-journal-tests.md).)*
 
-**Apports.** Installation rapide (critère E1 : 4/5), interface web claire, cluster à deux nœuds avec QDevice, **réplication ZFS dès 2 nœuds**, sauvegarde intégrée (Proxmox Backup Server) avec déduplication, Ceph en option. Toutes les fonctions du protocole ont été réalisées.
+**Apports.** Installation rapide (critère E1 : 4/5), interface web claire, cluster à deux nœuds avec QDevice, **réplication ZFS dès 2 nœuds**, sauvegarde intégrée (Proxmox Backup Server) avec déduplication, Ceph en option. Presque toutes les fonctions du protocole ont été réalisées (réserves : la VM Windows de test n'a pas été intégrée partout, et P12 est un import d'OVA, pas un export vSphere réel ; voir Limites).
 
 **Résultats.** Cluster monté et quorum compris (P04) ; migration à chaud fonctionnelle (P06) ; sauvegarde puis restauration complète avec empreinte `sha256` vérifiée (P08) ; bascule HA après coupure brutale d'un hôte (P10). Un **incident réel** a été rencontré et documenté : le PBS s'est retrouvé plein faute de rétention adaptée. La sauvegarde doit donc être pilotée, pas configurée puis oubliée.
 
@@ -206,7 +206,7 @@ Proxmox a été confié à Florent, comme candidat généraliste open source. *(
 
 XCP-ng a été confié à Younes, pour sa proximité avec l'expérience VMware (Xen Orchestra, proche de vCenter) et son éditeur français (Vates). *(Journal : [`xcpng-journal-tests.md`](https://github.com/attarbaouiyounes34/sae304-virtualisation/blob/main/docs/annexes/xcpng-journal-tests.md) ; import vSphere : [`xcpng-p12-import-vsphere.md`](https://github.com/attarbaouiyounes34/sae304-virtualisation/blob/main/docs/annexes/xcpng-p12-import-vsphere.md).)*
 
-**Apports.** Toutes les fonctions du protocole réalisées en nested ; la CLI `xe` couvre tout ; **Xen Orchestra** joue le rôle d'une console centrale (gestion multi-hôtes, sauvegardes planifiées, V2V). L'import d'une VM VMware (OVA) a été réalisé via Xen Orchestra (P12).
+**Apports.** Presque toutes les fonctions du protocole réalisées en nested ; la CLI `xe` couvre tout ; **Xen Orchestra** joue le rôle d'une console centrale (gestion multi-hôtes, sauvegardes planifiées, V2V). L'import (P12) a été réalisé via Xen Orchestra à partir d'une **OVA Ubuntu publique** (Canonical), pour éprouver la chaîne d'import ; ce n'est **pas un export de notre vSphere**.
 
 **Défauts et limites.** Le confort (import, V2V, sauvegardes planifiées) passe par **Xen Orchestra**, qui est un poste de coût ou demande une compilation depuis les sources ; **XOSTOR** (équivalent vSAN) exige 3 hôtes ; les outils invités Windows se sont montrés capricieux.
 
@@ -240,7 +240,7 @@ La notation croisée agrège tests, documentation et veille sur les 23 critères
 
 Proxmox domine sur le coût récurrent (F1), l'ouverture (G1) et le stockage (T3). Hyper-V remonte sur la sécurité des comptes (S2), la supervision (E3) et le coût de compétence (F3) si l'équipe est déjà Windows. XCP-ng est solide mais pénalisé par la prise en main (E2) et le fait que le confort passe par Xen Orchestra.
 
-**Sensibilité.** L'avance de Proxmox est robuste. L'ordre entre les trois autres dépend du poste **F2** (coût de migration, chiffré en partie 10) et du poste **F3** (compétences, encore une hypothèse) : Hyper-V passe devant XCP-ng surtout parce qu'on suppose les profils Windows plus répandus. La note de vSphere porte sur une base réduite et n'est pas comparable.
+**Sensibilité.** L'avance de Proxmox est robuste. L'ordre entre les trois autres dépend du poste **F2** (coût de migration, chiffré en partie 11) et du poste **F3** (compétences, encore une hypothèse) : Hyper-V passe devant XCP-ng surtout parce qu'on suppose les profils Windows plus répandus. La note de vSphere porte sur une base réduite et n'est pas comparable.
 
 # Volet économique
 
@@ -292,7 +292,7 @@ Deux points techniques reviennent partout : sur les VM Windows, les **pilotes Vi
 
 Plusieurs sujets ont été traités au-delà du protocole de base, en distinguant ce qui a été **réalisé** de ce qui est **documenté**.
 
-- **Import depuis vSphere (P12)** réalisé sur XCP-ng (OVA via Xen Orchestra) et étudié sur Proxmox : c'est la brique qui alimente le chiffrage de la migration.
+- **Import (P12)** : sur XCP-ng, import d'une **OVA Ubuntu publique** (Canonical) via Xen Orchestra ; sur Proxmox et Hyper-V, un OVF/VMDK synthétique. Faute de licence, **aucun export vSphere réel** n'a été importé : la chaîne d'import est éprouvée, mais les critères T7 (migration depuis vSphere) et F2 restent partiellement ND. C'est néanmoins la brique qui éclaire le chiffrage de la migration.
 - **Identifiants de VM en double** (UUID, MAC, machine-id) : risques après clone/import et corrections, après un cas réel sur le banc. *([`identifiants-vm-doublons.md`](https://github.com/attarbaouiyounes34/sae304-virtualisation/blob/main/docs/annexes/identifiants-vm-doublons.md).)*
 - **SR-IOV (critère réseau T6)** : documenté (ce que c'est, pourquoi non testable en nested, déploiement par solution). Preuve **DOC**. *([`sr-iov-documentation.md`](https://github.com/attarbaouiyounes34/sae304-virtualisation/blob/main/docs/annexes/sr-iov-documentation.md).)*
 - **Automatisation Ansible / Packer** : concept et intérêt pour industrialiser une migration. **Bonus non réalisé** faute de temps, critère E4 en DOC. *([`automatisation-ansible-packer.md`](https://github.com/attarbaouiyounes34/sae304-virtualisation/blob/main/docs/annexes/automatisation-ansible-packer.md).)*
@@ -306,7 +306,7 @@ Ce que l'étude **ne permet pas** d'affirmer, pour un usage correct des conclusi
 - **Pas de classement de performance** : tout est mesuré en nested, durées et débits gonflés.
 - **vSphere non testé** : évalué en documentaire, note sur base réduite, non comparable.
 - **F2 et F3 restent des estimations** : migration extrapolée du test P12 à 40 VM ; coût de compétence hypothétique.
-- **Notation à valider** : proposition relue en croisé, à confirmer par l'équipe et l'enseignant.
+- **Notation** : relue en croisé par l'équipe le 18/12 (voir `notation-justification.md`), à confirmer par l'enseignant.
 - **Panne HA simulée** : arrêt forcé de la VM-hôte, pas de vraie panne matérielle ni de fencing.
 
 Ce cadrage fait partie du résultat : une conclusion bornée est plus utile qu'un classement trop précis pour ce qu'il mesure.
@@ -323,7 +323,7 @@ Rester sur vSphere reste défendable sur certains critères : la migration est l
 
 ## Et après
 
-- **Valider la notation** en relecture croisée complète.
+- **Faire valider la notation** par l'enseignant (la relecture croisée interne a été faite le 18/12).
 - **Sortir du nested** pour mesurer de vraies performances (P18) et faire une vraie migration V2V depuis vSphere.
 - **Industrialiser** avec Ansible et Packer, durcir (CIS, MFA), élargir l'enquête. *([`pistes-amelioration.md`](https://github.com/attarbaouiyounes34/sae304-virtualisation/blob/main/docs/pistes-amelioration.md).)*
 
