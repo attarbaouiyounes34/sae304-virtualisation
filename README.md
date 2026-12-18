@@ -1,5 +1,10 @@
 # SAÉ 3.04 - Des alternatives à VMware vSphere
 
+![SAÉ](https://img.shields.io/badge/SA%C3%89-3.04-1f6feb)
+![BUT R&T](https://img.shields.io/badge/BUT-R%26T%20·%20IUT%20B%C3%A9ziers-555)
+![Hyperviseurs](https://img.shields.io/badge/compar%C3%A9s-Proxmox%20·%20XCP--ng%20·%20Hyper--V-2e7d32)
+![Recommandation](https://img.shields.io/badge/recommandation-Proxmox%20VE%204%2C0%2F5-2e7d32)
+
 > **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
 
 Depuis le rachat de VMware par Broadcom, les licences vSphere coûtent beaucoup plus cher. Ce projet teste en conditions réelles trois autres solutions de virtualisation - **Proxmox VE**, **XCP-ng** et **Hyper-V** - pour déterminer laquelle pourrait remplacer vSphere dans une salle comme la nôtre, et à quel coût.
@@ -22,9 +27,19 @@ Pour le détail :
 
 - Synthèse pour le CTO : [docs/rapport.md](docs/rapport.md)
 - Comparatif, avis par solution et réponse à la problématique : [docs/conclusion.md](docs/conclusion.md)
-- Notation croisée : [data/scores-solutions-detail.csv](data/scores-solutions-detail.csv) · justifications [docs/notation-justification.md](docs/notation-justification.md) · [radar par axe](docs/images/radar-solutions.svg)
+- Notation croisée : [data/scores-solutions-detail.csv](data/scores-solutions-detail.csv) · justifications [docs/notation-justification.md](docs/notation-justification.md)
 - Coûts (TCO Profil A, sources datées) : [docs/methodologie/tco-profil-A.md](docs/methodologie/tco-profil-A.md)
 - Bilan du temps de travail : [data/bilan-temps.md](data/bilan-temps.md)
+
+### Notation croisée et radar (vue d'ensemble)
+
+Note pondérée /5 : **Proxmox 4,0 · vSphere 3,6 (base réduite, non testé) · Hyper-V 3,6 · XCP-ng 3,4**.
+
+![Notation croisée par critère, Profil A](docs/images/heatmap-notation.png)
+
+![Radar des solutions par axe](docs/images/radar-solutions.png)
+
+Fichiers sources : notes et justifications dans [docs/notation-justification.md](docs/notation-justification.md) et [data/scores-solutions-detail.csv](data/scores-solutions-detail.csv) ; images vectorielles dans `docs/images/` (`.svg`).
 
 ## Organisation du dépôt et du travail
 

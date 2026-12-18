@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 782 724" font-family="Arial,Helvetica,sans-serif" font-size="13">
+<rect width="782" height="724" fill="white"/>
+<text x="20" y="28" font-size="17" font-weight="bold">Notation croisee par critere (/5) - Profil A</text>
+<text x="20" y="55" fill="#555">Note :</text>
+<rect x="72" y="44" width="14" height="14" rx="2" fill="#F09595"/><text x="90" y="55" fill="#555">1</text>
+<rect x="112" y="44" width="14" height="14" rx="2" fill="#F0997B"/><text x="130" y="55" fill="#555">2</text>
+<rect x="152" y="44" width="14" height="14" rx="2" fill="#FAC775"/><text x="170" y="55" fill="#555">3</text>
+<rect x="192" y="44" width="14" height="14" rx="2" fill="#C0DD97"/><text x="210" y="55" fill="#555">4</text>
+<rect x="232" y="44" width="14" height="14" rx="2" fill="#97C459"/><text x="250" y="55" fill="#555">5</text>
+<rect x="272" y="44" width="14" height="14" rx="2" fill="#D1D1D1"/><text x="290" y="55" fill="#555">ND</text>
+<text x="20" y="78" font-weight="bold">Critere</text><text x="234" y="78" font-weight="bold">Poids</text>
+<text x="349.0" y="66" text-anchor="middle" font-weight="bold">Proxmox</text>
+<text x="349.0" y="84" text-anchor="middle" font-size="15" font-weight="bold">4,0</text>
+<text x="467.0" y="66" text-anchor="middle" font-weight="bold">XCP-ng</text>
+<text x="467.0" y="84" text-anchor="middle" font-size="15" font-weight="bold">3,4</text>
+<text x="585.0" y="66" text-anchor="middle" font-weight="bold">Hyper-V</text>
+<text x="585.0" y="84" text-anchor="middle" font-size="15" font-weight="bold">3,6</text>
+<text x="703.0" y="66" text-anchor="middle" font-weight="bold">vSphere</text>
+<text x="703.0" y="84" text-anchor="middle" font-size="15" font-weight="bold">3,6</text>
+<text x="20" y="113">T1 HA</text><text x="244" y="113" text-anchor="middle" fill="#888">8</text>
+<rect x="290" y="98" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="347.0" y="113" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="408" y="98" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="465.0" y="113" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="526" y="98" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="583.0" y="113" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="644" y="98" width="114" height="22" rx="3" fill="#D1D1D1"/>
+<text x="701.0" y="113" text-anchor="middle" font-weight="bold" fill="#2C2C2C">ND</text>
+<text x="20" y="139">T2 Migration a chaud</text><text x="244" y="139" text-anchor="middle" fill="#888">4</text>
+<rect x="290" y="124" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="347.0" y="139" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<rect x="408" y="124" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="465.0" y="139" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<rect x="526" y="124" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="583.0" y="139" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="644" y="124" width="114" height="22" rx="3" fill="#D1D1D1"/>
+<text x="701.0" y="139" text-anchor="middle" font-weight="bold" fill="#2C2C2C">ND</text>
+<text x="20" y="165">T3 Stockage</text><text x="244" y="165" text-anchor="middle" fill="#888">8</text>
+<rect x="290" y="150" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="347.0" y="165" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<rect x="408" y="150" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="465.0" y="165" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="526" y="150" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="583.0" y="165" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="644" y="150" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="701.0" y="165" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<text x="20" y="191">T4 Replication/PRA</text><text x="244" y="191" text-anchor="middle" fill="#888">5</text>
+<rect x="290" y="176" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="347.0" y="191" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="408" y="176" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="465.0" y="191" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="526" y="176" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="583.0" y="191" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="644" y="176" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="701.0" y="191" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<text x="20" y="217">T5 Snapshots/sauvegarde</text><text x="244" y="217" text-anchor="middle" fill="#888">6</text>
+<rect x="290" y="202" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="347.0" y="217" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<rect x="408" y="202" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="465.0" y="217" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="526" y="202" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="583.0" y="217" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="644" y="202" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="701.0" y="217" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<text x="20" y="243">T6 Reseau</text><text x="244" y="243" text-anchor="middle" fill="#888">2</text>
+<rect x="290" y="228" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="347.0" y="243" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="408" y="228" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="465.0" y="243" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="526" y="228" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="583.0" y="243" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="644" y="228" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="701.0" y="243" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<text x="20" y="269">T7 Migration vSphere</text><text x="244" y="269" text-anchor="middle" fill="#888">5</text>
+<rect x="290" y="254" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="347.0" y="269" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="408" y="254" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="465.0" y="269" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="526" y="254" width="114" height="22" rx="3" fill="#F0997B"/>
+<text x="583.0" y="269" text-anchor="middle" font-weight="bold" fill="#4A1B0C">2</text>
+<rect x="644" y="254" width="114" height="22" rx="3" fill="#D1D1D1"/>
+<text x="701.0" y="269" text-anchor="middle" font-weight="bold" fill="#2C2C2C">ND</text>
+<text x="20" y="295">S1 Chiffrement</text><text x="244" y="295" text-anchor="middle" fill="#888">3</text>
+<rect x="290" y="280" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="347.0" y="295" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="408" y="280" width="114" height="22" rx="3" fill="#F0997B"/>
+<text x="465.0" y="295" text-anchor="middle" font-weight="bold" fill="#4A1B0C">2</text>
+<rect x="526" y="280" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="583.0" y="295" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="644" y="280" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="701.0" y="295" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<text x="20" y="321">S2 Comptes/2FA/logs</text><text x="244" y="321" text-anchor="middle" fill="#888">4</text>
+<rect x="290" y="306" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="347.0" y="321" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="408" y="306" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="465.0" y="321" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="526" y="306" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="583.0" y="321" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<rect x="644" y="306" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="701.0" y="321" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<text x="20" y="347">S3 Isolation</text><text x="244" y="347" text-anchor="middle" fill="#888">3</text>
+<rect x="290" y="332" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="347.0" y="347" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="408" y="332" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="465.0" y="347" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="526" y="332" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="583.0" y="347" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="644" y="332" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="701.0" y="347" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<text x="20" y="373">S4 Souverainete</text><text x="244" y="373" text-anchor="middle" fill="#888">2</text>
+<rect x="290" y="358" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="347.0" y="373" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<rect x="408" y="358" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="465.0" y="373" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<rect x="526" y="358" width="114" height="22" rx="3" fill="#F09595"/>
+<text x="583.0" y="373" text-anchor="middle" font-weight="bold" fill="#501313">1</text>
+<rect x="644" y="358" width="114" height="22" rx="3" fill="#F09595"/>
+<text x="701.0" y="373" text-anchor="middle" font-weight="bold" fill="#501313">1</text>
+<text x="20" y="399">E1 Installation</text><text x="244" y="399" text-anchor="middle" fill="#888">3</text>
+<rect x="290" y="384" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="347.0" y="399" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="408" y="384" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="465.0" y="399" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="526" y="384" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="583.0" y="399" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="644" y="384" width="114" height="22" rx="3" fill="#D1D1D1"/>
+<text x="701.0" y="399" text-anchor="middle" font-weight="bold" fill="#2C2C2C">ND</text>
+<text x="20" y="425">E2 Prise en main</text><text x="244" y="425" text-anchor="middle" fill="#888">6</text>
+<rect x="290" y="410" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="347.0" y="425" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="408" y="410" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="465.0" y="425" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="526" y="410" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="583.0" y="425" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="644" y="410" width="114" height="22" rx="3" fill="#D1D1D1"/>
+<text x="701.0" y="425" text-anchor="middle" font-weight="bold" fill="#2C2C2C">ND</text>
+<text x="20" y="451">E3 Supervision</text><text x="244" y="451" text-anchor="middle" fill="#888">3</text>
+<rect x="290" y="436" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="347.0" y="451" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="408" y="436" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="465.0" y="451" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="526" y="436" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="583.0" y="451" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="644" y="436" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="701.0" y="451" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<text x="20" y="477">E4 API/automatisation</text><text x="244" y="477" text-anchor="middle" fill="#888">3</text>
+<rect x="290" y="462" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="347.0" y="477" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<rect x="408" y="462" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="465.0" y="477" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="526" y="462" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="583.0" y="477" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="644" y="462" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="701.0" y="477" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<text x="20" y="503">E5 Mises a jour</text><text x="244" y="503" text-anchor="middle" fill="#888">3</text>
+<rect x="290" y="488" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="347.0" y="503" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="408" y="488" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="465.0" y="503" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="526" y="488" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="583.0" y="503" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="644" y="488" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="701.0" y="503" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<text x="20" y="529">F1 Cout recurrent</text><text x="244" y="529" text-anchor="middle" fill="#888">9</text>
+<rect x="290" y="514" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="347.0" y="529" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="408" y="514" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="465.0" y="529" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="526" y="514" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="583.0" y="529" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="644" y="514" width="114" height="22" rx="3" fill="#F09595"/>
+<text x="701.0" y="529" text-anchor="middle" font-weight="bold" fill="#501313">1</text>
+<text x="20" y="555">F2 Couts ponctuels</text><text x="244" y="555" text-anchor="middle" fill="#888">5</text>
+<rect x="290" y="540" width="114" height="22" rx="3" fill="#F09595"/>
+<text x="347.0" y="555" text-anchor="middle" font-weight="bold" fill="#501313">1</text>
+<rect x="408" y="540" width="114" height="22" rx="3" fill="#F09595"/>
+<text x="465.0" y="555" text-anchor="middle" font-weight="bold" fill="#501313">1</text>
+<rect x="526" y="540" width="114" height="22" rx="3" fill="#F0997B"/>
+<text x="583.0" y="555" text-anchor="middle" font-weight="bold" fill="#4A1B0C">2</text>
+<rect x="644" y="540" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="701.0" y="555" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<text x="20" y="581">F3 Cout de competence</text><text x="244" y="581" text-anchor="middle" fill="#888">4</text>
+<rect x="290" y="566" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="347.0" y="581" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="408" y="566" width="114" height="22" rx="3" fill="#F0997B"/>
+<text x="465.0" y="581" text-anchor="middle" font-weight="bold" fill="#4A1B0C">2</text>
+<rect x="526" y="566" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="583.0" y="581" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<rect x="644" y="566" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="701.0" y="581" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<text x="20" y="607">G1 Ouverture</text><text x="244" y="607" text-anchor="middle" fill="#888">5</text>
+<rect x="290" y="592" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="347.0" y="607" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<rect x="408" y="592" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="465.0" y="607" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="526" y="592" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="583.0" y="607" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="644" y="592" width="114" height="22" rx="3" fill="#F0997B"/>
+<text x="701.0" y="607" text-anchor="middle" font-weight="bold" fill="#4A1B0C">2</text>
+<text x="20" y="633">G2 Perennite</text><text x="244" y="633" text-anchor="middle" fill="#888">4</text>
+<rect x="290" y="618" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="347.0" y="633" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="408" y="618" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="465.0" y="633" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="526" y="618" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="583.0" y="633" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<rect x="644" y="618" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="701.0" y="633" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<text x="20" y="659">G3 Ecosysteme/support</text><text x="244" y="659" text-anchor="middle" fill="#888">3</text>
+<rect x="290" y="644" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="347.0" y="659" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="408" y="644" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="465.0" y="659" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="526" y="644" width="114" height="22" rx="3" fill="#97C459"/>
+<text x="583.0" y="659" text-anchor="middle" font-weight="bold" fill="#173404">5</text>
+<rect x="644" y="644" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="701.0" y="659" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<text x="20" y="685">G4 Previsibilite tarifaire</text><text x="244" y="685" text-anchor="middle" fill="#888">2</text>
+<rect x="290" y="670" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="347.0" y="685" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="408" y="670" width="114" height="22" rx="3" fill="#C0DD97"/>
+<text x="465.0" y="685" text-anchor="middle" font-weight="bold" fill="#173404">4</text>
+<rect x="526" y="670" width="114" height="22" rx="3" fill="#FAC775"/>
+<text x="583.0" y="685" text-anchor="middle" font-weight="bold" fill="#412402">3</text>
+<rect x="644" y="670" width="114" height="22" rx="3" fill="#F09595"/>
+<text x="701.0" y="685" text-anchor="middle" font-weight="bold" fill="#501313">1</text>
+</svg>

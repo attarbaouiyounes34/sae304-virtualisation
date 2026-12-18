@@ -39,7 +39,9 @@ Notes /5 pondérées par les critères du Profil A (détail et justification dan
 | vSphere (réf., 5 ND) | 3,6 |
 | XCP-ng | 3,4 |
 
-Voir le **radar par axe** : `docs/images/radar-solutions.svg`.
+![Notation croisée par critère, Profil A](images/heatmap-notation.png)
+
+![Radar des solutions par axe](images/radar-solutions.png)
 
 > **Sensibilité (à dire dans le rapport).** L'**avance de Proxmox est robuste**. En revanche XCP-ng, Hyper-V et vSphere sont **très proches** (3,4 à 3,6) et leur ordre dépend du poste **F2** (coût de migration, désormais chiffré dans le TCO) et du poste **F3** (disponibilité des compétences, encore une hypothèse) : Hyper-V passe devant XCP-ng surtout parce qu'on suppose les profils Windows plus répandus. La note de vSphere porte sur une **base réduite** (critères mesurés en ND, car non testé) : elle **n'est pas comparable** aux autres.
 
