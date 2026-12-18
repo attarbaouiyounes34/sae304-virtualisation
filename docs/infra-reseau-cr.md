@@ -528,7 +528,7 @@ Pourquoi le port 5985 et pas le ping ou le SSH : Windows bloque le ping par déf
 
 ### 4.14 Tests P03, P08 et P12 (16 décembre 2026)
 
-Fiche détaillée avec toutes les sorties : [docs/annexes/proxmox-tests-P03-P08-P12.md](docs/annexes/proxmox-tests-P03-P08-P12.md). Machines de test 390 à 395 créées puis supprimées (aucune trace dans le cluster). Résumé :
+Fiche détaillée avec toutes les sorties : [docs/annexes/proxmox-tests-P03-P08-P12.md](annexes/proxmox-tests-P03-P08-P12.md). Machines de test 390 à 395 créées puis supprimées (aucune trace dans le cluster). Résumé :
 
 - **P03 (VLAN, trunk, isolation)** : trunk prouvé (`tcpdump -nn -e -i bond0 'vlan 20 and icmp'` montre des trames 802.1Q VLAN 20 entre un CT de host1 et un CT de host2, 0,29 ms) ; VLAN 20, 30 et 10 isolés entre eux, le VLAN 10 voit tout ; migration d'un CT entre hôtes en 9 s. **Réserve** : les VLAN 20 à 50 atteignent tout `10.202.0.0/16` par le NAT du routeur (interface Proxmox `:8006`, SSH, PBS `:8007` ouverts depuis le VLAN 20). Rien modifié.
 - **P08 (sauvegarde, restauration)** : **PBS était plein** (`g8-pbs` à 100 %, « Disk quota exceeded » ; la VM 400 n'avait pas pu être sauvegardée la nuit du 16/12). Remise en état, avec accord : purge unique `--keep-last 3` (37 anciennes sauvegardes supprimées), quota de `vmpool/pbs` relevé de 125 à 128 Go le temps du nettoyage (`garbage-collection start`, 38 min, 26 Go supprimés) puis remis à 125 Go : `g8-pbs` à 80,5 %. Ensuite test réussi vers PBS : CT remis en service 52 s après la perte totale, VM restaurée en 47 s, empreintes SHA-256 identiques ; vers le stockage local : 19 s et 6 s. **Risque restant** : la sauvegarde de 02:00 ajoute environ 50 Gio (VM Hyper-V) pour 24 Gio libres.
