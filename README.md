@@ -8,6 +8,16 @@ Trois techniciens, trois serveurs Dell, le tout monté en virtualisation imbriqu
 
 BUT Réseaux & Télécoms - IUT de Béziers.
 
+## Résultat (synthèse)
+
+Pour le contexte étudié (Profil A : PME / usine, 3 hôtes, environ 40 VM, « arrêt informatique = arrêt de l'usine »), **Proxmox VE est l'alternative recommandée** (note pondérée **4,1/5**), devant Hyper-V et XCP-ng (environ 3,6 et 3,5, au coude à coude selon les hypothèses de coût). vSphere, non testé, sert de référence documentaire.
+
+- Synthèse pour le CTO : [docs/rapport.md](docs/rapport.md)
+- Comparatif, avis par solution et réponse à la problématique : [docs/conclusion.md](docs/conclusion.md)
+- Notation croisée : [data/scores-solutions-detail.csv](data/scores-solutions-detail.csv) · justifications [docs/notation-justification.md](docs/notation-justification.md) · [radar par axe](docs/images/radar-solutions.svg)
+- Coûts (TCO Profil A, sources datées) : [docs/methodologie/tco-profil-A.md](docs/methodologie/tco-profil-A.md)
+- Bilan du temps de travail : [data/bilan-temps.md](data/bilan-temps.md)
+
 ## Organisation du dépôt et du travail
 
 Ce dépôt est **administré par Younes** (mise en place, structure du dépôt, fusions des branches). Chaque membre travaille sur sa branche (`younes/...`, `maxime/...`, `florent/...`) et ses commits sont à son nom ; les captures et les mesures de chacun proviennent de ses propres manipulations sur le banc de test.
@@ -37,7 +47,7 @@ Parcours conseillé, du cadrage aux résultats :
 | 7 | [Évaluation des plans](docs/evaluation-plans.md) · [des scénarios](docs/evaluation-scenarios.md) | Comparaisons notées (diagrammes en araignée) |
 | 8 | [Comparatif stockage](docs/stockage/comparatif-stockage.md) | Les options de stockage face à face |
 | 9 | [Mini-enquête et veille](docs/enquete/) | Avis de professionnels et veille technique |
-| 10 | [Rapport final](docs/rapport.md) | La synthèse rendue |
+| 10 | [Rapport final](docs/rapport.md) · [conclusion](docs/conclusion.md) | Synthèse pour le CTO, recommandation, notation croisée et radar |
 
 Index complet et détaillé de la documentation : [docs/README.md](docs/README.md).
 
@@ -49,6 +59,7 @@ Index complet et détaillé de la documentation : [docs/README.md](docs/README.m
 | [Identifiants de VM en double](docs/annexes/identifiants-vm-doublons.md) | UUID, MAC et machine-id : risques après clone/import et corrections (recherche documentaire) | Younes |
 | [SR-IOV - critère réseau T6](docs/annexes/sr-iov-documentation.md) | Ce qu'est SR-IOV, pourquoi non testable en nested, déploiement par solution (DOC) | Équipe |
 | [Utilisation de l'IA](docs/annexes/utilisation-ia.md) | Déclaration de l'usage de l'IA (aide à la compréhension, la recherche et la rédaction ; aucun test ni mesure) | Équipe |
+| [Automatisation Ansible / Packer](docs/annexes/automatisation-ansible-packer.md) | Concept et intérêt pour une migration (bonus non réalisé, critère E4 en DOC) | Équipe |
 
 Les guides, journaux et fiches de test des annexes renvoient désormais vers la **documentation officielle** de chaque éditeur (XCP-ng, Proxmox, Microsoft, VMware) pour vérification.
 
@@ -65,8 +76,9 @@ docs/
   enquete/                         mini-enquête et veille
   vsphere-reference/               référence vSphere
   images/                          captures (infra, Hyper-V) et radars
-  rapport.md                       rapport final
-data/                              mesures, temps passé, scores (CSV)
+  rapport.md                       rapport final (synthèse CTO)
+  conclusion.md                    réponse à la problématique et avis par technicien
+data/                              mesures, temps, scores, bilan (CSV + bilan-temps.md)
 ```
 
 ## Contribuer
