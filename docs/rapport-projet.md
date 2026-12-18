@@ -190,31 +190,13 @@ Chaque technicien installe ensuite **deux hôtes nested** de sa solution sur son
 
 ![Cartographie de l'infrastructure en couches (physique, commutation, adressage)](images/infra/carte-iso2mesh/carte-5-toutes-couches-avec-etiquettes.png){ width=80% }
 
-Le socle et la commutation ont été montés et vérifiés : cluster Proxmox à 3 nœuds, réplication ZFS, agrégats **LACP** côté serveurs, **EtherChannel** et STP par VLAN côté switches, routeur/NAT et DNS hébergés sur Proxmox. Les captures de chaque brique (bonds, ponts VLAN, trunk, supervision) sont dans le compte rendu réseau.
-
-![Agrégat EtherChannel et trunk VLAN côté switch Cisco](images/infra/switchs-cisco-hpe/20-cisco-etherchannel-trunk.png){ width=66% }
-
 # Proxmox VE
 
 Proxmox a été confié à Florent, comme candidat généraliste open source. *(Journal de tests et mesures : [`proxmox-nested-journal-tests.md`](https://github.com/attarbaouiyounes34/sae304-virtualisation/blob/main/docs/annexes/proxmox-nested-journal-tests.md).)*
 
 **Apports.** Installation rapide (critère E1 : 4/5), interface web claire, cluster à deux nœuds avec QDevice, **réplication ZFS dès 2 nœuds**, sauvegarde intégrée (Proxmox Backup Server) avec déduplication, Ceph en option. Toutes les fonctions du protocole ont été réalisées.
 
-**Résultats mesurés (nested, 2 hôtes).** Toutes les fonctions du protocole ont été réalisées. Les durées sont **relatives** (nested) : elles servent à comparer l'exploitation, pas à mesurer des performances brutes.
-
-| Test | Mesure | Valeur |
-|---|---|---|
-| P02 - 5 tâches (CLI, 0 erreur) | créer / +disque / VLAN / redémarrer / cloner | 2,6 / 1,0 / 0,9 / 0,8 / 4,2 s |
-| P03 - réseau | isolation inter-VLAN / latence trunk | 100 % bloqué / 0,34 ms |
-| P05 - stockage | disque vers NFS / réplication ZFS | 9,4 s / 3 à 6 s |
-| P06 - migration à chaud (NFS) | durée (médiane 3 essais) / coupure max | ~10 s / 0,2 à 1,2 s (~0 perte) |
-| P08 - sauvegarde + restauration (PBS) | sauvegarde / restauration / remise en service | 36 / 47 / 52 s (SHA-256 OK) |
-| P10 - panne + HA | RTO (3 essais, sans intervention) | 154 / 184 / 193 s |
-| P12 - import OVF (synthétique) | durée | 2 s (carte réseau non importée) |
-
-Un **incident réel** a été rencontré et documenté : le Proxmox Backup Server s'est retrouvé plein faute de rétention adaptée. La sauvegarde doit donc être pilotée, pas configurée puis oubliée.
-
-![Cluster à 2 nœuds avec QDevice (P04)](images/proxmox-nested/P04-06-etat-cluster-qdevice.png){ width=49% } ![Migration à chaud, ping observateur (P06)](images/proxmox-nested/P06-01-tache-migration-nfs-essai1.png){ width=49% }
+**Résultats.** Cluster monté et quorum compris (P04) ; migration à chaud fonctionnelle (P06) ; sauvegarde puis restauration complète avec empreinte `sha256` vérifiée (P08) ; bascule HA après coupure brutale d'un hôte (P10). Un **incident réel** a été rencontré et documenté : le PBS s'est retrouvé plein faute de rétention adaptée. La sauvegarde doit donc être pilotée, pas configurée puis oubliée.
 
 **Défauts et limites.** Ceph (équivalent vSAN) demande plutôt 3 à 5 nœuds en production ; la gestion fine des comptes et la console Windows sont moins confortables que chez VMware.
 
@@ -225,22 +207,6 @@ Un **incident réel** a été rencontré et documenté : le Proxmox Backup Serve
 XCP-ng a été confié à Younes, pour sa proximité avec l'expérience VMware (Xen Orchestra, proche de vCenter) et son éditeur français (Vates). *(Journal : [`xcpng-journal-tests.md`](https://github.com/attarbaouiyounes34/sae304-virtualisation/blob/main/docs/annexes/xcpng-journal-tests.md) ; import vSphere : [`xcpng-p12-import-vsphere.md`](https://github.com/attarbaouiyounes34/sae304-virtualisation/blob/main/docs/annexes/xcpng-p12-import-vsphere.md).)*
 
 **Apports.** Toutes les fonctions du protocole réalisées en nested ; la CLI `xe` couvre tout ; **Xen Orchestra** joue le rôle d'une console centrale (gestion multi-hôtes, sauvegardes planifiées, V2V). L'import d'une VM VMware (OVA) a été réalisé via Xen Orchestra (P12).
-
-**Résultats mesurés (nested, pool de 2 hôtes).**
-
-| Test | Mesure | Valeur |
-|---|---|---|
-| P02 - 5 tâches | créer / +disque / VLAN / redémarrer / cloner | 2,6 / 1,2 / 1,1 / 3,0 / 6,3 s |
-| P04 - pool | jonction / détection de panne (sans HA) | 6,5 s / ~485 s |
-| P05 - stockage | SR NFS / déplacement disque 20 Gio | 1,5 s / 92 s (~30 Mo/s) |
-| P06 - migration à chaud | avec stockage partagé / sans | 18,8 s / 110 s |
-| P08 - sauvegarde + restauration | export / import / VM restaurée | 31 / 23 / 44 s (SHA-256 OK) |
-| P10 - panne + HA | activation HA / RTO réel | 34 s / 127 s |
-| P12 - import OVA (653 Mio) | durée | ~23 min (OVA de test, pas un export vSphere) |
-
-L'installation de Xen Orchestra depuis les sources a demandé de contourner deux incidents (Node, limite mémoire V8 au build), documentés dans le journal.
-
-![RTO après panne d'un hôte, HA activée (P10)](images/xcpng/P10-04-rto.png){ width=49% } ![Import d'une VM au format OVA (P12)](images/xcpng/P12-03-telechargement-ova.png){ width=49% }
 
 **Défauts et limites.** Le confort (import, V2V, sauvegardes planifiées) passe par **Xen Orchestra**, qui est un poste de coût ou demande une compilation depuis les sources ; **XOSTOR** (équivalent vSAN) exige 3 hôtes ; les outils invités Windows se sont montrés capricieux.
 
@@ -254,20 +220,7 @@ Hyper-V a été confié à Maxime, pour le cas d'un parc déjà Windows. *(Journ
 
 **Apports.** Inclus dans Windows Server (pas de licence d'hyperviseur séparée) ; cluster de basculement, Live Migration, **Storage Spaces Direct** (édition Datacenter), intégration native avec **Active Directory** et la suite Microsoft, gestion par Windows Admin Center.
 
-**Résultats mesurés (nested, cluster de 2 nœuds).**
-
-| Test | Mesure | Valeur |
-|---|---|---|
-| P04 - cluster | détection de panne d'un nœud | 45 s |
-| P05 - S2D | écriture propriétaire / par le réseau (SMB) / coupure | 90 / 64 Mo/s / 38 s |
-| P06 - migration | live / rapide / avec le stockage | 4,7 s (indispo. 1,0 s) / 1,9 s / 19,5 s |
-| P10 - panne + HA | RTO par défaut / réglé à 30 s / retour auto | 250 s / 41 s / 27 s |
-
-Le réglage **par défaut** du cluster (période de résilience 240 s) donne un RTO de 250 s : c'est un point de configuration à connaître, l'abaisser à 30 s ramène le RTO à 41 s. Les tests P02, P08 et P12 n'ont **pas été menés à terme** : la VM Windows de test n'a pas pu être créée faute de place disque (incident tracé).
-
-![Cluster de basculement Hyper-V (P04)](images/hyperv/30-hyperv-cluster-HVCLU.png){ width=49% } ![Fragilité du nested : écran bleu HYPERVISOR_ERROR](images/hyperv/hyperv-1-ecran-bleu-HYPERVISOR_ERROR.png){ width=49% }
-
-**Défauts et limites.** Le nested est fragile (écran bleu `HYPERVISOR_ERROR` rencontré et documenté) ; pas d'agent invité par défaut ; SDN moins mature que NSX ; et surtout difficile de sortir du socle Windows (effet de verrou Microsoft).
+**Défauts et limites.** Le nested est fragile (écran bleu `HYPERVISOR_ERROR` rencontré et documenté) ; pas d'agent invité par défaut ; SDN moins mature que NSX ; et surtout difficile de sortir du socle Windows (effet de verrou Microsoft). La VM Windows de test n'a pas pu être créée faute de place disque (incident tracé).
 
 **Avis de Maxime.** Pas open source, licences à payer, interface peu intuitive et assez verrouillée. En revanche très bon pour Active Directory et la suite Windows : dans un parc déjà Microsoft, Hyper-V est le chemin le plus court. Hors de ce cas, on remplace un verrou (VMware) par un autre (Microsoft).
 
