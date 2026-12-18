@@ -2,7 +2,7 @@
 
 > **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
 
-> Brouillon v0.2, 2026-12-09. À reprendre et compléter avec nos constats réels dans la section « Limites et points de vigilance » du rapport. On n'écrit pas « biais possible » : on écrit **ce qu'on a vu** (mesure, incident) quand on l'a vu.
+> Version finale, 2026-12-18. Ce document recense les limites et biais réels de l'étude. Principe : on n'écrit pas « biais possible », on écrit **ce qu'on a vu** (mesure, incident) quand on l'a vu.
 
 | # | Biais | Effet attendu sur l'étude | Parade prévue | Où le dire |
 |---|---|---|---|---|

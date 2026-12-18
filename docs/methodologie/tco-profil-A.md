@@ -15,7 +15,7 @@
 **Classement coût (5 ans, licence/support) :** Proxmox (~8 k) < XCP-ng (~10 k) < Hyper-V (~19 k, perpétuel) < vSphere (~30 à 45 k).
 
 ## Coûts ponctuels (F2) et compétence (F3)
-Non chiffrés faute de données : **migration** (~40 VM x heures x taux horaire, extrapolé de P12), **formation**, et **écart de salaire** d'un profil admin. Les notes F2/F3 de `scores-solutions-detail.csv` sont des **hypothèses directionnelles** (voir `notation-justification.md`), à confirmer avec des offres d'emploi, des baromètres salariaux (APEC) et un relevé d'heures de migration.
+**F2 (migration)** est désormais chiffré via le modèle d'heures ci-dessous (~40 VM x heures x taux horaire chargé, extrapolé de P12). **F3 (coût de compétence** : formation, écart de salaire d'un profil admin) reste une **hypothèse directionnelle** (voir `notation-justification.md`), à confirmer avec des baromètres salariaux (APEC) et des offres d'emploi.
 
 ## Sources (consultées le 2026-12-18)
 - Proxmox VE, prix officiels par socket : https://proxmox.com/en/proxmox-virtual-environment/pricing
