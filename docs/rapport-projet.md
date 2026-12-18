@@ -124,7 +124,7 @@ Pour donner du sens aux critères, nous avons fixé un scénario d'entreprise un
 
 | Hypothèse | Valeur retenue |
 |---|---|
-| Hôtes | 3 serveurs, 1 socket de 16 cœurs (48 cœurs) |
+| Hôtes | 3 hôtes, 1 socket de 16 cœurs (48 cœurs) |
 | Charge | ~40 VM (ERP + base SQL, 2 AD, fichiers, bureau d'études, supervision, VM Linux) |
 | Reprise | RTO 4 h, RPO 15 min |
 | Budget IT | ~350 k€/an, dont ~60 k€ d'infrastructure |
@@ -179,7 +179,7 @@ Le choix du **nested** (chaque hyperviseur dans une VM du socle Proxmox) permet 
 
 # Architecture du banc de test
 
-Les trois hyperviseurs tournent **à l'intérieur** d'un **socle Proxmox commun** (trois serveurs Dell), relié à un réseau physique représentatif. *(Compte rendu, captures et configurations : [`infra-reseau-cr.md`](https://github.com/attarbaouiyounes34/sae304-virtualisation/blob/main/docs/infra-reseau-cr.md).)*
+Les trois hyperviseurs tournent **à l'intérieur** d'un **socle Proxmox commun** (deux serveurs Dell, host1 et host2, plus un PC d'appoint pour le quorum), relié à un réseau physique représentatif. *(Compte rendu, captures et configurations : [`infra-reseau-cr.md`](https://github.com/attarbaouiyounes34/sae304-virtualisation/blob/main/docs/infra-reseau-cr.md).)*
 
 - **Socle Proxmox** : cluster de 3 nœuds, QDevice pour le quorum, réplication ZFS, agrégats **LACP** vers les switches.
 - **Commutation** : switches **Cisco** et **HPE**, EtherChannel/trunk, STP par VLAN.
