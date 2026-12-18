@@ -320,3 +320,12 @@ Pour vérification :
 - Hyper-V sur Windows Server, vue d'ensemble : https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/overview
 - Hyper-V, migration à chaud et cluster de basculement (failover clustering) : https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview
 - Hyper-V, SR-IOV (vSwitch `-EnableIov`) : https://learn.microsoft.com/windows-hardware/drivers/network/overview-of-single-root-i-o-virtualization--sr-iov-
+
+## Tests P02, P03, P08, P12 (18/12/2026)
+
+Ces quatre tests, initialement prévus pour Proxmox et XCP-ng (sélection v0.4), ont aussi été réalisés sur Hyper-V pour comparaison. Détail et mesures :
+
+- Compte rendu complet : `docs/annexes/hyperv-tests-P02-P03-P08-P12.md`
+- Incident de stockage (VM-W non réalisée, manque de place sur le S2D) : `docs/annexes/hyperv-incident-vm-w-stockage.md`
+
+Statut résumé : P02 partiel (VM-L et 5 tâches en 3 essais ; VM-W ND), P03 fait sur vSwitch privé (pas de trunk physique), P08 VM-L fait en 3 essais (VM-W ND ; chiffrement non testé), P12 synthétique seulement (T7 et F2 restent ND).
