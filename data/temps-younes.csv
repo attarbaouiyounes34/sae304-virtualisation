@@ -23,3 +23,6 @@ date,technicien,tache,jira,duree_h,solution
 2026-12-11,Younes,"Doc XCP-ng : fonctions, sécurité et exploitation (estimé)",KAN-24,0.75,xcpng
 2026-12-11,Younes,Doc XCP-ng : licences et migration (estimé),KAN-23,0.75,xcpng
 2026-12-13,Younes,"Travail perso à domicile : documentation GitHub, relecture, commits et pull requests (estimé)",KAN-61,4.0,commun
+2026-12-15,Younes,"Refonte du README, index de la documentation, normalisation typographique (perso) (estime)",KAN-61,2.0,commun
+2026-12-17,Younes,"Journal de tests XCP-ng (P01 a P12), fiche import P12 vSphere, captures et CSV (perso, soir) (estime)",KAN-63,4.0,xcpng
+2026-12-18,Younes,"Annexes (doublons d'ID VM, SR-IOV, utilisation de l'IA), liens doc officiels, MAJ README (perso, nuit) (estime)",KAN-55,2.5,commun

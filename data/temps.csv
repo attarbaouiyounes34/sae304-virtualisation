@@ -70,3 +70,11 @@ date,technicien,tache,jira,duree_h,solution
 2026-12-14,Florent,"P03 trunk VLAN, pont VLAN aware, test d'isolation (estimé)",KAN-68,0.5,proxmox
 2026-12-14,Florent,"Accès à l'interface du nested (tunnel SSH, sessions) et P02 en ligne de commande (estimé)",KAN-50,2.5,proxmox
 2026-12-14,Florent,"Rédaction du journal de tests, captures, CSV (estimé)",KAN-50,1.0,proxmox
+2026-12-15,Florent,"Redaction du journal de tests Proxmox nested (P02 a P10), mesures, CR infra reseau et captures (perso, soir) (estime)",KAN-49,3.5,proxmox
+2026-12-16,Florent,"Tests Proxmox P03/P08/P12, redaction et captures (estime)",KAN-68,2.0,proxmox
+2026-12-15,Maxime,"Redaction du journal Hyper-V (cluster, S2D, migration, HA), mesures P04 a P10, guide d'installation et captures (perso, soir) (estime)",KAN-17,3.5,hyperv
+2026-12-16,Maxime,Compte rendu infra reseau et serveur d'ISO iso2mesh (estime),KAN-2,1.5,commun
+2026-12-18,Maxime,"Tests Hyper-V P02/P03/P08/P12 en nested et incident stockage VM-W (matin, 08:30 a ~10:00)",KAN-73,1.5,hyperv
+2026-12-15,Younes,"Refonte du README, index de la documentation, normalisation typographique (perso) (estime)",KAN-61,2.0,commun
+2026-12-17,Younes,"Journal de tests XCP-ng (P01 a P12), fiche import P12 vSphere, captures et CSV (perso, soir) (estime)",KAN-63,4.0,xcpng
+2026-12-18,Younes,"Annexes (doublons d'ID VM, SR-IOV, utilisation de l'IA), liens doc officiels, MAJ README (perso, nuit) (estime)",KAN-55,2.5,commun
