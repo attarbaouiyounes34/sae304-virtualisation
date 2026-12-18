@@ -1,7 +1,7 @@
 # Notation croisee : justification des notes
 
 > **Realise par :** Younes, Maxime et Florent (travail de groupe)
-> **Proposition a valider en relecture croisee.** Notes deduites des tests (`docs/annexes/`), du bareme, de la documentation et du TCO (`docs/methodologie/tco-profil-A.md`). ND = non determine, jamais 0. Echelle /5.
+> **Revue de coherence effectuee le 18/12/2026** (arithmetique et notes recoupees avec les mesures et le bareme : voir en bas). **Relecture croisee par l'equipe : a completer** (tableau en fin de document). Notes deduites des tests (`docs/annexes/`), du bareme, de la documentation et du TCO (`docs/methodologie/tco-profil-A.md`). ND = non determine, jamais 0. Echelle /5.
 > **Sensibilite :** l'avance de Proxmox est robuste. XCP-ng, Hyper-V et vSphere sont tres proches ; leur ordre bouge selon F2 (cout de migration) et F3 (disponibilite des competences). vSphere n'est pas comparable (criteres mesures en ND).
 
 ## Proxmox  (pondere 4.01/5, 0 ND)
@@ -115,3 +115,22 @@
 | G2 Perennite | 3 | mature mais rachat Broadcom aux consequences tarifaires |
 | G3 Ecosysteme/support | 4 | ecosysteme le plus large mais support juge difficile (W05) |
 | G4 Previsibilite tarifaire | 1 | changement de modele majeur (Broadcom), fortes hausses |
+
+## Revue de coherence (18/12/2026)
+
+Verification des notes avant la relecture croisee par l'equipe :
+
+- **Arithmetique** : moyennes ponderees recalculees depuis `data/scores-solutions-detail.csv` - Proxmox 4,01 ; XCP-ng 3,36 ; Hyper-V 3,57 ; vSphere 3,61 (sur 74 points, 5 ND). Conformes aux valeurs affichees et au rapport.
+- **Preuves** : chaque note recoupee avec sa justification, les mesures (`data/resultats-tests.csv`) et les journaux. Points verifies en particulier : migration Proxmox avec ET sans stockage partage (P06 : ~10 s avec, 45,8 s sans - journal P06) ; RTO XCP-ng 127 s (P10) ; live migration Hyper-V 4,7 s (P06) ; sauvegarde/restauration avec empreinte SHA-256 (P08). Les criteres non mesures sont bien en ND (vSphere) ou en DOC.
+- **Resultat** : aucune incoherence entre notes, justifications et mesures ; aucune note ND a 0 ; l'ordre Proxmox > Hyper-V = vSphere > XCP-ng est stable.
+
+## Relecture croisee par l'equipe (a completer)
+
+Chaque bloc de notes est relu par un technicien autre que le titulaire de la solution. A remplir par chacun au moment de la relecture :
+
+| Bloc de notes | Titulaire | Relu par | Date |
+|---|---|---|---|
+| Proxmox VE | Florent | ( ) | ( ) |
+| XCP-ng | Younes | ( ) | ( ) |
+| Hyper-V | Maxime | ( ) | ( ) |
+| vSphere (reference) | equipe | ( ) | ( ) |
