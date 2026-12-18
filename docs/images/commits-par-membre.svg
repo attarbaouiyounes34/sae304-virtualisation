@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 300" font-family="Arial,Helvetica,sans-serif" font-size="13">
+<rect width="470" height="300" fill="white"/>
+<path d="M150,150 L150.0,30.0 A120,120 0 1 1 119.1,266.0 Z" fill="#1f6feb"/>
+<text x="221.4" y="159.4" text-anchor="middle" fill="white" font-weight="bold" font-size="15">54%</text>
+<path d="M150,150 L119.1,266.0 A120,120 0 0 1 31.6,130.8 Z" fill="#2e7d32"/>
+<text x="89.6" y="189.1" text-anchor="middle" fill="white" font-weight="bold" font-size="15">23%</text>
+<path d="M150,150 L31.6,130.8 A120,120 0 0 1 150.0,30.0 Z" fill="#b45309"/>
+<text x="103.3" y="95.2" text-anchor="middle" fill="white" font-weight="bold" font-size="15">22%</text>
+<rect x="320" y="70" width="15" height="15" rx="2" fill="#1f6feb"/><text x="343" y="82">Younes - 111 commits</text>
+<rect x="320" y="98" width="15" height="15" rx="2" fill="#2e7d32"/><text x="343" y="110">Florent - 48 commits</text>
+<rect x="320" y="126" width="15" height="15" rx="2" fill="#b45309"/><text x="343" y="138">Maxime - 46 commits</text>
+<text x="320" y="160" fill="#666" font-size="12">Total : 205 commits</text>
+</svg>

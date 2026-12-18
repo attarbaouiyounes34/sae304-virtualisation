@@ -25,7 +25,8 @@ Les trois solutions peuvent remplacer vSphere pour échapper aux licences Broadc
 
 Pour le détail :
 
-- Synthèse pour le CTO : [docs/rapport.md](docs/rapport.md)
+- **Rapport de projet complet (Markdown → PDF)** : [docs/rapport-projet.md](docs/rapport-projet.md) - page de garde, synthèse exécutive et corps structuré, prêt à convertir en PDF
+- Synthèse courte pour le CTO : [docs/rapport.md](docs/rapport.md)
 - Comparatif, avis par solution et réponse à la problématique : [docs/conclusion.md](docs/conclusion.md)
 - Notation croisée : [data/scores-solutions-detail.csv](data/scores-solutions-detail.csv) · justifications [docs/notation-justification.md](docs/notation-justification.md)
 - Coûts (TCO Profil A, sources datées) : [docs/methodologie/tco-profil-A.md](docs/methodologie/tco-profil-A.md)
@@ -70,7 +71,7 @@ Parcours conseillé, du cadrage aux résultats :
 | 7 | [Évaluation des plans](docs/evaluation-plans.md) · [des scénarios](docs/evaluation-scenarios.md) | Comparaisons notées (diagrammes en araignée) |
 | 8 | [Comparatif stockage](docs/stockage/comparatif-stockage.md) | Les options de stockage face à face |
 | 9 | [Mini-enquête et veille](docs/enquete/) | Avis de professionnels et veille technique |
-| 10 | [Rapport final](docs/rapport.md) · [conclusion](docs/conclusion.md) | Synthèse pour le CTO, recommandation, notation croisée et radar |
+| 10 | [Rapport de projet complet](docs/rapport-projet.md) · [synthèse CTO](docs/rapport.md) · [conclusion](docs/conclusion.md) | Rapport Markdown → PDF (page de garde, synthèse, corps), recommandation, notation croisée et radar |
 
 Index complet et détaillé de la documentation : [docs/README.md](docs/README.md).
 

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 300" font-family="Arial,Helvetica,sans-serif" font-size="13">
+<rect width="470" height="300" fill="white"/>
+<path d="M150,150 L150.0,30.0 A120,120 0 0 1 241.1,228.1 Z" fill="#1f6feb"/>
+<text x="215.4" y="119.9" text-anchor="middle" fill="white" font-weight="bold" font-size="15">36%</text>
+<path d="M150,150 L241.1,228.1 A120,120 0 0 1 35.8,186.8 Z" fill="#2e7d32"/>
+<text x="135.8" y="220.6" text-anchor="middle" fill="white" font-weight="bold" font-size="15">34%</text>
+<path d="M150,150 L35.8,186.8 A120,120 0 0 1 150.0,30.0 Z" fill="#b45309"/>
+<text x="91.8" y="107.6" text-anchor="middle" fill="white" font-weight="bold" font-size="15">30%</text>
+<rect x="312" y="70" width="15" height="15" rx="2" fill="#1f6feb"/><text x="335" y="82">Younes - 43 h</text>
+<rect x="312" y="98" width="15" height="15" rx="2" fill="#2e7d32"/><text x="335" y="110">Florent - 40 h</text>
+<rect x="312" y="126" width="15" height="15" rx="2" fill="#b45309"/><text x="335" y="138">Maxime - 35.5 h</text>
+<text x="312" y="160" fill="#666" font-size="12">Total : ~118 h</text>
+</svg>
