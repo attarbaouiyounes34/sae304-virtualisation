@@ -22,3 +22,6 @@ date,technicien,tache,jira,duree_h,solution
 2026-12-10,Maxime,Pool ZFS rpool-vm en raidz sur 3 disques (estimé),KAN-14,1.0,proxmox
 2026-12-10,Maxime,Choix de Proxmox Backup Server pour sauvegarder les VM (estimé),KAN-16,0.5,proxmox
 2026-12-13,Maxime,"Travail perso à domicile : lecture GitHub, commits et pull requests (estimé)",KAN-61,1.5,commun
+2026-12-15,Maxime,"Redaction du journal Hyper-V (cluster, S2D, migration, HA), mesures P04 a P10, guide d'installation et captures (perso, soir) (estime)",KAN-17,3.5,hyperv
+2026-12-16,Maxime,Compte rendu infra reseau et serveur d'ISO iso2mesh (estime),KAN-2,1.5,commun
+2026-12-18,Maxime,"Tests Hyper-V P02/P03/P08/P12 en nested et incident stockage VM-W (matin, 08:30 a ~10:00)",KAN-73,1.5,hyperv
