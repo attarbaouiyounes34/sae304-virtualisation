@@ -8,3 +8,5 @@ W13b,2026-12-13,communauté,W13,non indiqué,services,non indiqué,VMware,Azure 
 W14,2026-12-13,cas client prestataire,W14,"≈ 2500 salariés, 12 sites",industrie,non indiqué,VMware,Hyper-V,"hausse des abonnements, hôtes en fin de vie, licences Windows Datacenter","NAS Synology, réplication Veeam",faible (promotionnel)
 W15,2026-12-13,cas client éditeur,W15,≈ 20 hôtes,hébergement / services IT,≈ 550,VMware,XCP-ng + Xen Orchestra,"coûts et support (résultats annoncés)",non indiqué,faible (promotionnel)
 W16,2026-12-13,cas client éditeur,W16,non indiqué,jeux vidéo,non indiqué,VMware,XCP-ng + Xen Orchestra,"proche de VMware, libre",non indiqué,faible (promotionnel)
+W18,2026-12-18,forum,W18,non indique,non indique,1 (Windows Server 2016),VMware ESXi,Proxmox VE (import integre ; variante via Hyper-V/StarWind),non indique,non indique,faible
+W19,2026-12-18,presse (analyse),W19,non indique,non indique,non indique,VMware,Hyper-V / Azure Local / Nutanix AHV / Proxmox / KVM,"sortie progressive (35% des charges d'ici 2028, Gartner)",non indique,moyenne

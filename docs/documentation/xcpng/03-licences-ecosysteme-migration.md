@@ -9,7 +9,7 @@
 |---|---|
 | Titulaire de la solution | Younes |
 | Notation croisée (qui note ce document) | Maxime |
-| Date / temps passé / technicien | 2026-12-13 / à compléter / Younes |
+| Date / temps passé / technicien | 2026-12-13 / voir data/temps.csv / Younes |
 | Critères alimentés | F1, F2, G1, G2, G3, G4, T7 |
 | Tests du protocole liés | P12 ; coût de migration (F2) |
 

@@ -8,6 +8,24 @@ Trois techniciens, trois serveurs Dell, le tout monté en virtualisation imbriqu
 
 BUT Réseaux & Télécoms - IUT de Béziers.
 
+## Contexte choisi (Profil A)
+
+Le scénario retenu est une **PME / usine** : 3 hôtes (1 socket de 16 cœurs chacun, soit 48 cœurs), environ **40 VM** (ERP et base SQL, deux Active Directory, fichiers, bureau d'études, supervision, VM Linux), **RTO 4 h / RPO 15 min**, budget informatique d'environ 350 k€/an dont ~60 k€ d'infrastructure. La règle du scénario est **« arrêt informatique = arrêt de l'usine »** (d'où le poids fort sur la haute disponibilité, la réplication et la sauvegarde). Le déclencheur est la **baie SAN en fin de contrat** : il faut de toute façon décider du stockage, et le rachat de VMware par Broadcom renchérit par-dessus les licences vSphere.
+
+## Conclusion
+
+Les trois solutions peuvent remplacer vSphere pour échapper aux licences Broadcom, mais pas de la même façon. **Proxmox VE est le choix recommandé** pour ce profil : meilleure note pondérée (**4,1/5**), simple et complet, fonctionne dès 2 à 3 nœuds, coût le plus bas sur 5 ans (environ 8 k€ contre 30 à 45 k€ pour vSphere) et éditeur européen. **XCP-ng** convient si l'on veut une console centrale proche de vCenter (Xen Orchestra) ; **Hyper-V** n'a d'intérêt que si l'entreprise est déjà sous Windows Server, sinon on change surtout de verrou. Hyper-V, XCP-ng et vSphere restent toutefois proches (environ 3,5 à 3,6) et leur ordre dépend d'hypothèses de coût non chiffrées.
+
+À nuancer honnêtement : tout est mesuré en **virtualisation imbriquée** (on compare des fonctions, pas des performances brutes), vSphere n'est évalué qu'en **documentaire** (pas de licence), la migration est **longue** (Gartner : 2 à 4 ans selon la taille) et **le vrai coût est humain** (les compétences), pas seulement les licences.
+
+Pour le détail :
+
+- Synthèse pour le CTO : [docs/rapport.md](docs/rapport.md)
+- Comparatif, avis par solution et réponse à la problématique : [docs/conclusion.md](docs/conclusion.md)
+- Notation croisée : [data/scores-solutions-detail.csv](data/scores-solutions-detail.csv) · justifications [docs/notation-justification.md](docs/notation-justification.md) · [radar par axe](docs/images/radar-solutions.svg)
+- Coûts (TCO Profil A, sources datées) : [docs/methodologie/tco-profil-A.md](docs/methodologie/tco-profil-A.md)
+- Bilan du temps de travail : [data/bilan-temps.md](data/bilan-temps.md)
+
 ## Organisation du dépôt et du travail
 
 Ce dépôt est **administré par Younes** (mise en place, structure du dépôt, fusions des branches). Chaque membre travaille sur sa branche (`younes/...`, `maxime/...`, `florent/...`) et ses commits sont à son nom ; les captures et les mesures de chacun proviennent de ses propres manipulations sur le banc de test.
@@ -37,7 +55,7 @@ Parcours conseillé, du cadrage aux résultats :
 | 7 | [Évaluation des plans](docs/evaluation-plans.md) · [des scénarios](docs/evaluation-scenarios.md) | Comparaisons notées (diagrammes en araignée) |
 | 8 | [Comparatif stockage](docs/stockage/comparatif-stockage.md) | Les options de stockage face à face |
 | 9 | [Mini-enquête et veille](docs/enquete/) | Avis de professionnels et veille technique |
-| 10 | [Rapport final](docs/rapport.md) | La synthèse rendue |
+| 10 | [Rapport final](docs/rapport.md) · [conclusion](docs/conclusion.md) | Synthèse pour le CTO, recommandation, notation croisée et radar |
 
 Index complet et détaillé de la documentation : [docs/README.md](docs/README.md).
 
@@ -49,6 +67,7 @@ Index complet et détaillé de la documentation : [docs/README.md](docs/README.m
 | [Identifiants de VM en double](docs/annexes/identifiants-vm-doublons.md) | UUID, MAC et machine-id : risques après clone/import et corrections (recherche documentaire) | Younes |
 | [SR-IOV - critère réseau T6](docs/annexes/sr-iov-documentation.md) | Ce qu'est SR-IOV, pourquoi non testable en nested, déploiement par solution (DOC) | Équipe |
 | [Utilisation de l'IA](docs/annexes/utilisation-ia.md) | Déclaration de l'usage de l'IA (aide à la compréhension, la recherche et la rédaction ; aucun test ni mesure) | Équipe |
+| [Automatisation Ansible / Packer](docs/annexes/automatisation-ansible-packer.md) | Concept et intérêt pour une migration (bonus non réalisé, critère E4 en DOC) | Équipe |
 
 Les guides, journaux et fiches de test des annexes renvoient désormais vers la **documentation officielle** de chaque éditeur (XCP-ng, Proxmox, Microsoft, VMware) pour vérification.
 
@@ -65,8 +84,9 @@ docs/
   enquete/                         mini-enquête et veille
   vsphere-reference/               référence vSphere
   images/                          captures (infra, Hyper-V) et radars
-  rapport.md                       rapport final
-data/                              mesures, temps passé, scores (CSV)
+  rapport.md                       rapport final (synthèse CTO)
+  conclusion.md                    réponse à la problématique et avis par technicien
+data/                              mesures, temps, scores, bilan (CSV + bilan-temps.md)
 ```
 
 ## Contribuer

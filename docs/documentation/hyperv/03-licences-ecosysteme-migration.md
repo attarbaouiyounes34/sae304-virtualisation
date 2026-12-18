@@ -9,7 +9,7 @@
 |---|---|
 | Titulaire de la solution | Maxime |
 | Notation croisée (qui note ce document) | Florent |
-| Date / temps passé / technicien | 2026-12-13 / à compléter / Maxime |
+| Date / temps passé / technicien | 2026-12-13 / voir data/temps.csv / Maxime |
 | Critères alimentés | F1, F2, G1, G2, G3, G4, T7 |
 | Tests du protocole liés | P12 ; coût de migration (F2) |
 

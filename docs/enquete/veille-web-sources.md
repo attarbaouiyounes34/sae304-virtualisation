@@ -42,6 +42,13 @@ Les auteurs sont des pseudonymes, leurs dires ne sont pas vérifiables.
 | W16 | Vates, « How Playtonic Games modernized its infrastructure with XCP-ng and Xen Orchestra » https://vates.tech/blog/how-playtonic-games-modernized-its-infrastructure-with-xcp-ng-and-xen-orchestra/ | non indiquée | extrait | Un studio de jeux vidéo trouve XCP-ng avec Xen Orchestra proche de VMware et rapide à prendre en main. | Publié par l'éditeur. |
 | W17 | Korben, « J'ai testé la migration de VMware vers Vates VMS » https://korben.info/migration-vmware-vates-vms-v2v.html | non indiquée | extrait | Test en laboratoire d'une migration ESXi vers XCP-ng avec l'import V2V de Xen Orchestra : coupure finale d'environ 13 secondes, sans perte de données. | Blog individuel, **test de labo** (3 lames), pas une production. |
 
+## D. Compléments (consultés le 18/12/2026)
+
+| Réf. | Source | Date | Lu | Ce qu'on en retient | Fiabilité et biais |
+|---|---|---|---|---|---|
+| W18 | Forum Proxmox, « Migration from VMware » https://forum.proxmox.com/threads/migration-from-vmware.185194/ | 2026-07-20 | page | Un administrateur expérimenté (VMware, Hyper-V, TrueNAS, Nutanix) migre un Windows Server 2016 depuis ESXi avec l'import intégré de Proxmox (Datacenter puis Stockage puis connexion ESXi) : la copie se fait, mais des soucis apparaissent au démarrage de l'invité. Une variante proposée passe par une étape sur Hyper-V avec StarWind (gratuit) puis MergeIDE pour corriger les pilotes. | Forum, pseudonymes, non vérifiable. Illustre la difficulté des pilotes invités à la première amorce et une solution de contournement. |
+| W19 | BleepingComputer, « From VMware to what's next: protecting data during hypervisor migration » https://www.bleepingcomputer.com/news/security/from-vmware-to-whats-next-protecting-data-during-hypervisor-migration/ | 2026-12-18 (consulté) | page | Article d'analyse : les instantanés et les modèles se comportent différemment d'un hyperviseur à l'autre, et de petites différences de configuration créent de l'instabilité qui n'apparaît que sous charge réelle de production. Cite Gartner (perte annoncée d'environ 35 % des charges VMware d'ici 2028) ; migrations citées vers Hyper-V, Azure Local, Nutanix AHV, Proxmox ou KVM. | Presse spécialisée ; prédiction d'analyste, pas une mesure. |
+
 ## Sources écartées
 
 - Profils LinkedIn d'administrateurs : ce sont des personnes nommées, ce que la méthode interdit dans le dépôt.
