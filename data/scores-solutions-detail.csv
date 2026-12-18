@@ -16,7 +16,7 @@ Proxmox,E3,4
 Proxmox,E4,5
 Proxmox,E5,4
 Proxmox,F1,4
-Proxmox,F2,3
+Proxmox,F2,1
 Proxmox,F3,3
 Proxmox,G1,5
 Proxmox,G2,4
@@ -39,7 +39,7 @@ Hyper-V,E3,4
 Hyper-V,E4,4
 Hyper-V,E5,4
 Hyper-V,F1,3
-Hyper-V,F2,3
+Hyper-V,F2,2
 Hyper-V,F3,5
 Hyper-V,G1,3
 Hyper-V,G2,5
@@ -62,7 +62,7 @@ XCP-ng,E3,3
 XCP-ng,E4,4
 XCP-ng,E5,4
 XCP-ng,F1,4
-XCP-ng,F2,3
+XCP-ng,F2,1
 XCP-ng,F3,2
 XCP-ng,G1,4
 XCP-ng,G2,3

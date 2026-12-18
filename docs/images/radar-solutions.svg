@@ -28,9 +28,9 @@
 <line x1="300" y1="300" x2="151.5" y2="151.5" stroke="#e5e7eb"/>
 <text x="135.2" y="135.2" text-anchor="end" font-size="11" fill="#374151">Perennite et ecosysteme</text>
 <polygon points="300.0,151.1 448.5,151.5 510.0,300.0 413.8,413.8 300.0,496.0 210.9,389.1 228.0,300.0 198.2,198.2" fill="#6b7280" fill-opacity="0.12" stroke="#6b7280" stroke-width="2.5"/>
-<polygon points="300.0,132.0 386.4,213.6 426.0,300.0 413.8,413.8 300.0,454.0 197.7,402.3 174.0,300.0 151.5,151.5" fill="#ea580c" fill-opacity="0.12" stroke="#ea580c" stroke-width="2.5"/>
-<polygon points="300.0,143.1 416.1,183.9 426.0,300.0 391.6,391.6 300.0,447.0 202.7,397.3 132.0,300.0 210.9,210.9" fill="#16a34a" fill-opacity="0.12" stroke="#16a34a" stroke-width="2.5"/>
-<polygon points="300.0,118.7 416.1,183.9 510.0,300.0 416.3,416.3 300.0,475.0 196.1,403.9 102.0,300.0 181.2,181.2" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="2.5"/>
+<polygon points="300.0,132.0 386.4,213.6 426.0,300.0 413.8,413.8 300.0,454.0 206.0,394.0 174.0,300.0 151.5,151.5" fill="#ea580c" fill-opacity="0.12" stroke="#ea580c" stroke-width="2.5"/>
+<polygon points="300.0,143.1 416.1,183.9 426.0,300.0 391.6,391.6 300.0,447.0 219.2,380.8 132.0,300.0 210.9,210.9" fill="#16a34a" fill-opacity="0.12" stroke="#16a34a" stroke-width="2.5"/>
+<polygon points="300.0,118.7 416.1,183.9 510.0,300.0 416.3,416.3 300.0,475.0 212.6,387.4 102.0,300.0 181.2,181.2" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="2.5"/>
 <rect x="60" y="615" width="14" height="14" fill="#2563eb"/><text x="80" y="627" font-size="12">Proxmox</text>
 <rect x="190" y="615" width="14" height="14" fill="#16a34a"/><text x="210" y="627" font-size="12">XCP-ng</text>
 <rect x="320" y="615" width="14" height="14" fill="#ea580c"/><text x="340" y="627" font-size="12">Hyper-V</text>
