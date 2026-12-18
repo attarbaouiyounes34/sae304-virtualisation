@@ -9,7 +9,7 @@
 |---|---|
 | Titulaire de la solution | Florent |
 | Notation croisée (qui note ce document) | Younes |
-| Date / temps passé / technicien | 2026-12-13 / à compléter / Florent |
+| Date / temps passé / technicien | 2026-12-13 / voir data/temps.csv / Florent |
 | Critères alimentés | T1, T2, T3, T4, T5, T6 |
 | Tests du protocole liés | P04, P05, P06, P08, P10 |
 
