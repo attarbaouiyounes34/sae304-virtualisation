@@ -1,46 +1,15 @@
----
-documentclass: article
-papersize: a4
-geometry: margin=2.3cm
-fontsize: 11pt
-lang: fr
-numbersections: true
-colorlinks: true
-linkcolor: black
-toccolor: black
-urlcolor: RoyalBlue
----
+# Des alternatives à VMware vSphere
 
-<!--
-Rendu PDF (source unique, ce fichier), à lancer depuis docs/ :
-  pandoc rapport-projet.md -o rapport-projet.pdf --number-sections --pdf-engine=xelatex
-Les images sont en chemins relatifs (images/...).
--->
+**Étude comparative de Proxmox VE, XCP-ng et Hyper-V**
 
-\begin{titlepage}
-\centering
-\vspace*{2.5cm}
-{\Huge\bfseries SAÉ 3.04\par}
-\vspace{0.4cm}
-{\large Mettre en place une infrastructure virtualisée\par}
-\vspace{2.2cm}
-{\LARGE\bfseries Des alternatives à VMware vSphere\par}
-\vspace{0.4cm}
-{\Large Étude comparative de Proxmox VE, XCP-ng et Hyper-V\par}
-\vspace{2.5cm}
-{\large Younes ATTARBAOUI \quad Maxime MAURA \quad Florent YOUSSEF\par}
-\vspace{0.4cm}
-{IUT de Béziers - BUT Réseaux \& Télécoms\par}
-\vspace{0.3cm}
-{Décembre 2026\par}
-\vfill
-{\small Dépôt GitHub : \url{https://github.com/attarbaouiyounes34/sae304-virtualisation}\par}
-\vspace{0.15cm}
-{\small Suivi des tâches (Jira, projet KAN) : \url{https://attarbaouiyounes34.atlassian.net/jira/software/projects/KAN}\par}
-\end{titlepage}
+SAÉ 3.04 - Mettre en place une infrastructure virtualisée · BUT Réseaux & Télécoms, IUT de Béziers
 
-\tableofcontents
-\newpage
+**Équipe :** Younes ATTARBAOUI · Maxime MAURA · Florent YOUSSEF · Décembre 2026
+
+- **Dépôt GitHub :** https://github.com/attarbaouiyounes34/sae304-virtualisation
+- **Suivi des tâches (Jira, projet KAN) :** https://attarbaouiyounes34.atlassian.net/jira/software/projects/KAN
+
+> Version PDF prête à lire : [`rapport-projet.pdf`](rapport-projet.pdf). Sur GitHub, le sommaire des sections est accessible via le bouton en haut à droite du fichier.
 
 # Introduction
 
@@ -70,7 +39,7 @@ Le travail a été réparti **par solution** : un technicien responsable de chaq
 
 Le projet représente environ **118 heures** cumulées, à l'IUT (séances des 7 au 18 décembre) et hors IUT (soirs et week-end), réparties à peu près également : **Younes ~43 h, Florent ~40 h, Maxime ~35,5 h**. *(Détail : [`data/bilan-temps.md`](https://github.com/attarbaouiyounes34/sae304-virtualisation/blob/main/data/bilan-temps.md).)*
 
-![Commits GitHub par membre](images/commits-par-membre.png){ width=47% } ![Temps de travail par membre](images/temps-par-membre.png){ width=47% }
+![Commits GitHub par membre](images/commits-par-membre.png) ![Temps de travail par membre](images/temps-par-membre.png)
 
 La part de commits de Younes (54 %) ne reflète pas un déséquilibre d'effort : elle vient du rôle d'administrateur du dépôt (structure, fusions des branches, pousses en lot avant le rendu, suivi Jira). Le **temps réel est équilibré** (graphique de droite). Les deux mesures sont présentées ensemble pour éviter une lecture faussée par le seul nombre de commits.
 
@@ -78,7 +47,7 @@ La part de commits de Younes (54 %) ne reflète pas un déséquilibre d'effort :
 
 Le rachat de VMware par Broadcom a remplacé les licences perpétuelles par un **abonnement par cœur** (minimum 16 cœurs facturés par processeur). Pour notre parc (3 hôtes, 48 cœurs), cela change l'ordre de grandeur de la facture :
 
-![Coût total sur 5 ans par solution, Profil A](images/couts-5ans.png){ width=86% }
+![Coût total sur 5 ans par solution, Profil A](images/couts-5ans.png)
 
 | Solution | Coût sur 5 ans | Nature |
 |---|---|---|
@@ -188,7 +157,7 @@ Les trois hyperviseurs tournent **à l'intérieur** d'un **socle Proxmox commun*
 
 Chaque technicien installe ensuite **deux hôtes nested** de sa solution sur son VLAN pour exécuter le protocole. Le socle sert aussi de point de comparaison pour estimer l'effet du nested.
 
-![Cartographie de l'infrastructure en couches (physique, commutation, adressage)](images/infra/carte-iso2mesh/carte-5-toutes-couches-avec-etiquettes.png){ width=80% }
+![Cartographie de l'infrastructure en couches (physique, commutation, adressage)](images/infra/carte-iso2mesh/carte-5-toutes-couches-avec-etiquettes.png)
 
 # Proxmox VE
 
@@ -234,9 +203,9 @@ vCenter, vMotion, vSphere HA, vSAN et l'intégration Veeam sont documentés sur 
 
 La notation croisée agrège tests, documentation et veille sur les 23 critères. *(Données : [`scores-solutions-detail.csv`](https://github.com/attarbaouiyounes34/sae304-virtualisation/blob/main/data/scores-solutions-detail.csv) ; justifications : [`notation-justification.md`](https://github.com/attarbaouiyounes34/sae304-virtualisation/blob/main/docs/notation-justification.md).)*
 
-![Notation croisée par critère, Profil A](images/heatmap-notation.png){ width=92% }
+![Notation croisée par critère, Profil A](images/heatmap-notation.png)
 
-![Radar des solutions par axe](images/radar-solutions.png){ width=68% }
+![Radar des solutions par axe](images/radar-solutions.png)
 
 Proxmox domine sur le coût récurrent (F1), l'ouverture (G1) et le stockage (T3). Hyper-V remonte sur la sécurité des comptes (S2), la supervision (E3) et le coût de compétence (F3) si l'équipe est déjà Windows. XCP-ng est solide mais pénalisé par la prise en main (E2) et le fait que le confort passe par Xen Orchestra.
 
