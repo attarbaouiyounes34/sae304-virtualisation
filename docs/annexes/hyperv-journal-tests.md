@@ -19,7 +19,7 @@
 
 **Obstacle principal rencontré :** les 3 VM, clonées sans `sysprep`, avaient le même SID machine, ce qui a empêché un domaine puis un cluster de fonctionner (détail en section 4). Résolu par un contrôleur de domaine généralisé et le `sysprep` des nœuds.
 
-**Reste à faire :** (1) **HyperV-3** : exécuter le script d'accès dans sa console, puis `sysprep`, jonction au domaine, deux disques de 40 Go, ajout au cluster et à S2D, puis refaire les tests à 3 nœuds ; (2) **tests avec une VM disposant d'un système** (ping continu pendant une migration, service qui répond après une panne) ; (3) **séparer les domaines de panne** : les 3 nœuds sont sur host1 ; (4) **nettoyage** (ci-dessous).
+**Tests réalisés :** P04, P05, P06 et P10 le 14/12 ; **P02, P03, P08 et P12 le 18/12** sur VM-L, 3 essais (voir [`hyperv-tests-P02-P03-P08-P12.md`](hyperv-tests-P02-P03-P08-P12.md)). **Limites connues (hors temps imparti) :** cluster monté à **2 nœuds** (HyperV-3 non ajouté) et nœuds hébergés sur host1 (domaines de panne non séparés, inhérent au nested).
 
 **Éléments temporaires ou à nettoyer :**
 - instantanés Proxmox `avant-hyperv` (VM 104 et 105) et `avant-sysprep` (VM 104 et 105) : à supprimer une fois le laboratoire validé (`qm delsnapshot <id> <nom>`), ils retiennent de l'espace ZFS ;
@@ -99,9 +99,9 @@ Get-VMHost | Select Name, LogicalProcessorCount, MemoryCapacity
 
 | # | Test | Attendu | Résultat |
 |---|---|---|---|
-| T17.1 | `systeminfo` après installation | « Un hyperviseur a été détecté » | **OK** sur HyperV-1 et HyperV-2 (message obtenu : « Un hyperviseur a été détecté. Les fonctionnalités nécessaires à Hyper-V ne seront pas affichées. ») ; HyperV-3 : à faire |
-| T17.2 | `Get-WindowsFeature Hyper-V` | `Installed` sur les 3 VM | **OK** sur HyperV-1 et HyperV-2 (`Installed`, service `vmms` en cours d'exécution, `Get-VMHost` : 32 processeurs logiques, 23,9 Go) ; HyperV-3 : à faire |
-| T17.3 | Création d'une VM de test génération 2 (1 Go, sans disque) et démarrage | état `Running` | **OK** sur HyperV-1 et HyperV-2 : état `Running` après 20 s, 1 processeur, 1 024 Mo, puis VM supprimée ; HyperV-3 : à faire |
+| T17.1 | `systeminfo` après installation | « Un hyperviseur a été détecté » | **OK** sur HyperV-1 et HyperV-2 (message obtenu : « Un hyperviseur a été détecté. Les fonctionnalités nécessaires à Hyper-V ne seront pas affichées. ») ; HyperV-3 : non monté (cluster testé à 2 nœuds) |
+| T17.2 | `Get-WindowsFeature Hyper-V` | `Installed` sur les 3 VM | **OK** sur HyperV-1 et HyperV-2 (`Installed`, service `vmms` en cours d'exécution, `Get-VMHost` : 32 processeurs logiques, 23,9 Go) ; HyperV-3 : non monté (cluster testé à 2 nœuds) |
+| T17.3 | Création d'une VM de test génération 2 (1 Go, sans disque) et démarrage | état `Running` | **OK** sur HyperV-1 et HyperV-2 : état `Running` après 20 s, 1 processeur, 1 024 Mo, puis VM supprimée ; HyperV-3 : non monté (cluster testé à 2 nœuds) |
 
 ```powershell
 New-VM -Name test-nested -Generation 2 -MemoryStartupBytes 1GB -NoVHD
@@ -278,7 +278,7 @@ Les VM Windows n'ont pas d'agent invité : pour y exécuter les commandes depuis
 5. ~~**Sysprep des nœuds (bloquant) :**~~ **Fait le 14/12** pour HyperV-1 et HyperV-2 (autorisé par le propriétaire des VM). L'ancien énoncé suit.
    - Énoncé :  les nœuds ont le même SID, un cluster ne peut pas fonctionner. Il faut les généraliser avec `sysprep`, ce qui **remplace le mot de passe de l'administrateur local de chaque VM par un mot de passe aléatoire** (rangé sur host1). À valider par le propriétaire des VM.
 
-## 11. Journal d'exécution (à compléter au fil des tests)
+## 11. Journal d'exécution
 
 | Date et heure | Ticket | Test | Commande | Résultat | Remarque |
 |---|---|---|---|---|---|

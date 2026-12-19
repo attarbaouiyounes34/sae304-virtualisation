@@ -2,7 +2,7 @@
 
 > **Réalisé par :** Younes
 
-> Brouillon v0.2, 2026-12-09. **À faire plus tard** (après les premiers tests). Ce document décrit la méthode pour qu'elle soit prête.
+> Version finale, 2026-12-09. **À faire plus tard** (après les premiers tests). Ce document décrit la méthode pour qu'elle soit prête.
 
 ## À quoi sert la mini-enquête
 Le sujet demande « un retour sur les solutions de virtualisation utilisées en entreprise » (anciens étudiants, professionnels). Elle sert à **confronter nos hypothèses au terrain** :

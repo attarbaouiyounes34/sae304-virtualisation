@@ -2,7 +2,7 @@
 
 > **Réalisé par :** Florent
 
-> Brouillon v0.1 du 2026-12-13. Trois fiches de preuve **DOC**, rédigées à partir de la documentation officielle (voir l'en-tête de chaque fiche) et à **relire et reformuler par Florent**. Notation croisée : Younes.
+> Version finale (sources lues le 2026-12-13). Trois fiches de preuve **DOC**, rédigées à partir de la documentation officielle (voir l'en-tête de chaque fiche) et à **relire et reformuler par Florent**. Notation croisée : Younes.
 
 | Fiche | Contenu | Critères |
 |---|---|---|

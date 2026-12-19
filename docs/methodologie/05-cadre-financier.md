@@ -2,7 +2,7 @@
 
 > **Réalisé par :** Younes et Florent
 
-> Brouillon v0.2, 2026-12-09. **Ce document fixe la méthode et les hypothèses à écrire. Les chiffres de la section 6 sont une illustration partielle (licences seulement) construite sur des sources à vérifier ; ils ne sont pas un résultat.** Les prix changent : chaque valeur citée dans le rapport doit avoir sa source et sa date de consultation.
+> Version finale, 2026-12-09. **Ce document fixe la méthode et les hypothèses à écrire. Les chiffres de la section 6 sont une illustration partielle (licences seulement) construite sur des sources à vérifier ; ils ne sont pas un résultat.** Les prix changent : chaque valeur citée dans le rapport doit avoir sa source et sa date de consultation.
 
 > Ticket Jira concerné : KAN-23 (analyse financière). Le ticket prévoit 3 ans ; ce cadre calcule **3 et 5 ans**.
 

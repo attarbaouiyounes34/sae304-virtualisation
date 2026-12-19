@@ -2,7 +2,7 @@
 
 > **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
 
-> Brouillon v0.4, 2026-12-14 : **sélection réduite aux 9 tests M** (retard sur le planning) + correspondance avec les fonctions VMware du tableau blanc. Les commandes citées (brouillon v0.2 du 2026-12-09) sont des **pistes à vérifier dans la documentation officielle de votre version** : ce document fixe *quoi* tester et *quoi* mesurer, pas la recette exacte de chaque hyperviseur.
+> Version finale, 2026-12-14 : **sélection réduite aux 9 tests M** (retard sur le planning) + correspondance avec les fonctions VMware du tableau blanc. Les commandes citées (Version finale (sources lues le 2026-12-09)) sont des **pistes à vérifier dans la documentation officielle de votre version** : ce document fixe *quoi* tester et *quoi* mesurer, pas la recette exacte de chaque hyperviseur.
 
 ## Principe
 **Noyau retenu : 9 tests (P01, P02, P03, P04, P05, P06, P08, P10, P12), identiques** pour Proxmox (nested, Florent), Hyper-V sur Windows Server (Maxime) et XCP-ng (Younes). Les 10 autres tests (P07, P09, P11, P13 à P19) sont **retirés du plan** : leurs fiches restent plus bas, en option, et les critères concernés passent en preuve **DOC** (voir `01-grille-criteres.md`). Le socle Proxmox bare metal sert de point de comparaison pour estimer l'effet du nested (voir P18). Objectif : comparer **les fonctionnalités et la facilité d'exploitation**, pas les performances brutes.

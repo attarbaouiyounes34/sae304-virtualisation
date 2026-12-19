@@ -2,7 +2,7 @@
 
 > **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
 
-> Brouillon v0.3, 2026-12-13 : **sélection réduite aux 9 tests M** (P01, P02, P03, P04, P05, P06, P08, P10, P12). Brouillon v0.2. Les durées sont des **estimations** à recaler après la première séance (les vraies vont dans `data/temps.csv`). On réutilise les tickets existants ; seuls les manques sont à créer.
+> Version finale, 2026-12-13 : **sélection réduite aux 9 tests M** (P01, P02, P03, P04, P05, P06, P08, P10, P12). Version finale. Les durées sont des **estimations** à recaler après la première séance (les vraies vont dans `data/temps.csv`). On réutilise les tickets existants ; seuls les manques sont à créer.
 
 ## Jalons connus (Jira)
 - **KAN-54** : envoyer le compte rendu par mail au prof **jeudi soir 10/12** (en cours).

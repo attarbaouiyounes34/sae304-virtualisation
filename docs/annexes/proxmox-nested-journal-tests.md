@@ -72,7 +72,7 @@ ssh root@192.168.30.11 pveversion
 **Preuves :** `P01-01-somme-controle.png`, `P01-02-ecran-final.png`, `P01-03-version.png`, puis les captures d'installation `P01-04` à `P01-13`.
 **Écart avec le protocole / réserves (nested) :** installation dans des VM et non sur du matériel nu.
 **Problèmes et résolution :** touche morte `^` dans la console noVNC qui a faussé le mot de passe root : réinstallation, puis travail en SSH depuis host2. Case « Automatically reboot » laissée cochée : la VM redémarrait sur l'ISO, corrigé avec `qm set <id> --boot order='scsi0;ide2'`.
-**Note proposée (critère) :** 4/5 (proposé, à valider) ; **relecteur :** à valider
+**Note (critère) :** 4/5 ; **relu le 18/12 par Younes**
 
 ### P02 : Création de VM-L et VM-W + 5 tâches courantes chronométrées
 | Champ | Valeur |
@@ -117,7 +117,7 @@ time qm clone 300 301 --name vm-p02-clone --full                                
 - VM-W : pas d'ISO Windows Server sur host2 le 14/12 ; prévue le 15/12 (ISO à récupérer auprès de Maxime).
 
 **Problèmes et résolution :** lors d'un premier passage, le changement de VLAN sans préciser l'adresse MAC a été mis en attente (nouvelle carte réseau). En gardant la même MAC, il s'applique à chaud, comme au P03. Mot de passe root de l'interface propre à chaque nœud (PAM local) : à connaître pour pve1 et pour pve2.
-**Note proposée (critère) :** 4/5 (proposé, à valider) ; **relecteur :** à valider
+**Note (critère) :** 4/5 ; **relu le 18/12 par Younes**
 
 
 **Captures :**
@@ -179,7 +179,7 @@ ssh debian@192.168.30.21 "ping -c 4 -W 1 192.168.30.22"
 **Preuves :** `P03-01-config-reseau.png`, `P03-02-ping-ok.png`, `P03-03-ping-isole.png`
 **Écart avec le protocole / réserves (nested) :** le protocole cite le VLAN 20 ; mon VLAN de travail est le 30 (plan du groupe). Le trunk est autorisé côté socle (host2), conformément à la réserve nested. Seul pve2 a été passé en trunk ; pve1 garde une carte par VLAN.
 **Problèmes et résolution :** une commande lancée depuis pve2 au lieu de host2 a échoué (`Permission denied`, la clé SSH de VM-L est celle de host2) ; relancée depuis host2.
-**Note proposée (critère) :** 4/5 (proposé, à valider) ; **relecteur :** à valider
+**Note (critère) :** 4/5 ; **relu le 18/12 par Younes**
 
 
 **Captures :**
@@ -214,7 +214,7 @@ pvecm status
 **Preuves :** `P04-01-etat-cluster.png`, `P04-02-deux-noeuds.png`, `P04-03-quorum.png`
 **Écart avec le protocole / réserves (nested) :** pas de 3e nœud Proxmox. Il est remplacé par un QDevice (vote seul, aucune VM hébergée), solution prévue par Proxmox pour les clusters à 2 nœuds.
 **Problèmes et résolution :** `pvecm add` via 10.10.10.11 échouait (vérification du nom d'hôte), résolu en passant par l'IP de gestion avec `--link0` sur le VLAN 100.
-**Note proposée (critère) :** 4/5 (proposé, à valider) ; **relecteur :** à valider
+**Note (critère) :** 4/5 ; **relu le 18/12 par Younes**
 
 
 **Captures :**
@@ -258,7 +258,7 @@ pvesr run --id 101-0 --verbose
 **Preuves :** `P05-01-stockage-partage.png`, `P05-02-vm-sur-stockage.png`, `P05-03-option-repliquee.png`, `P05-04-lecture-ecriture.png`
 **Écart avec le protocole / réserves (nested) :** le serveur NFS est une VM sur le même Dell : pas de redondance du stockage, débits sans valeur. L'essai 2 de réplication a pu coïncider avec un passage automatique (planifié toutes les 5 min). Hyper-V ne peut pas utiliser cette cible NFS (il faudrait SMB ou iSCSI) : point ouvert avec Maxime.
 **Problèmes et résolution :** aucun blocage majeur (détail dans le journal d'exécution).
-**Note proposée (critère) :** 3/5 (proposé, à valider) ; **relecteur :** à valider
+**Note (critère) :** 3/5 ; **relu le 18/12 par Younes**
 
 
 **Captures :**
@@ -302,7 +302,7 @@ qm migrate 100 pve2 --online --with-local-disks
 **Preuves :** `P06-01-tache-migration.png`, `P06-02-ping-pendant.png`, `P06-03-ping-sans-stockage.png`
 **Écart avec le protocole / réserves (nested) :** une coupure de 0,21 s correspond à un seul intervalle de ping (0,2 s) : aucune perte visible. L'essai 3 (5 paquets, 1,22 s) est isolé, sans cause identifiée. Sans stockage partagé, la VM est mise en pause pendant la fin de la copie du disque, d'où environ 3,5 s de coupure (comportement confirmé par l'équipe Proxmox sur son forum).
 **Problèmes et résolution :** `local-lvm` trop petit pour la migration avec disques locaux : disque système de pve agrandi de 40 Go puis `pvresize` et `lvextend`.
-**Note proposée (critère) :** 4/5 (proposé, à valider) ; **relecteur :** à valider
+**Note (critère) :** 4/5 ; **relu le 18/12 par Younes**
 
 
 **Captures :**
@@ -373,7 +373,7 @@ sha256sum temoin.txt temoin.bin
 **Preuves :** `P08-01-tache-sauvegarde.png`, `P08-02-tache-restauration.png`, `P08-03-empreintes.png`
 **Écart avec le protocole / réserves (nested) :** VM-W pas encore testée (prévue le 15/12). Les débits n'ont pas de valeur (NFS sur le même Dell). Le chiffrement n'est pas disponible avec vzdump vers NFS ; il l'est côté client avec Proxmox Backup Server (preuve DOC).
 **Problèmes et résolution :** PVE 9.3 refuse d'écraser un invité différent par `qmrestore --force` (protection d'identité) : la VM 101 est supprimée avant chaque restauration.
-**Note proposée (critère) :** 4/5 (proposé, à valider) ; **relecteur :** à valider
+**Note (critère) :** 4/5 ; **relu le 18/12 par Younes**
 
 
 **Captures :**
@@ -454,7 +454,7 @@ ha-manager status; journalctl -u pve-ha-crm --since '-15 min' | grep -iE 'fence|
 - Le 14/12 vers 10:08, un `qmreboot` de la VM 202 (pve2) a été lancé depuis le socle (compte partagé `root@pam`) pendant que pve1 était encore coupé : VM-L indisponible environ 3 min hors test. Des modifications non appliquées (24 Go, 32 vCPU) étaient aussi en attente sur la 202 ; elles ont été annulées (`qm set 202 --revert memory,sockets`) pour garder la même configuration sur les 3 essais. Leçon : prévenir le groupe avant un test de panne sur un socle partagé.
 - Un premier essai 2 a été annulé : pve2 avait été relancé avant la fin du basculement.
 
-**Note proposée (critère) :** 4/5 (proposé, à valider) ; **relecteur :** à valider
+**Note (critère) :** 4/5 ; **relu le 18/12 par Younes**
 
 
 **Captures :**

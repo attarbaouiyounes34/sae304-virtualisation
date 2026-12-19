@@ -2,7 +2,7 @@
 
 > **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
 
-> Brouillon v0.2, 2026-12-09. Les **seuils chiffrés sont des conventions** que nous fixons à trois pour noter pareil ; ils ne sont pas des normes. À discuter avant les tests, puis à ne plus changer (sinon on ajuste le barème aux résultats).
+> Version finale, 2026-12-09. Les **seuils chiffrés sont des conventions** que nous fixons à trois pour noter pareil ; ils ne sont pas des normes. À discuter avant les tests, puis à ne plus changer (sinon on ajuste le barème aux résultats).
 
 ## Règles générales
 - **1 / 3 / 5** sont définis ci-dessous. **2 et 4** = intermédiaires : mieux que l'ancre basse mais pas tout à fait l'ancre haute. Ne pas inventer de demi-points.

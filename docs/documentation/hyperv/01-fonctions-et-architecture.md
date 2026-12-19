@@ -2,7 +2,7 @@
 
 > **Réalisé par :** Maxime
 
-> Documentation de preuve **DOC** pour Hyper-V (Windows Server). Brouillon v0.1 du 2026-12-13. Lu sur les pages officielles citées en bas (dates de lecture par source).
+> Documentation de preuve **DOC** pour Hyper-V (Windows Server). Version finale (sources lues le 2026-12-13). Lu sur les pages officielles citées en bas (dates de lecture par source).
 > Chaque point est relu sur la page officielle, corrigé et **reformulé avec ses mots** avant de servir dans le rapport. Rien ici n'est un résultat de test : ce qui n'a pas été trouvé dans la documentation est écrit « non trouvé » ou « à vérifier », jamais deviné.
 
 | Champ | Valeur |
@@ -42,7 +42,7 @@ Hyper-V est l'hyperviseur intégré à Windows Server, présenté par Microsoft 
 **Storage Spaces Direct (S2D)** : stockage hyperconvergé avec disques internes ; la page lue le liste dans les éditions **Datacenter** (2016, 2019, 2022) et Azure Edition ; **de 2 à 16 serveurs** ; réseau 10 GbE ou plus avec RDMA **fortement recommandé** ; au moins 2 SSD et 4 autres disques par serveur ; résilience par miroir ou erasure coding [S9]. La page ne cite pas l'édition Standard et ne parle pas explicitement de Windows Server 2025 : **à confirmer**. Pour P05 chez nous (nested, peu de disques), S2D sera **documenté (DOC)** plutôt que mesuré ; un partage SMB/iSCSI sera testé.
 
 ## 7. Ce que cette doc ne tranche pas
-Délais de bascule, règles de quorum à 2 nœuds, éditions supportant S2D en 2025, capacités maximales : **à compléter** par la lecture ciblée et par P04 à P10.
+Délais de bascule et RTO : **mesurés en test** (P04 détection de panne 45 s ; P10 RTO 41 à 250 s selon le réglage de résilience) — voir `docs/annexes/hyperv-journal-tests.md`. Règles de quorum à 2 nœuds, éditions supportant S2D et capacités maximales non mesurées ici : traitées en **ND** dans la notation.
 
 ## Sources
 | # | Page officielle | Lue le |

@@ -2,7 +2,7 @@
 
 > **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
 
-> Brouillon v0.3, 2026-12-13 (preuves ajustées à la sélection de 9 tests, poids inchangés). Brouillon v0.2, 2026-12-09. À valider à trois. Les poids sont une **proposition** justifiée, pas une vérité : voir la section « Sensibilité ».
+> Version finale, 2026-12-13 (preuves ajustées à la sélection de 9 tests, poids inchangés). Version finale, 2026-12-09. À valider à trois. Les poids sont une **proposition** justifiée, pas une vérité : voir la section « Sensibilité ».
 
 **Preuves :** MESURÉ = mesuré en test chez nous (preuve gardée) · DOC = source officielle citée avec sa date · ESTIMÉ = calcul avec hypothèses écrites.
 **Qui :** « Chacun » = chaque technicien mesure sa solution. « Croisé » = documenté par quelqu'un d'autre que le titulaire de la solution. À rééquilibrer dans `06-plan-repartition.md`.

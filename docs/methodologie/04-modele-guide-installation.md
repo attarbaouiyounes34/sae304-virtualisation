@@ -2,7 +2,7 @@
 
 > **Réalisé par :** Younes, Maxime et Florent (travail de groupe)
 
-> Brouillon v0.2, 2026-12-09. Le modèle de **guide** est `docs/annexes/_TEMPLATE.md` (mis à jour : il **garde les titres d'origine** « Objectif », « Architecture / schéma », « Manipulations », « Résultat et preuves », « Problèmes rencontrés et solutions » et en ajoute quelques-uns). Un fichier par solution dans `docs/annexes/`, **même structure pour tous**, pour que les trois guides soient comparables.
+> Version finale, 2026-12-09. Le modèle de **guide** est `docs/annexes/_TEMPLATE.md` (mis à jour : il **garde les titres d'origine** « Objectif », « Architecture / schéma », « Manipulations », « Résultat et preuves », « Problèmes rencontrés et solutions » et en ajoute quelques-uns). Un fichier par solution dans `docs/annexes/`, **même structure pour tous**, pour que les trois guides soient comparables.
 
 ## Règles
 - Écrire **pendant** la manipulation, pas après de mémoire. Chaque commande est suivie de son **pourquoi** en une phrase.
